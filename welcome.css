@@ -1,0 +1,29 @@
+html { scroll-behavior:smooth; }
+body { overflow-x:hidden; }
+.icon { width:1.3em; height:1.3em; vertical-align:-.25em; }
+.face .icon { width:1.4em; height:1.4em; }
+.site { width:100vw; margin-left:calc(50% - 50vw); margin-top:-12px; text-align:center; color:#fff6e0; background:linear-gradient(#1a100acc,#1a100ae6), url('assets/desk.jpg') center/cover fixed, #3b2618; }
+.site header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:16px 5vw; background:#140c07e6; }
+.site nav { display:flex; gap:18px; }
+.site a { color:#fff6e0; }
+.site section { min-height:80dvh; display:grid; align-content:center; gap:20px; padding:48px 5vw; }
+.site .hero { margin:4vh 4vw; padding:32px; min-height:75dvh; border-radius:16px; text-align:left; align-items:center; background:linear-gradient(120deg,#fffaf0,#f8dcc0); color:#33241a; box-shadow:0 20px 50px #0009; }
+.hero h1 { font:900 clamp(2.6rem,6vw,4.5rem)/1 Georgia,serif; }
+.hero svg { width:100%; }
+.site .card { color:var(--ink); border-top:5px solid var(--accent); animation:rise .6s backwards; }
+.site .cta { justify-self:center; background:#b3261e; color:#fff; padding:14px 28px; }
+.site .hero .cta { justify-self:start; }
+.site footer { padding:28px; background:#140c07; }
+.panel { background:var(--card); border-left:8px solid var(--accent); border-radius:6px 16px 16px 6px; padding:12px 16px; margin:12px 0; }
+.row { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:48px; border-bottom:1px dashed #8886; }
+.row input { width:22px; height:22px; accent-color:var(--accent); }
+.row select { font-size:1.1rem; padding:8px; border-radius:8px; }
+.toast { position:fixed; left:50%; bottom:24px; translate:-50% 0; z-index:9; background:#10282c; color:#fff; padding:12px 18px; border-radius:30px; animation:rise .3s; }
+.face { animation:rise .3s; }
+html.large body { font-size:1.2rem; }
+html.contrast { --bg:#fff; --card:#fff; --ink:#000; --accent:#900; }
+html.contrast .card, html.contrast .panel, html.contrast button { outline:2px solid #000; }
+html.calm * { animation:none !important; scroll-behavior:auto; }
+@media (min-width:760px) { .site .hero { grid-template-columns:1fr 1.3fr; } }
+@keyframes rise { from { opacity:0; transform:translateY(24px); } }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; } }

@@ -1,0 +1,494 @@
+// Menu, website and pop-up text in casual Tagalog and Taglish. Each line is
+// English|Tagalog|Taglish. translate.js looks up what is on screen, so the English
+// here has to match the English in the code exactly.
+export const WORDS = `
+Home|Home|Home
+Awards|Parangal|Awards
+neutral|kalmado|neutral
+nervous|kinakabahan|kabado
+annoyed|naiinis|annoyed
+angry|galit|galit
+caught|huli|huli
+relieved|nakahinga|relieved
+defensive|depensibo|defensive
+stalling|nagpapaliguy-ligoy|stalling
+blaming|naninisi|blaming
+refusing|ayaw magsalita|ayaw mag-talk
+How to play|Paano maglaro|How to play
+Preview|Silip|Preview
+Modes|Mga mode|Modes
+Play|Laro na|Play na
+Play again|Laro ulit|Play ulit
+Start investigating|Mag-imbestiga na|Start na mag-investigate
+Case file · open|Case file · bukas|Case file · open
+Detective|Ahensiyang|Detective
+agency|Detektib|agency
+Six suspects. One liar. Question them, find the proof and close the case.|Anim na suspek, isang sinungaling. Tanungin mo sila, hanapin ang patunay, at isara ang kaso.|Six suspects, one liar. Tanungin mo sila, hanapin ang proof, at i-close ang case.
+The method|Ang diskarte|The method
+Three moves to close a case|Tatlong galaw lang, sarado ang kaso|Three moves lang, close ang case
+File 01|File 01|File 01
+File 02|File 02|File 02
+File 03|File 03|File 03
+Interrogate|Magtanong|Interrogate
+Ask who suspects were with and what they noticed.|Itanong kung sino ang kasama nila at kung ano ang napansin nila.|Ask mo kung sino ang kasama nila at ano ang napansin nila.
+Compare|Magkumpara|Compare
+Only the culprit lies. Check each story against the facts.|Ang salarin lang ang nagsisinungaling. Itapat mo ang bawat kuwento sa mga totoo.|Culprit lang ang nagsisinungaling. I-check mo ang bawat story sa facts.
+Accuse|Magparatang|Accuse
+Pick your proof. A wrong accusation costs trust.|Pumili ng patunay. Kapag mali ang paratang, bawas tiwala.|Pumili ng proof. Pag mali ang accuse, bawas trust.
+Read the full guide|Basahin ang buong gabay|Read the full guide
+Sample case|Sampol na kaso|Sample case
+Can you spot the lie?|Mahuhuli mo ba ang sinungaling?|Kaya mo bang i-spot ang lie?
+Each case gives you a few facts and six stories. One of them does not hold up.|May ilang totoo at anim na kuwento ang bawat kaso. May isa roon na sablay.|Bawat case may ilang facts at six na stories. May isa doon na hindi match.
+Try the sample case|Subukan ang sampol|Try the sample case
+Difficulty|Hirap|Difficulty
+Five ways to be tested|Limang klase ng hamon|Five ways para ma-test ka
+From a hidden class bell to an emptied safe.|Mula sa itinagong kampana hanggang sa nalimas na kaha.|From hidden na class bell hanggang nalimas na safe.
+Compare the modes|Ikumpara ang mga mode|Compare the modes
+New in the office|Bago sa opisina|New sa office
+More ways to play|Iba pang paraan ng paglalaro|More ways to play
+Story|Kuwento|Story
+Story mode|Story mode|Story mode
+Five linked cases during Foundation Week.|Limang magkakakonektang kaso sa Foundation Week.|Five connected cases this Foundation Week.
+Daily|Araw-araw|Daily
+Daily case|Kaso ng araw|Daily case
+One new case every day, the same for everyone who opens it that day.|Isang bagong kaso araw-araw, pare-pareho sa lahat ng magbubukas sa araw na iyon.|One new case everyday, same sa lahat ng mag-open that day.
+Streak|Sunod-sunod|Streak
+Endless run|Walang katapusan|Endless run
+Keep solving until your trust runs out.|Lutas lang nang lutas hanggang maubos ang tiwala.|Solve lang nang solve hanggang maubos ang trust mo.
+Rank|Ranggo|Rank
+Achievements|Mga nakamit|Achievements
+Earn stars and experience, climb from Rookie to Mastermind and unlock 22 awards.|Mag-ipon ng bituin at XP, umakyat mula Baguhan hanggang Mastermind, at buksan ang 22 parangal.|Collect stars at XP, umakyat from Rookie to Mastermind, at i-unlock ang 22 awards.
+Open case|Bukas na kaso|Open case
+The case is waiting|Naghihintay ang kaso|Naghihintay na ang case
+Somewhere on campus, one person is lying. Six were there after class, and each has a story ready. Read the facts, press where it cracks and name the one whose words do not hold.|May nagsisinungaling sa paaralan. Anim ang naiwan pagkatapos ng klase at may kanya-kanyang kuwento. Basahin ang mga totoo, kulitin kung saan sumasablay, at ituro kung kaninong salita ang hindi tugma.|May nagsisinungaling sa campus. Six ang naiwan after class at may kanya-kanyang story. Basahin ang facts, i-press kung saan sumasablay, at ituro kung kaninong words ang hindi match.
+suspects|suspek|suspects
+liar|sinungaling|liar
+difficulties|antas ng hirap|difficulties
+Enter the office|Pumasok sa opisina|Pasok sa office
+Free, no account, works offline.|Libre, walang account, gumagana kahit offline.|Free, no account needed, gumagana kahit offline.
+Explore|Libutin|Explore
+Open a case|Magbukas ng kaso|Open a case
+Six suspects are waiting. No account needed, and your progress stays on this device.|Naghihintay na ang anim na suspek. Walang account, at dito lang sa device mo naka-save ang progress.|Naghihintay na ang six suspects. No account needed, at dito lang sa device mo naka-save ang progress.
+“Every story has a witness. Only one has a lie.”|“Bawat kuwento may saksi. Isa lang ang may kasinungalingan.”|“Every story may witness. Isa lang ang may lie.”
+© 2026 Mark Jade D. Gurrobat · Bistado, a detective puzzle|© 2026 Mark Jade D. Gurrobat · Bistado, larong detektib|© 2026 Mark Jade D. Gurrobat · Bistado, a detective puzzle
+Back to top ↑|Balik sa taas ↑|Back to top ↑
+Back to top|Balik sa taas|Back to top
+Case scenes|Mga eksena ng kaso|Case scenes
+Previous picture|Naunang larawan|Previous picture
+Next picture|Susunod na larawan|Next picture
+A wall of notes and photos|Dingding na puno ng tala at litrato|Wall na puno ng notes at photos
+A school corridor with footprints|Pasilyo ng paaralan na may bakas ng paa|School corridor na may footprints
+An evidence table with a case file|Mesa ng ebidensya na may case file|Evidence table na may case file
+A rainy alley closed off with tape|Maulang eskinita na may harang na tape|Rainy alley na may tape
+A classroom timeline on the chalkboard|Timeline sa pisara ng silid-aralan|Timeline sa chalkboard ng classroom
+Field guide|Gabay|Field guide
+Everything you need before your first case, in the order you will use it.|Lahat ng kailangan mong malaman bago ang una mong kaso, sunod-sunod.|Lahat ng need mo bago ang first case mo, in order.
+Choose a mode. You will read when and where it happened, then meet six suspects. In Easy and Medium, a torn note clears some of them right away.|Pumili ng mode. Babasahin mo kung kailan at saan nangyari, tapos makikilala mo ang anim na suspek. Sa Easy at Medium, may punit na papel na naglilinis agad sa ilan.|Pumili ng mode. Mababasa mo kung kailan at saan nangyari, tapos meet mo ang six suspects. Sa Easy at Medium, may punit na note na nagki-clear agad sa iba.
+Read the facts|Basahin ang mga totoo|Read the facts
+The case lists one true fact for each of three places: a detail, a time or an item. Keep these in mind, because every honest statement agrees with them.|May tig-isang totoo sa tatlong lugar: detalye, oras, o gamit. Tandaan mo, kasi tugma rito ang bawat tapat na sagot.|May one true fact sa bawat isa sa three places: detail, time, o item. Remember mo, kasi match dito ang bawat honest na sagot.
+Question the suspects|Tanungin ang mga suspek|Tanungin ang suspects
+Ask “Who was with you?” or “What did you notice?”. Each uses one question from your limit. The other talk buttons are free but prove nothing.|Itanong ang “Sino ang kasama mo?” o “Ano ang napansin mo?”. Tig-isang tanong ang bawas. Libre ang ibang usap pero wala silang pinatutunayan.|Ask “Sino’ng kasama mo?” o “Ano’ng napansin mo?”. Minus one question bawat isa. Free ang ibang talk buttons pero walang proof doon.
+Label and react|Markahan at tingnan ang reaksiyon|Label and react
+Mark a suspect Clear, 50-50 or Suspect, and tell them if you like. It changes their mood, not their story.|Markahan ang suspek na Malinis, 50-50, o Kahina-hinala, at sabihin sa kanya kung gusto mo. Mood lang ang nagbabago, hindi ang kuwento.|I-mark ang suspect na Clear, 50-50, o Suspicious, at sabihin mo kung trip mo. Mood lang ang magbabago, not the story.
+Accuse with proof|Magparatang nang may patunay|Accuse with proof
+Choose who did it, the statement that proves it, and why. A wrong accusation, weak proof or no proof at all costs one trust. Lose it all and the culprit gets away.|Piliin kung sino ang may gawa, ang salaysay na patunay, at kung bakit. Bawas tiwala kapag mali, mahina, o walang patunay. Pag naubos, takas ang salarin.|Piliin kung sino ang gumawa, ang statement na proof, at why. Bawas one trust pag mali, weak, o walang proof. Pag naubos, makakatakas ang culprit.
+See it in action|Tingnan kung paano|See it in action
+Inside a case|Sa loob ng isang kaso|Inside a case
+These are real screens from the game.|Totoong screen ito mula sa laro.|Real screens ito from the game.
+Meet six suspects|Kilalanin ang anim na suspek|Meet the six suspects
+Read where each one says they were.|Basahin kung nasaan daw ang bawat isa.|Basahin kung nasaan daw sila.
+Question them|Tanungin sila|Tanungin sila
+Ask, talk and watch their trust and pressure.|Magtanong, makipag-usap, at bantayan ang tiwala at tensyon nila.|Ask, talk, at bantayan ang trust at pressure nila.
+Connect the strings|Pagdugtungin ang mga tali|Connect the strings
+Move pins, tie your own strings and take notes.|Ilipat ang pin, magtali, at magtala.|Move pins, mag-tie ng string, at mag-notes.
+Game screen: Meet six suspects|Screen ng laro: ang anim na suspek|Game screen: six suspects
+Game screen: Question them|Screen ng laro: pagtatanong|Game screen: interrogation
+Game screen: Connect the strings|Screen ng laro: mga tali|Game screen: evidence board
+The logic|Ang lohika|The logic
+How to find the liar|Paano mahuli ang sinungaling|Paano mahuli ang liar
+Rule|Panuntunan|Rule
+Pairs back each other up|Magkakampi ang magkapareha|Pairs, nagba-back up sa isa’t isa
+Four honest suspects form two pairs. Each names the other.|May dalawang pares ang apat na tapat na suspek. Tinuturo nila ang isa’t isa.|Four honest suspects ang bumubuo ng two pairs. Magkakampi ang bawat pair.
+Clue|Palatandaan|Clue
+One was truly alone|Isa ang talagang mag-isa|May isang totoong mag-isa
+One honest suspect says they were alone. The culprit claims to have been with that person.|May isang tapat na nagsasabing mag-isa siya. Sinasabi ng salarin na kasama niya ang taong iyon.|May isang honest na nagsasabing mag-isa siya. Sasabihin ng culprit na kasama niya ’yon.
+Proof|Patunay|Proof
+Two statements convict|Dalawang salaysay ang huhuli|Two statements ang huhuli
+Use the culprit’s false detail, time or item, or the loner saying they were alone. Once you hear the loner, the culprit’s own claim counts too.|Gamitin ang maling detalye, oras, o gamit ng salarin, o ang pagsasabi ng nag-iisa na mag-isa siya. Kapag narinig mo na iyon, patunay na rin ang sinabi ng salarin.|Gamitin ang false detail, time, o item ng culprit, o ang sagot ng loner na mag-isa siya. Pag narinig mo na ’yon, proof na rin ang claim ng culprit.
+Good to know|Dapat mong malaman|Good to know
+Tips and extras|Mga tip at dagdag|Tips and extras
+Tip|Tip|Tip
+Extra|Dagdag|Extra
+Moods are not proof|Hindi patunay ang itsura|Mood is not proof
+A suspect can look nervous and still be honest. Trust statements, not faces.|Puwedeng kinakabahan pero tapat pa rin. Sa sinabi maniwala, huwag sa mukha.|Puwedeng mukhang kabado pero honest. Sa statements ka maniwala, hindi sa mukha.
+Found items|Mga nakitang gamit|Found items
+Outside Hell mode you can find up to three items. A receipt clears an innocent, a photo confirms a fact, and you can show items to suspects. On Hard they only give hints.|Maliban sa Hell, puwede kang makahanap ng hanggang tatlong gamit. Naglilinis ang resibo, nagkukumpirma ang litrato, at puwede mong ipakita sa suspek. Sa Hard, pahiwatig lang.|Except sa Hell, up to three items ang makikita mo. Nagki-clear ang receipt, nagko-confirm ang photo, at puwede mong ipakita sa suspects. Sa Hard, hint lang sila.
+Evidence board and hints|Evidence board at pahiwatig|Evidence board and hints
+Compare every story side by side and keep notes. Outside Hell, one hint per case clears an innocent for one question.|Pagtabihin ang lahat ng kuwento at magtala. Maliban sa Hell, may isang pahiwatig bawat kaso na naglilinis ng isa kapalit ng isang tanong.|Compare lahat ng story side by side at mag-notes. Except sa Hell, may one hint per case na nagki-clear ng isa for one question.
+Make it yours|Ayusin ayon sa gusto mo|Make it yours
+Settings has text size, high contrast, reduced motion, sounds and a choice of trust icon.|Nasa Settings ang laki ng letra, contrast, galaw, tunog, at icon ng tiwala.|Nasa Settings ang text size, contrast, motion, sounds, at trust icon.
+Sample incident|Sampol na insidente|Sample incident
+Someone ate the leche flan|May kumain ng leche flan|May kumain ng leche flan
+Read the facts, compare six stories and decide who is lying.|Basahin ang mga totoo, ikumpara ang anim na kuwento, at hulaan kung sino ang nagsisinungaling.|Read the facts, i-compare ang six stories, at i-decide kung sino ang nagsisinungaling.
+Step 1|Hakbang 1|Step 1
+Step 2|Hakbang 2|Step 2
+Step 3|Hakbang 3|Step 3
+The facts|Ang mga totoo|The facts
+Home Economics room, 3:30 – 4:00 PM. A tray of leche flan was emptied. These were true at that time:|Home Economics room, 3:30 – 4:00 PM. Naubos ang isang tray ng leche flan. Ito ang totoo noong oras na iyon:|Home Economics room, 3:30 – 4:00 PM. Naubos ang one tray ng leche flan. Ito ang true that time:
+At the library, the aircon was broken.|Sa library, sira ang aircon.|Sa library, sira ang aircon.
+At the gym, volleyball practice was on.|Sa gym, may praktis ng volleyball.|Sa gym, may volleyball practice.
+At the canteen, only turon was left.|Sa canteen, turon na lang ang natira.|Sa canteen, turon na lang ang left.
+At the canteen, siomai was being served.|Sa canteen, may itinitindang siomai.|Sa canteen, may siomai pa.
+The statements|Ang mga salaysay|The statements
+“I was with Jun.”|“Kasama ko si Jun.”|“Kasama ko si Jun.”
+“I was with Bea.”|“Kasama ko si Bea.”|“Kasama ko si Bea.”
+“I was with Migs.”|“Kasama ko si Migs.”|“Kasama ko si Migs.”
+“I was with Ana.”|“Kasama ko si Ana.”|“Kasama ko si Ana.”
+“I was alone.”|“Mag-isa lang ako.”|“Mag-isa lang ako.”
+“I was with Lea.”|“Kasama ko si Lea.”|“Kasama ko si Lea.”
+“At the library, the aircon was broken.”|“Sa library, sira ang aircon.”|“Sa library, sira ang aircon.”
+“At the gym, volleyball practice was on.”|“Sa gym, may praktis ng volleyball.”|“Sa gym, may volleyball practice.”
+“At the canteen, only turon was left.”|“Sa canteen, turon na lang ang natira.”|“Sa canteen, turon na lang ang left.”
+“At the canteen, siomai was being served.”|“Sa canteen, may itinitindang siomai.”|“Sa canteen, may siomai pa.”
+Your verdict|Ang hatol mo|Your verdict
+Decide first, then open the answer.|Magpasya muna bago buksan ang sagot.|Mag-decide muna bago i-open ang answer.
+Reveal the culprit|Ibunyag ang salarin|Reveal the culprit
+Kiko did it.|Si Kiko ang may gawa.|Si Kiko ang may gawa.
+He claims he was with Lea, but Lea says she was alone. His canteen detail is also false: only turon was left, so no siomai was being served.|Sabi niya kasama niya si Lea, pero sabi ni Lea mag-isa siya. Mali rin ang kuwento niya sa canteen: turon na lang ang natira, kaya walang siomai.|Sabi niya kasama niya si Lea, pero sabi ni Lea alone siya. False din ang detail niya sa canteen: turon na lang ang left, kaya walang siomai.
+Choose your case|Pumili ng kaso|Choose your case
+Higher modes give you less trust, fewer questions and fewer early clues. Point at a folder, or tap it, to open the file.|Habang tumataas, kumokonti ang tiwala, tanong, at paunang palatandaan. Itapat o pindutin ang folder para mabuksan.|Habang tumataas ang mode, less trust, less questions, at less early clues. I-hover o i-tap ang folder para mag-open.
+Level 1|Antas 1|Level 1
+Level 2|Antas 2|Level 2
+Level 3|Antas 3|Level 3
+Level 4|Antas 4|Level 4
+Level 5|Antas 5|Level 5
+Easy|Easy|Easy
+Medium|Medium|Medium
+Hard|Hard|Hard
+Hell|Hell|Hell
+Endless|Endless|Endless
+Easy case file|Case file ng Easy|Easy case file
+Medium case file|Case file ng Medium|Medium case file
+Hard case file|Case file ng Hard|Hard case file
+Hell case file|Case file ng Hell|Hell case file
+Endless case file|Case file ng Endless|Endless case file
+Learn the ropes with plenty of questions and two suspects already cleared.|Pang-praktis: maraming tanong at dalawa nang suspek ang malinis.|Pang-warm up: maraming questions at two suspects ang cleared na.
+One early clue and a little less room for mistakes.|Isang paunang palatandaan at mas kaunting puwang magkamali.|One early clue at mas konti ang room for mistakes.
+No early clues. Every question has to count.|Walang paunang palatandaan. Bawat tanong, mahalaga.|No early clues. Bawat question, dapat sulit.
+Case after case with the same trust. Every third solve gives one heart back. How long is your streak?|Sunod-sunod na kaso, iisang tiwala. Bawat ikatlong lutas, may balik na isang puso. Hanggang saan ka?|Case after case, same trust. Every third solve, may balik na one heart. Gaano kahaba ang streak mo?
+One chance and a three-minute clock. Each win adds 30 bonus seconds, up to 90. A loss resets the bonus.|Isang tsansa at tatlong minuto. Bawat panalo, dagdag 30 segundo, hanggang 90. Talo, balik sa zero.|One chance lang at three minutes. Every win, plus 30 seconds, up to 90. Pag talo, reset ang bonus.
+Trust|Tiwala|Trust
+Questions|Tanong|Questions
+Cleared at start|Malinis na agad|Cleared at start
+Timer|Oras|Timer
+3 min|3 min|3 min
+None|Wala|None
+Anything can happen.|Kahit ano puwedeng mangyari.|Anything can happen.
+Play Easy|Laruin ang Easy|Play Easy
+Play Medium|Laruin ang Medium|Play Medium
+Play Hard|Laruin ang Hard|Play Hard
+Play Hell|Laruin ang Hell|Play Hell
+Play Endless|Laruin ang Endless|Play Endless
+Case file 01|Case file 01|Case file 01
+Case file 02|Case file 02|Case file 02
+Case file 03|Case file 03|Case file 03
+Case file 04|Case file 04|Case file 04
+Case file 05|Case file 05|Case file 05
+Confidential|Lihim|Confidential
+Open the folder|Buksan ang folder|Open the folder
+You can turn off the Hell timer in Settings, but you will earn no bonus.|Puwedeng patayin ang timer ng Hell sa Settings, pero wala kang bonus.|Puwede mong i-off ang Hell timer sa Settings, pero walang bonus.
+Settings|Settings|Settings
+Homepage|Homepage|Homepage
+Main|Pangunahin|Main
+Pages|Mga pahina|Pages
+Footer|Ibaba|Footer
+Notifications|Mga abiso|Notifications
+Light mode|Maliwanag|Light mode
+Dark mode|Madilim|Dark mode
+Language|Wika|Language
+Change language|Palitan ang wika|Change language
+Close|Isara|Close
+Nothing yet.|Wala pa.|Wala pa.
+Read all|Basahin lahat|Read all
+Clear all|Burahin lahat|Clear all
+Mark as read|Markahang nabasa|Mark as read
+Dashboard|Dashboard|Dashboard
+A new case is on your desk|May bagong kaso sa mesa mo|May new case sa desk mo
+Six suspects, one liar. Find the proof.|Anim na suspek, isang sinungaling. Hanapin ang patunay.|Six suspects, one liar. Hanapin ang proof.
+Resume case|Ituloy ang kaso|Resume case
+Daily case ✅|Kaso ng araw ✅|Daily case ✅
+Rookie|Baguhan|Rookie
+Officer|Opisyal|Officer
+Inspector|Inspektor|Inspector
+Chief Inspector|Punong Inspektor|Chief Inspector
+Mastermind|Mastermind|Mastermind
+Cases|Mga kaso|Cases
+Solved|Nalutas|Solved
+Win rate|Porsyento ng panalo|Win rate
+Quit|Iniwan|Quit
+Endless best|Rekord sa Endless|Best sa Endless
+Stars|Bituin|Stars
+Day streak|Sunod-sunod na araw|Day streak
+Minutes|Minuto|Minutes
+Overview|Kabuuan|Overview
+Period|Panahon|Period
+All time|Lahat|All time
+Today|Ngayon|Today
+Last 7 days|Huling 7 araw|Last 7 days
+Last 30 days|Huling 30 araw|Last 30 days
+Mode|Mode|Mode
+All modes|Lahat ng mode|All modes
+Result|Resulta|Result
+All results|Lahat ng resulta|All results
+Won|Panalo|Won
+Lost|Talo|Lost
+case shown|kasong nakikita|case shown
+cases shown|kasong nakikita|cases shown
+Times played per mode|Ilang beses nilaro bawat mode|Ilang beses nilaro per mode
+Share of each mode|Hati ng bawat mode|Share ng bawat mode
+Results|Mga resulta|Results
+Results by mode|Resulta bawat mode|Results per mode
+Cases played, last 14 days|Nilarong kaso, huling 14 na araw|Cases played, last 14 days
+Case types played|Uri ng kasong nilaro|Case types na nilaro
+Mischief|Kalokohan|Mischief
+Trouble|Gulo|Trouble
+Serious|Seryoso|Serious
+Crime|Krimen|Crime
+Win rate by mode|Porsyento ng panalo bawat mode|Win rate per mode
+Minutes per mode|Minuto bawat mode|Minutes per mode
+Activity log|Talaan ng ginawa|Activity log
+Case|Kaso|Case
+Date|Petsa|Date
+Time|Oras|Time
+Earlier|Dati pa|Earlier
+No cases match this filter.|Walang kasong tugma sa filter.|Walang case na match sa filter.
+No cases yet. Open one.|Wala pang kaso. Magbukas ka na.|Wala pang case. Open ka na.
+Detective name|Pangalan ng detektib|Detective name
+Your name|Pangalan mo|Name mo
+Profile|Profile|Profile
+Language and voice|Wika at boses|Language and voice
+Read answers aloud|Basahin nang malakas ang sagot|Basahin aloud ang answers
+Look|Itsura|Look
+Text size|Laki ng letra|Text size
+Small|Maliit|Small
+Large|Malaki|Large
+High contrast|Mataas na contrast|High contrast
+Reduce motion|Bawasan ang galaw|Reduce motion
+Sound|Tunog|Sound
+Background music|Musika sa likod|Background music
+Sound effects|Mga sound effect|Sound effects
+Rain ambience|Tunog ng ulan|Rain ambience
+Volume|Lakas|Volume
+Gameplay|Paglalaro|Gameplay
+Trust icon|Icon ng tiwala|Trust icon
+❤️ Heart|❤️ Puso|❤️ Heart
+🤝 Handshake|🤝 Kamayan|🤝 Handshake
+🎩 Hat|🎩 Sombrero|🎩 Hat
+🔬 Microscope|🔬 Mikroskopyo|🔬 Microscope
+🔍 Magnifier|🔍 Lente|🔍 Magnifier
+Heart|Puso|Heart
+Handshake|Kamayan|Handshake
+Hat|Sombrero|Hat
+Microscope|Mikroskopyo|Microscope
+Magnifier|Lente|Magnifier
+Allow hints|Payagan ang pahiwatig|Allow hints
+Highlight contradictions (Easy and Medium)|I-highlight ang salungatan (Easy at Medium)|I-highlight ang contradictions (Easy at Medium)
+No timer in Hell (no bonus)|Walang timer sa Hell (walang bonus)|No timer sa Hell (no bonus)
+Replay tutorial|Ulitin ang tutorial|Replay tutorial
+Mute pop-ups|Patahimikin ang pop-up|I-mute ang pop-ups
+Allow system notifications|Payagan ang abiso ng system|Allow system notifications
+Data|Data|Data
+Back up progress|I-backup ang progress|Back up progress
+Restore a backup|Ibalik ang backup|Restore a backup
+Reset history|Burahin ang kasaysayan|Reset history
+Delete all history, achievements and streaks?|Buburahin ang lahat ng kasaysayan, nakamit, at streak. Sigurado ka?|Delete lahat ng history, achievements, at streaks?
+That file is not a Bistado backup.|Hindi backup ng Bistado ang file na iyan.|Hindi Bistado backup ang file na ’yan.
+Day 1: The silent bell|Araw 1: Ang tahimik na kampana|Day 1: Ang tahimik na bell
+Solve the chapter above to unlock.|Lutasin muna ang nasa itaas para mabuksan.|Solve mo muna ’yung nasa taas para ma-unlock.
+Replay|Ulitin|Replay
+Start|Simulan|Start
+Locked|Naka-lock|Locked
+Story difficulty|Hirap ng kuwento|Story difficulty
+No wins yet|Wala pang panalo|No wins yet
+Unlocked|Nabuksan na|Unlocked
+Personal records|Sarili mong rekord|Personal records
+Case history|Kasaysayan ng kaso|Case history
+Your solved, lost and quit cases appear here.|Dito lalabas ang mga nalutas, natalo, at iniwan mong kaso.|Dito lalabas ang solved, lost, at quit cases mo.
+First collar|Unang huli|First huli
+Solve your first case.|Lutasin ang una mong kaso.|Solve mo ang first case mo.
+Seasoned|Beterano|Seasoned
+Solve 10 cases.|Lutasin ang 10 kaso.|Solve 10 cases.
+Legend|Alamat|Legend
+Solve 50 cases.|Lutasin ang 50 kaso.|Solve 50 cases.
+Flawless|Walang mintis|Flawless
+Solve a case without losing trust.|Lumutas nang walang bawas na tiwala.|Solve ng case na walang bawas sa trust.
+Quick thinker|Mabilis mag-isip|Quick thinker
+Solve a case within 60 seconds.|Lumutas sa loob ng 60 segundo.|Solve ng case within 60 seconds.
+No help needed|Kaya kong mag-isa|No help needed
+Solve 5 cases without a hint.|Lumutas ng 5 kaso nang walang pahiwatig.|Solve 5 cases na walang hint.
+Daily detective|Araw-araw na detektib|Daily detective
+Solve 3 daily cases on different days.|Lumutas ng 3 kaso ng araw sa magkakaibang araw.|Solve 3 daily cases sa different days.
+On a roll|Sunod-sunod na panalo|On a roll
+Reach a streak of 5 in Endless.|Umabot ng 5 sunod sa Endless.|Reach 5 streak sa Endless.
+Hell survivor|Nakaligtas sa Hell|Hell survivor
+Solve a Hell case.|Lumutas ng Hell na kaso.|Solve ng Hell case.
+All-rounder|Kaya lahat|All-rounder
+Win in all five modes.|Manalo sa limang mode.|Win sa all five modes.
+Regular|Suki|Regular
+Play 25 cases.|Maglaro ng 25 kaso.|Play 25 cases.
+Sharp eye|Matalas ang mata|Sharp eye
+Earn three stars 5 times.|Kumuha ng tatlong bituin nang 5 beses.|Get three stars 5 times.
+Clean sheet|Malinis ang rekord|Clean sheet
+Solve 5 cases without losing trust.|Lumutas ng 5 kaso nang walang bawas na tiwala.|Solve 5 cases na walang bawas sa trust.
+Lightning|Kidlat|Lightning
+Solve a case within 30 seconds.|Lumutas sa loob ng 30 segundo.|Solve ng case within 30 seconds.
+Hard boiled|Matigas|Hard boiled
+Solve 5 Hard cases.|Lumutas ng 5 Hard na kaso.|Solve 5 Hard cases.
+Hell walker|Hari ng Hell|Hell walker
+Solve 5 Hell cases.|Lumutas ng 5 Hell na kaso.|Solve 5 Hell cases.
+Story closed|Tapos ang kuwento|Story closed
+Finish all five story chapters.|Tapusin ang limang kabanata.|Finish all five chapters.
+Crime solver|Panlaban sa krimen|Crime solver
+Solve 3 cases of the Crime type.|Lumutas ng 3 kasong Krimen.|Solve 3 Crime cases.
+Full range|Lahat ng klase|Full range
+Solve all four types of case.|Lutasin ang lahat ng apat na uri ng kaso.|Solve all four types ng case.
+Untouchable|Di matinag|Untouchable
+Reach a streak of 10 in Endless.|Umabot ng 10 sunod sa Endless.|Reach 10 streak sa Endless.
+Three in a row|Tatlong sunod|Three in a row
+Solve 3 cases back to back.|Lumutas ng 3 kaso nang sunod-sunod.|Solve 3 cases back to back.
+Comeback|Bawi|Comeback
+Solve a case right after losing one.|Manalo agad pagkatapos matalo.|Win agad after matalo.
+Only the culprit lies. Everyone else tells the truth.|Ang salarin lang ang nagsisinungaling. Totoo ang sinasabi ng iba.|Culprit lang ang nagsisinungaling. Lahat ng iba, honest.
+Interrogate suspects, then compare their answers with the Facts.|Tanungin ang mga suspek, tapos itapat ang sagot sa mga Totoo.|Tanungin ang suspects, then i-compare ang sagot sa Facts.
+Accuse when you have proof, and say why. A wrong accusation costs trust.|Magparatang kapag may patunay ka na, at sabihin kung bakit. Bawas tiwala pag mali.|Accuse pag may proof ka na, at sabihin why. Bawas trust pag mali.
+Got it|Gets ko na|Gets
+Next|Susunod|Next
+Choose a mode|Pumili ng mode|Choose a mode
+Back|Balik|Back
+Work your way down. Each file is harder than the one above it.|Mula taas pababa. Pahirap nang pahirap.|Pababa ang basa. Pahirap nang pahirap ang files.
+Small mischief and plenty of room to learn.|Maliliit na kalokohan at maraming puwang matuto.|Small na kalokohan at maraming room to learn.
+Real trouble, with one early clue.|Totoong gulo, may isang paunang palatandaan.|Real trouble, may one early clue.
+Serious cases and no early clues.|Seryosong kaso at walang paunang palatandaan.|Serious cases at no early clues.
+One chance, a running clock, a grave crime.|Isang tsansa, tumatakbong oras, mabigat na krimen.|One chance, running clock, grabeng crime.
+Case after case. How long is your streak?|Sunod-sunod na kaso. Hanggang saan ka?|Case after case. Gaano kahaba ang streak mo?
+Pass and play|Pasa-pasang laro|Pass and play
+2 to 4 friends, one device. Take turns asking. A wrong accusation puts you out.|2 hanggang 4 na tropa, isang device. Salitan sa pagtatanong. Mali ang paratang, tanggal ka.|2 to 4 na tropa, one device. Salitan sa questions. Wrong accuse, out ka.
+Set up a game|Ayusin ang laro|Set up a game
+Type at least two names. Leave a box empty to skip that player.|Maglagay ng kahit dalawang pangalan. Iwang blangko ang hindi kasali.|Type at least two names. Leave blank ’yung hindi sasali.
+Start: Easy|Simulan: Easy|Start: Easy
+Start: Medium|Simulan: Medium|Start: Medium
+Start: Hard|Simulan: Hard|Start: Hard
+Questions:|Tanong:|Questions:
+Streak:|Sunod:|Streak:
+Time:|Oras:|Time:
+Role|Papel sa school|Role
+Personality|Ugali|Personality
+History|Nakaraan|History
+Friend|Kaibigan|Friend
+Rival|Karibal|Rival
+Possible motive|Posibleng motibo|Possible motive
+Background|Kuwento tungkol sa kanya|Background
+Class treasurer|Ingat-yaman ng klase|Class treasurer
+Library volunteer|Tumutulong sa library|Library volunteer
+Volleyball player|Manlalaro ng volleyball|Volleyball player
+Canteen helper|Tumutulong sa canteen|Canteen helper
+Club president|Pangulo ng club|Club president
+Garden keeper|Tagaalaga ng hardin|Garden keeper
+Shy|Mahiyain|Shy type
+Joker|Palabiro|Joker
+Competitive|Palaban|Competitive
+Kind|Mabait|Mabait
+Strict|Istrikto|Strict
+Dramatic|Madrama|Dramatic
+Once hid a friend’s slippers.|Minsan nang nagtago ng tsinelas ng kaibigan.|Once nagtago ng tsinelas ng friend.
+Always late to meetings.|Laging late sa miting.|Laging late sa meetings.
+Was blamed unfairly before.|Napagbintangan na dati kahit walang sala.|Na-blame na dati kahit walang kasalanan.
+Loves pulling pranks.|Mahilig mang-prank.|Mahilig mag-prank.
+Has a clean record.|Malinis ang rekord.|Clean ang record.
+Forgets to return things.|Laging nakakalimot magsauli.|Laging nakakalimot mag-return ng gamit.
+Wanted to prank a friend.|Gustong i-prank ang kaibigan.|Gustong i-prank ang friend.
+Was bored after class.|Nabagot pagkatapos ng klase.|Na-bored after class.
+Lost a dare last week.|Natalo sa dare noong isang linggo.|Natalo sa dare last week.
+Needed the prize money.|Kailangan ng perang premyo.|Need ang prize money.
+Was left out of the committee.|Hindi naisama sa komite.|Na-left out sa committee.
+Wanted to embarrass the officers.|Gustong ipahiya ang mga opisyal.|Gustong ipahiya ang officers.
+Was removed from the group.|Tinanggal sa grupo.|Na-remove sa group.
+Feared a failing grade.|Takot bumagsak.|Takot mag-fail.
+Had an argument with the leader.|Nakaaway ang lider.|Nakaaway ang leader.
+Owes someone money.|May utang sa iba.|May utang.
+Was caught breaking curfew.|Nahuling lumabag sa curfew.|Nahuli sa curfew.
+Held a grudge from last year.|May tampo pa mula noong isang taon.|May galit pa from last year.
+Room 204, second floor|Room 204, ikalawang palapag|Room 204, second floor
+Home Economics room|Silid ng Home Economics|Home Economics room
+Student council office|Opisina ng student council|Student council office
+Principal’s office|Opisina ng principal|Principal’s office
+Computer laboratory|Computer lab|Computer lab
+Audio-visual room|Audio-visual room|AV room
+Treasurer’s office, third floor|Opisina ng ingat-yaman, ikatlong palapag|Treasurer’s office, third floor
+Back gate guardhouse|Guardhouse sa likurang gate|Guardhouse sa back gate
+Next case|Susunod na kaso|Next case
+Next chapter|Susunod na kabanata|Next chapter
+New run|Ulit mula simula|New run
+End run|Tapusin na|End run
+Case closed|Sarado na ang kaso|Case closed
+Cold case · unsolved|Malamig na kaso · di nalutas|Cold case · unsolved
+Questions used|Nagamit na tanong|Questions used
+Lives left|Natirang buhay|Lives left
+XP earned|Nakuhang XP|XP earned
+Final streak|Huling streak|Final streak
+Best streak|Pinakamahabang streak|Best streak
+top rank|pinakamataas na ranggo|top rank
+Share card|I-share ang card|Share card
+Makes a picture without spoilers|Larawang walang spoiler|Picture na walang spoilers
+Copy result|Kopyahin ang resulta|Copy result
+Result card saved to your downloads.|Na-save ang result card sa downloads mo.|Na-save sa downloads mo ang result card.
+Result copied.|Nakopya na.|Na-copy na.
+You found a new item.|May bago kang nakitang gamit.|May new item ka.
+Costs one question|Bawas isang tanong|Minus one question
+CASE CLOSED|SARADO ANG KASO|CASE CLOSED
+COLD CASE|DI NALUTAS|COLD CASE
+Can you find the liar?|Mahuhuli mo ba ang sinungaling?|Mahuhuli mo ba ang liar?
+`;
+
+// Text with numbers or names inside. $1, $2 are the parts that change; $T1 is that part translated.
+export const PATTERNS = [
+  [/^(\d+) heart(?:s)?$/, '$1 puso', '$1 hearts'],
+  [/^(\d+) questions?$/, '$1 tanong', '$1 questions'],
+  [/^(\d+) cleared$/, '$1 malinis na', '$1 cleared'],
+  [/^(\d+) min timer$/, '$1 min na oras', '$1 min timer'],
+  [/^(\d+) hearts? · (\d+) questions · (\d+) cleared at the start( · 3 minute clock)?$/, '$1 puso · $2 tanong · $3 malinis agad$T4', '$1 hearts · $2 questions · $3 cleared at start$T4'],
+  [/^ · 3 minute clock$/, ' · 3 minutong oras', ' · 3-minute timer'],
+  [/^Foundation Week · (\d+) of (\d+) chapters solved$/, 'Foundation Week · $1 sa $2 kabanata ang nalutas', 'Foundation Week · $1 of $2 chapters solved'],
+  [/^(\d+) of (\d+) unlocked · Rank: (.+) · (\d+) XP$/, '$1 sa $2 ang nabuksan · Ranggo: $T3 · $4 XP', '$1 of $2 unlocked · Rank: $T3 · $4 XP'],
+  [/^(\d+) of (\d+)$/, '$1 sa $2', '$1 of $2'],
+  [/^(\d+) solved · fastest (\d+)s$/, '$1 nalutas · pinakamabilis $2s', '$1 solved · fastest $2s'],
+  [/^(\d+) of (\d+) XP to (.+)$/, '$1 sa $2 XP para maging $T3', '$1 of $2 XP to $T3'],
+  [/^(\d+) XP to (.+)$/, '$1 XP pa para maging $T2', '$1 XP to $T2'],
+  [/^(.+) · (\d+) XP to (.+)$/, '$T1 · $2 XP pa para maging $T3', '$T1 · $2 XP to $T3'],
+  [/^(\d+) XP, top rank$/, '$1 XP, pinakamataas na', '$1 XP, top rank'],
+  [/^(.+) · top rank$/, '$T1 · pinakamataas na', '$T1 · top rank'],
+  [/^Welcome, (.+)$/, 'Kumusta, $1', 'Welcome, $1'],
+  [/^Notifications, (\d+) unread$/, 'Mga abiso, $1 hindi pa nabasa', 'Notifications, $1 unread'],
+  [/^Unread \((\d+)\)$/, 'Di pa nabasa ($1)', 'Unread ($1)'],
+  [/^Read \((\d+)\)$/, 'Nabasa na ($1)', 'Read ($1)'],
+  [/^Achievement unlocked: (.+)$/, 'Nakamit mo: $T1', 'Achievement unlocked: $T1'],
+  [/^(Daily|Easy|Medium|Hard|Hell|Endless) case solved\.$/, 'Nalutas ang $T1 na kaso.', 'Solved ang $1 case.'],
+  [/^(Daily|Easy|Medium|Hard|Hell|Endless) case lost\.$/, 'Talo sa $T1 na kaso.', 'Lost ang $1 case.'],
+  [/^(Easy|Medium|Hard|Hell|Endless) case( · daily)?( · story)?$/, '$1 na kaso$T2$T3', '$1 case$T2$T3'],
+  [/^(Easy|Medium|Hard|Hell|Endless)( · daily)?( · story)$/, '$1$T2$T3', '$1$T2$T3'],
+  [/^(Easy|Medium|Hard|Hell|Endless)( · daily)$/, '$1$T2', '$1$T2'],
+  [/^· daily$/, '· araw-araw', '· daily'],
+  [/^· story$/, '· kuwento', '· story'],
+  [/^Picture (\d)$/, 'Larawan $1', 'Picture $1'],
+  [/^(\w+), (neutral|nervous|annoyed|angry|caught|relieved|defensive|stalling|blaming|refusing)$/, '$1, $T2', '$1, $2'],
+  [/^(Easy|Medium|Hard|Hell|Endless), (Won|Lost|Quit)$/, '$1, $T2', '$1, $2'],
+  [/^Step (\d+) of (\d+)$/, 'Hakbang $1 sa $2', 'Step $1 of $2'],
+  [/^Player (\d)$/, 'Manlalaro $1', 'Player $1'],
+  [/^(\d+) hearts left$/, '$1 puso na lang', '$1 hearts left'],
+  [/^Sample incident: (.+)$/, 'Sampol na insidente: $T1', 'Sample incident: $T1'],
+  [/^Pass and play · (.+)$/, 'Pasa-pasang laro · $1', 'Pass and play · $1'],
+  [/^Endless · case (\d+)$/, 'Endless · kaso $1', 'Endless · case $1'],
+  [/^(\d+) cases? shown$/, '$1 kaso ang nakikita', '$1 cases shown'],
+  [/^(\d) of 3 stars$/, '$1 sa 3 bituin', '$1 of 3 stars'],
+  [/^Replace your history with (\d+) saved cases\?$/, 'Papalitan ang kasaysayan mo ng $1 naka-save na kaso. Sige?', 'Replace ang history mo ng $1 saved cases?'],
+];

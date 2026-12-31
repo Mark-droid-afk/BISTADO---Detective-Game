@@ -1,0 +1,64 @@
+// The settings page.
+import { button, openModal } from './ui.js';
+import { save, cleanEntry } from './store.js';
+import { forget } from './saved.js';
+import { VIEWS, shell, applyPreferences } from './shell.js';
+import { showTutorial } from './extras.js';
+import { escape } from './dashboard.js';
+import { LANGUAGES } from './lang.js';
+import { tr } from './translate.js';
+
+const TRUST_ICONS = { '❤️':'Heart', '🤝':'Handshake', '🎩':'Hat', '🔬':'Microscope', '🔍':'Magnifier' };
+const SIZES = { small:'Small', medium:'Medium', large:'Large' };
+
+VIEWS.settings = data => {
+  const refresh = () => { save(data); applyPreferences(data); VIEWS.settings(data); };
+  const toggle = (key, label) => `<label class="row">${label}<input type="checkbox" role="switch" data-action="toggle:${key}" ${data[key] ? 'checked' : ''}></label>`;
+  const select = (id, label, options) => `<label class="row">${label}<select id="${id}">${Object.entries(options)
+    .map(([value, name]) => `<option value="${value}" ${data[id] === value ? 'selected' : ''}>${name}</option>`).join('')}</select></label>`;
+  const card = (title, body) => `<section class="card stack tight"><h2>${title}</h2>${body}</section>`;
+  const icons = Object.fromEntries(Object.entries(TRUST_ICONS).map(([icon, name]) => [icon, `${icon} ${name}`]));
+
+  shell(data, 'settings', 'Settings', `<div class="grid settings">
+    ${card('Profile', `<label class="row">Detective name<input type="text" id="name" maxlength="20" placeholder="Your name" value="${escape(data.name)}"></label>`)}
+    ${card('Language and voice', `${select('lang', 'Language', LANGUAGES)}${toggle('voice', 'Read answers aloud')}`)}
+    ${card('Look', `${toggle('dark', 'Dark mode')}${select('textSize', 'Text size', SIZES)}${toggle('contrast', 'High contrast')}${toggle('calm', 'Reduce motion')}`)}
+    ${card('Sound', `${toggle('music', 'Background music')}${toggle('sound', 'Sound effects')}${toggle('rain', 'Rain ambience')}<label class="row">Volume<input type="range" id="volume" min="0" max="100" value="${data.volume}"></label>`)}
+    ${card('Gameplay', `${select('icon', 'Trust icon', icons)}${toggle('hints', 'Allow hints')}${toggle('highlight', 'Highlight contradictions (Easy and Medium)')}${toggle('noTimer', 'No timer in Hell (no bonus)')}${button('Replay tutorial', 'tutorial')}`)}
+    ${card('Notifications', `${toggle('muted', 'Mute pop-ups')}${button('Allow system notifications', 'allow')}`)}
+    ${card('Data', `${button('Back up progress', 'download')}<label class="btn">Restore a backup<input type="file" id="restore" accept=".json" hidden></label>${button('Reset history', 'reset')}`)}
+  </div>`, {
+    toggle: key => { data[key] = !data[key]; refresh(); },
+    tutorial: () => showTutorial(),
+    allow: () => window.Notification?.requestPermission(),
+    download: () => {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([JSON.stringify({ name:data.name, story:data.story, log:data.log, best:data.best, bonus:data.bonus }, null, 2)]));
+      link.download = 'bistado-backup.json';
+      link.click();
+    },
+    reset: () => {
+      if (!confirm(tr('Delete all history, achievements and streaks?'))) return;
+      Object.assign(data, { log:[], notices:[], bonus:0, best:0, story:0 });
+      forget();
+      refresh();
+    },
+  });
+
+  const on = (id, event, handler) => { document.getElementById(id)[event] = handler; };
+  for (const id of ['textSize', 'icon', 'lang']) on(id, 'onchange', e => { data[id] = e.target.value; refresh(); });
+  on('name', 'oninput', e => { data.name = e.target.value; save(data); });
+  on('volume', 'oninput', e => { data.volume = Number(e.target.value); save(data); applyPreferences(data); });
+  on('restore', 'onchange', async e => {
+    try {
+      const backup = JSON.parse(await e.target.files[0].text());
+      const story = Math.min(5, Math.max(0, Number(backup.story) || 0));
+      const log = Array.isArray(backup) ? backup : backup.log; // older downloads were a plain list
+      if (!Array.isArray(log)) throw new Error('no history');
+      if (!confirm(tr(`Replace your history with ${log.length} saved cases?`))) return;
+      Object.assign(data, { log:log.map(cleanEntry), name:String(backup.name || data.name).slice(0, 20),
+        story, best:Number(backup.best) || 0, bonus:Math.min(Number(backup.bonus) || 0, 90) });
+      refresh();
+    } catch { openModal('<p>That file is not a Bistado backup.</p>'); }
+  });
+};

@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found</title>
+<style>
+  body { margin:0; min-height:100dvh; display:grid; place-content:center; justify-items:center; text-align:center; background:#111318; color:#f1f2f6; font-family:system-ui; }
+  h1 { font-size:clamp(5rem,20vw,10rem); margin:0; }
+  svg { width:90px; animation:search 3s ease-in-out infinite alternate; }
+  a { color:#8f8aff; padding:12px; }
+  @keyframes search { from { transform:translateX(-80px); } to { transform:translateX(80px); } }
+  @media (prefers-reduced-motion:reduce) { svg { animation:none; } }
+</style>
+<h1>404</h1>
+<p>This clue leads nowhere.</p>
+<svg viewBox="0 0 24 24" fill="none" stroke="#8f8aff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<a href="/">Back to the case</a>
+<script>
+  try {
+    const words = { tl:['Hindi nahanap ang page', 'Walang patutunguhan ang palatandaang ito.', 'Balik sa kaso'], taglish:['Page not found', 'Walang pupuntahan ang clue na ’to.', 'Balik sa case'] }[JSON.parse(localStorage.getItem('salarin'))?.lang];
+    if (words) { document.title = words[0]; document.querySelector('p').textContent = words[1]; document.querySelector('a').textContent = words[2]; }
+  } catch { /* stay in English */ }
+</script>
