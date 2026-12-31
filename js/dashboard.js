@@ -5,13 +5,15 @@ import { VIEWS, shell } from './shell.js';
 import { bars, rows, donut, line, stacked } from './charts.js';
 import { restore } from './saved.js';
 import { rankOf, dayStreak, starText } from './progress.js';
-import { dayOf } from './store.js';
+import { dayOf, dateTime } from './store.js';
 
 export const escape = text => String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const RESULTS = { won:'Won', lost:'Lost', quit:'Quit' };
-export const entry = g => `<li><div><b>${g.mode} case${g.daily ? ' · daily' : ''}${g.story ? ' · story' : ''}</b><br><span class="muted">${g.date} · ${g.seconds}s${g.stars ? ` · ${starText(g.stars)}` : ''}</span></div><span class="tag ${g.result}">${RESULTS[g.result]}</span></li>`;
+// When a case was played; older entries only kept the day.
+const played = g => g.at ? dateTime(g.at, document.documentElement.lang === 'fil' ? 'taglish' : 'en') : g.date;
+export const entry = g => `<li><div><b>${g.mode} case${g.daily ? ' · daily' : ''}${g.story ? ' · story' : ''}</b><br><span class="muted">${played(g)} · ${g.seconds}s${g.stars ? ` · ${starText(g.stars)}` : ''}</span></div><span class="tag ${g.result}">${RESULTS[g.result]}</span></li>`;
 
-const row = g => `<tr class="${g.result}"><td><b>${g.mode}${g.daily ? ' · daily' : ''}${g.story ? ' · story' : ''}</b></td><td>${g.date}</td><td>${g.seconds}s</td><td>${g.stars ? starText(g.stars) : '–'}</td><td><span class="tag ${g.result}">${RESULTS[g.result]}</span></td></tr>`;
+const row = g => `<tr class="${g.result}"><td><b>${g.mode}${g.daily ? ' · daily' : ''}${g.story ? ' · story' : ''}</b></td><td><time>${played(g)}</time></td><td>${g.seconds}s</td><td>${g.stars ? starText(g.stars) : '–'}</td><td><span class="tag ${g.result}">${RESULTS[g.result]}</span></td></tr>`;
 
 // What the charts and activity log show. Kept while the app is open.
 const filter = { period:'all', mode:'all', result:'all' };
@@ -67,7 +69,7 @@ VIEWS.dashboard = data => {
       ${rows('Case types played', types)}
       ${bars('Win rate by mode', modes.map(m => ({ ...m, value: m.games.length ? Math.round(m.games.filter(g => g.won).length / m.games.length * 100) : 0 })), '%', 100)}
       ${bars('Minutes per mode', modes.map(m => ({ ...m, value:minutes(m.games) })))}
-      <div class="card stack tight activity"><h3>Activity log</h3>${view.length ? `<div class="table"><table><thead><tr><th>Case</th><th>Date</th><th>Time</th><th>Stars</th><th>Result</th></tr></thead><tbody>${view.slice(-10).reverse().map(row).join('')}</tbody></table></div>` : `<p class="muted">${total ? 'No cases match this filter.' : 'No cases yet. Open one.'}</p>`}</div>
+      <div class="card stack tight activity"><h3>Activity log</h3>${view.length ? `<div class="table"><table><thead><tr><th>Case</th><th>Played</th><th>Took</th><th>Stars</th><th>Result</th></tr></thead><tbody>${view.slice(-10).reverse().map(row).join('')}</tbody></table></div>` : `<p class="muted">${total ? 'No cases match this filter.' : 'No cases yet. Open one.'}</p>`}</div>
     </div>`, {
     modes: () => VIEWS.modes(),
     resume: () => VIEWS.resume(),

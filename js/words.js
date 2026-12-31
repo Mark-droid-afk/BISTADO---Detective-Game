@@ -3,6 +3,23 @@
 // here has to match the English in the code exactly.
 export const WORDS = `
 Home|Home|Home
+Calling in the suspects…|Tinatawag ang mga suspek…|Tinatawag ang mga suspects…
+New faces are being written for this case.|Isinusulat ang mga bagong mukha para sa kasong ito.|Sinusulat ang new faces para sa case na ’to.
+Use built-in suspects|Gamitin ang nakahandang suspek|Use built-in suspects
+AI suspects (needs internet and a server)|Mga suspek na gawa ng AI (kailangan ng internet at server)|AI suspects (need ng internet at server)
+Appearance|Itsura|Itsura
+Nervous habit|Gawi kapag kinakabahan|Nervous habit
+New update available|May bagong update|May new update
+Reload|I-reload|I-reload
+Later|Mamaya na|Later na
+← Back|← Balik|← Back
+Open case|Bukas na kaso|Open case
+Day|Araw|Day
+Solved|Nalutas|Solved
+Open|Bukas|Open
+Played|Nilaro|Played
+Took|Tagal|Took
+3 min timer|3 min na oras|3 min timer
 Awards|Parangal|Awards
 neutral|kalmado|neutral
 nervous|kinakabahan|kabado
@@ -48,7 +65,7 @@ New in the office|Bago sa opisina|New sa office
 More ways to play|Iba pang paraan ng paglalaro|More ways to play
 Story|Kuwento|Story
 Story mode|Story mode|Story mode
-Five linked cases during Foundation Week.|Limang magkakakonektang kaso sa Foundation Week.|Five connected cases this Foundation Week.
+Four stories and twenty cases, a different one for every difficulty.|Apat na kuwento at dalawampung kaso, iba sa bawat hirap.|Four stories at twenty cases, iba sa bawat difficulty.
 Daily|Araw-araw|Daily
 Daily case|Kaso ng araw|Daily case
 One new case every day, the same for everyone who opens it that day.|Isang bagong kaso araw-araw, pare-pareho sa lahat ng magbubukas sa araw na iyon.|One new case everyday, same sa lahat ng mag-open that day.
@@ -347,7 +364,7 @@ Solve 5 Hard cases.|Lumutas ng 5 Hard na kaso.|Solve 5 Hard cases.
 Hell walker|Hari ng Hell|Hell walker
 Solve 5 Hell cases.|Lumutas ng 5 Hell na kaso.|Solve 5 Hell cases.
 Story closed|Tapos ang kuwento|Story closed
-Finish all five story chapters.|Tapusin ang limang kabanata.|Finish all five chapters.
+Finish all five chapters of any story.|Tapusin ang limang kabanata ng kahit anong kuwento.|Finish all five chapters ng kahit anong story.
 Crime solver|Panlaban sa krimen|Crime solver
 Solve 3 cases of the Crime type.|Lumutas ng 3 kasong Krimen.|Solve 3 Crime cases.
 Full range|Lahat ng klase|Full range
@@ -489,6 +506,7 @@ export const PATTERNS = [
   [/^Pass and play · (.+)$/, 'Pasa-pasang laro · $1', 'Pass and play · $1'],
   [/^Endless · case (\d+)$/, 'Endless · kaso $1', 'Endless · case $1'],
   [/^(\d+) cases? shown$/, '$1 kaso ang nakikita', '$1 cases shown'],
+  [/^Case opened (.+)$/, 'Binuksan ang kaso nang $1', 'Case opened $1'],
   [/^(\d) of 3 stars$/, '$1 sa 3 bituin', '$1 of 3 stars'],
   [/^Replace your history with (\d+) saved cases\?$/, 'Papalitan ang kasaysayan mo ng $1 naka-save na kaso. Sige?', 'Replace ang history mo ng $1 saved cases?'],
 ];

@@ -3,7 +3,7 @@
 import { WORDS, PATTERNS } from './words.js';
 import { INCIDENTS } from './content.js';
 import { story } from './lang.js';
-import { CHAPTER_TEXT } from './chapters.js';
+import { SAGA_TEXT } from './sagas.js';
 
 let language = 'en';
 const table = new Map();
@@ -11,10 +11,7 @@ for (const row of WORDS.trim().split('\n')) {
   const [en, tl, taglish] = row.split('|');
   table.set(en, [tl, taglish]);
 }
-for (const [title, intro] of CHAPTER_TEXT) {
-  table.set(title[0], title.slice(1));
-  table.set(intro[0], intro.slice(1));
-}
+for (const [en, ...others] of SAGA_TEXT) table.set(en, others);
 
 const column = () => language === 'tl' ? 0 : 1;
 export const missing = new Set(); // English seen on screen with no translation, for checking

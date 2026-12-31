@@ -24,3 +24,18 @@ Install on a phone: deploy the folder to Vercel or GitHub Pages, open it, then "
 - The pictures in `assets/` and the music `assets/music.mp3` ("Night File") were made for this game with code. No stock images or samples are used.
 - To use your own track, replace `assets/music.mp3`.
 - English, casual Tagalog and Taglish: change it with the EN / TL / TG button or in Settings. Menu words are in `js/words.js`; case dialogue is in `js/lang.js`.
+
+## AI suspects (optional)
+Gemini writes six new suspects for a case. The game's rules still pick the culprit and clues, and built-in
+profiles are used when it is off, offline, slow or wrong. The daily case always uses the built-in ones.
+
+1. Create an API key in Google AI Studio.
+2. Copy `.env.example` to `.env.local` and paste the key after `GEMINI_API_KEY=`.
+3. Run `npx vercel dev` instead of `npx serve .`. Never put the key in any file under `js/`.
+4. When deploying to Vercel, add `GEMINI_API_KEY` under Project Settings, Environment Variables.
+
+Free-tier limits apply, and anyone who finds `/api/profiles` on your site can use up your quota. Keep billing off.
+GitHub Pages cannot run `api/`, so it shows built-in suspects only.
+
+## Tests
+`npm test` checks that every case has exactly one solution (needs Node 20 or newer).

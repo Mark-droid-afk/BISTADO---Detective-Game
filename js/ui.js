@@ -32,7 +32,7 @@ export function show(html, actions, screen = '', key = screen) {
   if (!changed) return;
   window.scrollTo({ top:0, behavior:'instant' });
   if (!tabSwitch && screen !== 'case') wipe();
-  skeleton(screen, key);
+  if (key !== 'calling') skeleton(screen, key); // the waiting screen is itself a loading screen
 }
 export function openModal(html, actions = {}) {
   modal.innerHTML = drawIcons(html) + button('Close', 'close', 'class="ghost"');

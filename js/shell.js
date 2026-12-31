@@ -1,4 +1,5 @@
 // The frame around the menu pages: side tabs, and the bell and theme icons at the top right.
+import { dateTime } from './store.js';
 import { show, button, openModal } from './ui.js';
 import { save } from './store.js';
 import { setSound } from './sound.js';
@@ -28,7 +29,7 @@ function inbox(data, redraw) {
   const changed = () => { save(data); redraw(); inbox(data, redraw); };
   const list = read => data.notices.map((n, i) => ({ ...n, i })).filter(n => n.read === read);
   const group = (name, items, read) => items.length ? `<h3>${name} (${items.length})</h3><ul class="inbox">${items.map(n => {
-    const body = `<span>${n.text}</span>${n.day ? `<small>${n.day}</small>` : ''}`;
+    const body = `<span>${n.text}</span>${n.at ? `<small>${dateTime(n.at, data.lang)}</small>` : n.day ? `<small>${n.day}</small>` : ''}`;
     return `<li>${read ? `<div>${body}</div>` : button(body, `read:${n.i}`, 'class="unread" title="Mark as read"')}</li>`;
   }).join('')}</ul>` : '';
   const unread = list(false), read = list(true);
@@ -45,7 +46,7 @@ export function shell(data, active, title, body, actions = {}) {
   const redraw = () => VIEWS[active](data);
   const unread = data.notices.filter(n => !n.read).length;
   show(`<div class="shell">
-    <nav class="side" aria-label="Main"><div class="brand"><img src="icon.svg" alt="" width="96" height="96"><img class="wordmark" src="wordmark.svg" alt="Bistado" width="863" height="140"></div>
+    <nav class="side" aria-label="Main"><div class="brand"><img src="icon.svg" alt="" width="96" height="96"><img class="wordmark" src="wordmark.svg" alt="Bistado" width="863" height="190"></div>
       ${TABS.map(([id, icon, label]) => button(`${icon} <span>${label}</span>`, `go:${id}`, id === active ? 'aria-current="page"' : '')).join('')}
       ${button('🌐 <span>Homepage</span>', 'site', 'class="to-site"')}
     </nav>

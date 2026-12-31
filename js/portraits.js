@@ -38,8 +38,8 @@ const MOODS = {
   refusing:['M42 49h11M67 49h11', 'M50 77h20M54 74v6M62 74v6'],
 };
 
-export function portrait(name, mood = 'neutral') {
-  const [skin, hair, style, shirt, glasses] = LOOKS[name] || LOOKS.Jun;
+export function portrait(name, mood = 'neutral', look) {
+  const [skin, hair, style, shirt, glasses] = look || LOOKS[name] || LOOKS.Jun;
   const [brows, mouth, extra = ''] = MOODS[mood] || MOODS.neutral;
   return `<svg class="portrait ${mood}" viewBox="0 0 120 120" role="img" aria-label="${name}, ${mood}">
     <rect width="120" height="120" fill="#2b3350"/><g fill="${hair}">${BACK[style] || ''}</g>

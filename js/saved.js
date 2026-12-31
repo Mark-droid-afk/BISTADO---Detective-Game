@@ -22,6 +22,7 @@ export function restore() {
     suspects.forEach(s => { s.mate = s.mate === null ? null : suspects[s.mate]; });
     const game = { ...state, places, suspects, culprit:suspects[state.culprit], loner:suspects[state.loner],
       mode:MODES[state.modeKey], scene:SCENES[state.incident], startedAt:Date.now() - state.elapsed };
-    return game.mode && game.scene && game.culprit && places.every(Boolean) ? game : null;
+    const whole = suspects.length === 6 && suspects.every(s => s.name && s.profile && s.place) && Array.isArray(game.notes) && Array.isArray(game.items);
+    return whole && game.mode && game.scene && game.culprit && game.loner && places.every(Boolean) ? game : null;
   } catch { return null; }
 }

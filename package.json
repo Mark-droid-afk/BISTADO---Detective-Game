@@ -1,0 +1,8 @@
+{
+  "name": "bistado",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/rules.test.mjs tests/cast.test.mjs"
+  }
+}

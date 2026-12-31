@@ -1,9 +1,11 @@
 // Case flow only. Other pages have their own files.
 import { MODES, ART, BACKDROPS } from './content.js';
 import { t, line, statement, story, factOf, truthOf, lieOf, pickText, speechCode } from './lang.js';
-import { CHAPTERS } from './story.js';
+import { SAGAS, levelOf } from './story.js';
 import { createCase, ask, accuse, useHint, seeded, contradictions } from './rules.js';
 import { addProfiles } from './profiles.js';
+import { applyCast, takeCast, fetchCast, aiPossible } from './cast.js';
+import { watchForUpdates } from './update.js';
 import { showWelcome } from './welcome.js';
 import { showTutorial, findItem, itemText } from './extras.js';
 import { VIEWS, applyPreferences, nextLanguage } from './shell.js';
@@ -22,11 +24,11 @@ import { play as sound, speak, hush } from './sound.js';
 import { openSite } from './welcome.js';
 import { finishLoading } from './loader.js';
 import { notify } from './notify.js';
-import { load, save, dayOf, cleanEntry } from './store.js';
+import { load, save, dayOf, clockTime, cleanEntry } from './store.js';
 import { show, button, openModal, closeModal } from './ui.js';
 import { drawIcons } from './icons.js';
 
-const face = s => ART[s.name] ? `<img class="portrait ${s.mood}" src="${ART[s.name]}" alt="${s.name}, ${s.mood}">` : portrait(s.name, s.mood);
+const face = s => !s.look && ART[s.name] ? `<img class="portrait ${s.mood}" src="${ART[s.name]}" alt="${s.name}, ${s.mood}">` : portrait(s.name, s.mood, s.look);
 const backdrop = () => document.body.style.setProperty('--photo', `url('${new URL(BACKDROPS[game.incident], document.baseURI)}')`);
 const LABELS = ['', 'Clear', '50-50', 'Suspect'];
 const data = load();
@@ -112,16 +114,40 @@ function tick() {
   }, 1000);
 }
 
-// `choice` is a mode key or 'daily'. `run` carries an Endless streak into the next case.
+// Waits for AI suspects when they are on and reachable. The daily case is the same for everyone,
+// so it always uses the built-in ones.
+let request = 0;
 function start(choice, run, chapter, players) {
+  const mine = ++request;
+  const go = cast => {
+    if (mine !== request) return; // skipped, backed out, or another case was chosen
+    request += 1;
+    begin(choice, run, chapter, players, cast);
+    if (cast) fetchCast(choice); // get the next set ready
+  };
+  if (choice === 'daily' || !data.ai) return go(null);
+  const cast = takeCast(choice);
+  if (cast || !aiPossible()) return go(cast);
+  hush();
+  clearInterval(timer);
+  show(`<div class="page narrow calling"><h1>Calling in the suspects…</h1><p class="muted">New faces are being written for this case.</p><div class="calling-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="actions">${button('← Back', 'back')}${button('Use built-in suspects', 'skip', 'class="primary"')}</div></div>`,
+    { back:() => { request += 1; home(); }, skip:() => go(null) }, 'case', 'calling');
+  fetchCast(choice).then(found => { if (mine === request) takeCast(choice); go(found); });
+}
+
+// `choice` is a mode key or 'daily'. `run` carries an Endless streak into the next case.
+function begin(choice, run, chapter, players, cast) {
   hush();
   clearInterval(timer);
   dropSaved();
   const daily = choice === 'daily';
   const modeKey = daily ? 'medium' : choice;
   const random = daily ? seeded(dayOf()) : Math.random;
-  game = createCase(modeKey, random, CHAPTERS[chapter]?.incident);
+  const part = chapter === undefined ? null : SAGAS[modeKey].chapters[chapter];
+  game = createCase(modeKey, random, part?.incident);
   addProfiles(game.suspects, random, game.offense);
+  if (cast) applyCast(game.suspects, cast);
   game.chapter = chapter;
   game.daily = daily;
   if (modeKey === 'endless') {
@@ -142,19 +168,36 @@ function start(choice, run, chapter, players) {
   game.suspects.forEach(suspect => Object.assign(suspect, { chat:[], pressure:0, trust:70 }));
   backdrop();
   const names = game.suspects.filter(s => game.cleared.includes(s.id)).map(s => s.name).join(` ${t('and')} `);
-  const label = players ? `Pass and play · ${game.mode.label}` : daily ? 'Daily case' : game.run ? `Endless · case ${game.run.solved + 1}` : chapter === undefined ? game.mode.label : pickText(CHAPTERS[chapter].title);
+  const label = players ? `Pass and play · ${game.mode.label}` : daily ? 'Daily case' : game.run ? `Endless · case ${game.run.solved + 1}` : part ? pickText(part.title) : game.mode.label;
   const today = new Date().toLocaleDateString(data.lang === 'tl' ? 'fil-PH' : 'en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
   const { title, text } = story(game.incident);
+  const row = (name, value) => `<div><dt>${name}</dt><dd>${value}</dd></div>`;
+  // Going back before any question is asked does not count as quitting.
+  const back = () => {
+    clearInterval(timer);
+    hush();
+    forget();
+    game.over = true;
+    if (part) return VIEWS.story(data);
+    home();
+    if (players) modes();
+  };
   sound('start');
-  show(`<div class="page narrow"><p class="eyebrow">${label} · ${t('briefing')}</p><h1>${title}</h1>
-    <div class="card brief">${chapter === undefined ? '' : `<p><em>${pickText(CHAPTERS[chapter].intro)}</em></p>`}<dl class="when"><div><dt>${t('date')}</dt><dd>${today}</dd></div><div><dt>${t('time')}</dt><dd>${game.scene.time}</dd></div><div><dt>${t('place')}</dt><dd>${game.scene.place}</dd></div></dl>
-    <p>${text}</p><p class="muted">${t('six')}</p>
-    <p class="quote">${names ? t('clears', { names }) : t('noClues')}</p></div>
-    <div class="actions">${button(t('see'), 'lineup', 'class="primary"')}</div></div>`, { lineup }, 'case', 'intro');
+  show(`<div class="page briefing">
+    <div class="brief-top">${button('← Back', 'back')}<time>Case opened ${clockTime(game.startedAt, data.lang)}</time></div>
+    <article class="dossier-file" data-file="${players ? 'Pass and play' : daily ? 'Daily case' : game.mode.label}">
+      <header><p class="eyebrow">${label} · ${t('briefing')}</p><h1>${title}</h1></header>
+      <p class="stamp">Open case</p>
+      <dl class="when">${row(t('date'), today)}${row(t('time'), game.scene.time)}${row(t('place'), game.scene.place)}</dl>
+      <figure class="scene"><img src="${BACKDROPS[game.incident]}" alt=""></figure>
+      <div class="report-text">${part ? `<p class="lead">${pickText(part.intro)}</p>` : ''}<p>${text}</p><p>${t('six')}</p>
+        <p class="torn">${names ? t('clears', { names }) : t('noClues')}</p></div>
+    </article>
+    <div class="actions">${button(t('see'), 'lineup', 'class="primary"')}</div></div>`, { lineup, back }, 'case', 'intro');
   keep(game);
 }
 
-VIEWS.chapter = i => start(Object.hasOwn(MODES, data.storyMode) ? data.storyMode : CHAPTERS[i].mode, undefined, i);
+VIEWS.chapter = i => start(levelOf(data), undefined, i);
 
 // New players get the tutorial first. Hell goes through the mode page so the clock does not run behind it.
 VIEWS.play = choice => {
@@ -169,12 +212,17 @@ VIEWS.modes = modes;
 
 const status = () => `<div class="card hud">${game.party ? `<span><b>${t('turn', { name:game.party.names[game.party.turn] })}</b></span>` : `<span class="hearts" aria-label="${game.hearts} hearts left">${data.icon.repeat(game.hearts)}</span>`}<span>Questions: <b>${game.questions}</b></span>${game.run ? `<span>Streak: <b>${game.run.solved}</b></span>` : ''}${game.timed ? `<span>Time: <b id="clock">${game.left}s</b></span>` : ''}</div>`;
 
-const PROFILE = [['Role', 'role'], ['Personality', 'trait'], ['History', 'history'], ['Friend', 'friend'], ['Rival', 'rival'], ['Possible motive', 'motive']];
+// AI profiles carry text in three languages and two extra lines; built-in ones are plain English.
+const PROFILE = [['Role', 'role'], ['Appearance', 'appearance'], ['Personality', 'personality'], ['History', 'history'], ['Nervous habit', 'habit'], ['Friend', 'friend'], ['Rival', 'rival'], ['Possible motive', 'motive']];
+const profileRows = s => PROFILE.map(([name, key]) => {
+  const value = s.profile[key] ?? (key === 'personality' ? s.profile.trait : undefined);
+  return value === undefined ? '' : `<div><dt>${name}</dt><dd>${Array.isArray(value) ? pickText(value) : value}</dd></div>`;
+}).join('');
 const chip = s => game.cleared.includes(s.id) ? `✅ ${t('cleared')}` : s.label ? t(s.label) : t('unlabelled');
 const about = id => {
   const s = game.suspects[id];
   openModal(`<div class="dossier"><header><div class="face">${face(s)}</div><div><p class="eyebrow">${t('profile')}</p><h2>${s.name}</h2><span class="chip">${chip(s)}</span></div></header>
-    <dl>${PROFILE.map(([name, key]) => `<div><dt>${name}</dt><dd>${s.profile[key]}</dd></div>`).join('')}</dl>
+    <dl>${profileRows(s)}</dl>
     <aside><b>📌 ${t('noteTitle')}</b><p>${t('noteBody')}</p></aside></div>`);
 };
 const aboutButton = id => button('📝', `about:${id}`, 'class="round" aria-label="Background" title="Background"');
@@ -306,13 +354,16 @@ const gauges = s => {
   const state = trustState(s);
   return `${bar(t('trust'), s.trust ?? 70, `trust-${state}`)}<p class="trust-note ${state}">${t(state)}</p>${bar(t('pressure'), s.pressure, 'loss')}`;
 };
-const bubbles = (s, list) => list.map(([q, a]) => `<p class="msg me">${q}</p><p class="msg them"><b>${s.name}</b>${a}</p>`).join('');
+const bubbles = (s, list) => list.map(([q, a, at]) => {
+  const stamp = at ? `<time>${clockTime(at, data.lang)}</time>` : '';
+  return `<p class="msg me">${q}${stamp}</p><p class="msg them"><b>${s.name}</b>${a}${stamp}</p>`;
+}).join('');
 
 let refreshRoom = () => {};
 function room(id) {
   const s = game.suspects[id];
   const asked = type => game.notes.some(n => n.key === `${id}-${type}`);
-  const say = pair => { s.chat.push(pair); sound('ask'); speak(pair[1], speechCode()); };
+  const say = pair => { s.chat.push([...pair, Date.now()]); sound('ask'); speak(pair[1], speechCode()); };
   const find = selector => document.querySelector(`#app ${selector}`);
   let shown = s.chat.length;
   // Updates the parts that changed, so the conversation never blinks or reloads.
@@ -382,7 +433,7 @@ function room(id) {
     <nav class="switcher" aria-label="${t('switch')}">${switcher(id)}</nav>
     <div class="card profile" data-id="${id}">
       <div class="who"><div class="face">${face(s)}</div><h2>${s.name}</h2><span class="muted">${chip(s)}</span><div class="gauges">${gauges(s)}</div><p class="muted trust-tip">${t('trustTip')}</p></div>
-      <dl class="details">${PROFILE.map(([name, key]) => `<div><dt>${name}</dt><dd>${s.profile[key]}</dd></div>`).join('')}</dl>
+      <dl class="details">${profileRows(s)}</dl>
     </div>
     <div class="interview">
       <div class="card stack tight"><h3>${t('statements')}</h3><div class="chat" id="chat" aria-live="polite">${bubbles(s, s.chat) || `<p class="muted">${t('start')}</p>`}</div></div>
@@ -445,8 +496,8 @@ function confirm(id) {
 function record(result) {
   const before = achievements(data).filter(a => a.done).map(a => a.title);
   if (game.run && result === 'won') data.best = Math.max(data.best, game.run.solved);
-  if (result === 'won' && game.chapter === data.story) data.story += 1;
-  data.log.push(cleanEntry({ modeKey:game.modeKey, result, day:dayOf(), offense:game.offense, daily:game.daily, story:game.chapter !== undefined, hint:game.hinted,
+  if (result === 'won' && game.chapter === (data.progress[game.modeKey] || 0)) data.progress[game.modeKey] = game.chapter + 1;
+  data.log.push(cleanEntry({ modeKey:game.modeKey, result, day:dayOf(), at:Date.now(), offense:game.offense, daily:game.daily, story:game.chapter !== undefined, hint:game.hinted,
     flawless: result === 'won' && game.hearts === game.startHearts, seconds:Math.round((Date.now() - game.startedAt) / 1000),
     stars: result === 'won' ? starsFor(game.hearts < game.startHearts, game.hinted) : 0 }));
   save(data);
@@ -478,7 +529,7 @@ function finish(won) {
   const rank = rankOf(data);
   const stat = (name, value) => `<div><dt>${name}</dt><dd>${value}</dd></div>`;
   const again = next ? button('Next case', 'next', 'class="primary"')
-    : game.chapter !== undefined ? button(won && game.chapter < CHAPTERS.length - 1 ? 'Next chapter' : 'Story', 'chapters', 'class="primary"')
+    : game.chapter !== undefined ? button(won && game.chapter < SAGAS[game.modeKey].chapters.length - 1 ? 'Next chapter' : 'Story', 'chapters', 'class="primary"')
     : game.daily ? '' : button(run ? 'New run' : 'Play again', 'again', 'class="primary"');
   show(`<div class="page report-page"><article class="card report ${won ? 'won' : 'lost'}">
     <header><div class="folder" data-file="#${String(data.log.length).padStart(3, '0')}">
@@ -489,6 +540,7 @@ function finish(won) {
       <p class="muted">${story(game.incident).title} ${game.scene.place}, ${game.scene.time}.</p>
     </div></header>
     <section>
+      ${won && game.chapter !== undefined ? `<p class="after">${pickText(SAGAS[game.modeKey].chapters[game.chapter].outro)}</p>` : ''}
       <h2>${t('did', { name:culprit.name })}</h2>
       <div class="fact-grid">
         <div class="quote"><b>${t('alibi')}</b><p>${t('alibiText', { culprit:culprit.name, loner:loner.name })}</p></div>
@@ -534,4 +586,6 @@ showWelcome(home, VIEWS.play, {
   toggle: () => { data.dark = !data.dark; save(data); applyPreferences(data); },
 });
 finishLoading();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+watchForUpdates();
+// Closing the tab in the middle of a case keeps the latest state.
+addEventListener('pagehide', () => { if (document.body.dataset.screen === 'case') keep(game); });

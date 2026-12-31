@@ -2,9 +2,20 @@
 import { MODES, INCIDENTS } from './content.js';
 
 const KEY = 'salarin';
-const defaults = () => ({ dark:true, icon:'❤️', textSize:'medium', name:'', sound:true, music:true, volume:60, rain:false, hints:true,
-  seenTutorial:false, lang:'en', voice:false, highlight:false, story:0, storyMode:'easy', bonus:0, best:0, log:[], notices:[] });
+const BACKUP = 'salarin-backup';
+const read = key => {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
+  } catch { return null; }
+};
+const defaults = () => ({ dark:true, icon:'❤️', textSize:'medium', name:'', sound:true, music:true, volume:60, hints:true,
+  seenTutorial:false, ai:true, lang:'en', voice:false, highlight:false, progress:{}, storyMode:'easy', bonus:0, best:0, log:[], notices:[] });
 const two = n => String(n).padStart(2, '0');
+// "3:05 PM" and "Dec 31, 3:05 PM", in the chosen language.
+const locale = lang => lang === 'tl' ? 'fil-PH' : 'en-US';
+export const clockTime = (ms, lang) => new Date(ms).toLocaleTimeString(locale(lang), { hour:'numeric', minute:'2-digit' });
+export const dateTime = (ms, lang) => new Date(ms).toLocaleString(locale(lang), { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' });
 export const dayOf = (date = new Date()) => `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
 
 // Accepts entries saved by older versions, and ignores anything unexpected in a backup file.
@@ -18,14 +29,18 @@ export function cleanEntry(e = {}) {
     offense: Object.hasOwn(INCIDENTS, e.offense) ? e.offense : MODES[modeKey].offense || '',
     seconds: Math.max(0, Number(e.seconds) || 0), daily:Boolean(e.daily), story:Boolean(e.story), hint:Boolean(e.hint), flawless:Boolean(e.flawless),
     stars: Math.min(3, Math.max(0, Math.round(Number(e.stars)) || 0)),
+    at: Number(e.at) || 0,
   };
 }
 
 export function load() {
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* unreadable */ }
+  // If the last save is unreadable, fall back to the copy made before it.
+  const saved = read(KEY) || read(BACKUP) || {};
   const data = { ...defaults(), ...saved };
   if (saved.large) { data.textSize = 'large'; delete data.large; }
+  // Progress used to be one number shared by every difficulty.
+  data.progress = { ...data.progress };
+  if (saved.story) { data.progress.easy = Math.max(data.progress.easy || 0, Number(saved.story) || 0); delete data.story; }
   data.log = (Array.isArray(data.log) ? data.log : []).map(cleanEntry);
   // Older versions also saved in-case pop-ups to the inbox.
   const inCase = ['Item found', 'May nakitang gamit', 'May nahanap na item', 'You found a new item.', 'Result copied.'];
@@ -33,5 +48,6 @@ export function load() {
   return data;
 }
 export function save(data) {
+  try { if (read(KEY)) localStorage.setItem(BACKUP, localStorage.getItem(KEY)); } catch { /* no room for a copy */ }
   try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* storage blocked */ }
 }

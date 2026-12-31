@@ -23,8 +23,8 @@ VIEWS.settings = data => {
     ${card('Profile', `<label class="row">Detective name<input type="text" id="name" maxlength="20" placeholder="Your name" value="${escape(data.name)}"></label>`)}
     ${card('Language and voice', `${select('lang', 'Language', LANGUAGES)}${toggle('voice', 'Read answers aloud')}`)}
     ${card('Look', `${toggle('dark', 'Dark mode')}${select('textSize', 'Text size', SIZES)}${toggle('contrast', 'High contrast')}${toggle('calm', 'Reduce motion')}`)}
-    ${card('Sound', `${toggle('music', 'Background music')}${toggle('sound', 'Sound effects')}${toggle('rain', 'Rain ambience')}<label class="row">Volume<input type="range" id="volume" min="0" max="100" value="${data.volume}"></label>`)}
-    ${card('Gameplay', `${select('icon', 'Trust icon', icons)}${toggle('hints', 'Allow hints')}${toggle('highlight', 'Highlight contradictions (Easy and Medium)')}${toggle('noTimer', 'No timer in Hell (no bonus)')}${button('Replay tutorial', 'tutorial')}`)}
+    ${card('Sound', `${toggle('music', 'Background music')}${toggle('sound', 'Sound effects')}<label class="row">Volume<input type="range" id="volume" min="0" max="100" value="${data.volume}"></label>`)}
+    ${card('Gameplay', `${select('icon', 'Trust icon', icons)}${toggle('hints', 'Allow hints')}${toggle('ai', 'AI suspects (needs internet and a server)')}${toggle('highlight', 'Highlight contradictions (Easy and Medium)')}${toggle('noTimer', 'No timer in Hell (no bonus)')}${button('Replay tutorial', 'tutorial')}`)}
     ${card('Notifications', `${toggle('muted', 'Mute pop-ups')}${button('Allow system notifications', 'allow')}`)}
     ${card('Data', `${button('Back up progress', 'download')}<label class="btn">Restore a backup<input type="file" id="restore" accept=".json" hidden></label>${button('Reset history', 'reset')}`)}
   </div>`, {
@@ -33,13 +33,13 @@ VIEWS.settings = data => {
     allow: () => window.Notification?.requestPermission(),
     download: () => {
       const link = document.createElement('a');
-      link.href = URL.createObjectURL(new Blob([JSON.stringify({ name:data.name, story:data.story, log:data.log, best:data.best, bonus:data.bonus }, null, 2)]));
+      link.href = URL.createObjectURL(new Blob([JSON.stringify({ name:data.name, progress:data.progress, log:data.log, best:data.best, bonus:data.bonus }, null, 2)]));
       link.download = 'bistado-backup.json';
       link.click();
     },
     reset: () => {
       if (!confirm(tr('Delete all history, achievements and streaks?'))) return;
-      Object.assign(data, { log:[], notices:[], bonus:0, best:0, story:0 });
+      Object.assign(data, { log:[], notices:[], bonus:0, best:0, progress:{} });
       forget();
       refresh();
     },
@@ -52,12 +52,13 @@ VIEWS.settings = data => {
   on('restore', 'onchange', async e => {
     try {
       const backup = JSON.parse(await e.target.files[0].text());
-      const story = Math.min(5, Math.max(0, Number(backup.story) || 0));
+      const count = n => Math.min(5, Math.max(0, Math.round(Number(n)) || 0));
+      const progress = Object.fromEntries(['easy', 'medium', 'hard', 'hell'].map(k => [k, count(backup.progress?.[k] ?? (k === 'easy' ? backup.story : 0))]));
       const log = Array.isArray(backup) ? backup : backup.log; // older downloads were a plain list
       if (!Array.isArray(log)) throw new Error('no history');
       if (!confirm(tr(`Replace your history with ${log.length} saved cases?`))) return;
       Object.assign(data, { log:log.map(cleanEntry), name:String(backup.name || data.name).slice(0, 20),
-        story, best:Number(backup.best) || 0, bonus:Math.min(Number(backup.bonus) || 0, 90) });
+        progress, best:Number(backup.best) || 0, bonus:Math.min(Number(backup.bonus) || 0, 90) });
       refresh();
     } catch { openModal('<p>That file is not a Bistado backup.</p>'); }
   });

@@ -16,7 +16,7 @@ const ticker = () => {
 const SLIDES = [['board', 'A wall of notes and photos'], ['slide1', 'A school corridor with footprints'], ['slide2', 'An evidence table with a case file'],
   ['slide3', 'A rainy alley closed off with tape'], ['slide4', 'A classroom timeline on the chalkboard']];
 const carousel = () => `<div class="carousel" data-reveal aria-roledescription="carousel" aria-label="Case scenes">
-  <div class="slides" tabindex="0">${SLIDES.map(([file, alt]) => `<img src="assets/${file}.jpg" alt="${alt}">`).join('')}</div>
+  <div class="slides" tabindex="0">${SLIDES.map(([file, alt]) => `<img src="assets/${file}.jpg" alt="${alt}" loading="lazy">`).join('')}</div>
   <button class="arrow prev" data-step="-1" aria-label="Previous picture">‹</button><button class="arrow next" data-step="1" aria-label="Next picture">›</button>
   <div class="dots">${SLIDES.map((_, i) => `<button data-slide="${i}" aria-label="Picture ${i + 1}" ${i ? '' : 'aria-current="true"'}></button>`).join('')}</div>
 </div>`;
@@ -47,7 +47,7 @@ const home = () => `<section class="hero">
   </div></section>
   <section><div data-reveal>${eyebrow('Difficulty')}<h2>Five ways to be tested</h2><p>From a hidden class bell to an emptied safe.</p></div>${more('modes', 'Compare the modes')}</section>
   <section class="alt"><div data-reveal>${eyebrow('New in the office')}<h2>More ways to play</h2></div>
-    ${files([['Story', 'Story mode', 'Five linked cases during Foundation Week.'],
+    ${files([['Story', 'Story mode', 'Four stories and twenty cases, a different one for every difficulty.'],
       ['Daily', 'Daily case', 'One new case every day, the same for everyone who opens it that day.'],
       ['Streak', 'Endless run', 'Keep solving until your trust runs out.'],
       ['Rank', 'Achievements', 'Earn stars and experience, climb from Rookie to Mastermind and unlock 22 awards.']])}</section>

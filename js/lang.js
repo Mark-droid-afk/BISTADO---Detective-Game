@@ -1,4 +1,5 @@
 // Case text in English, casual Tagalog and Taglish. Menu and website words are in words.js.
+import { NEW_CASES } from './newcases.js';
 import { PLACES, SCENES } from './content.js';
 
 export const LANGUAGES = { en:'English', tl:'Tagalog', taglish:'Taglish' };
@@ -199,6 +200,7 @@ const STORIES = {
   'The treasurer’s safe was emptied.':[['Nalimas ang kaha ng ingat-yaman.', 'Binilang at ikinandado ang kita sa tiket ng foundation night. Pagbalik ng ingat-yaman, bukas ang kaha at walang gasgas.'], ['Nalimas ang safe ng treasurer.', 'Binilang at ni-lock ang ticket money ng foundation night. Pagbalik ng treasurer, open ang safe at walang scratch.']],
   'The night watchman was found murdered.':[['Natagpuang pinatay ang bantay sa gabi.', 'Tuloy pa ang foundation night nang hindi sumagot ang bantay sa radyo. Natagpuan siya sa guardhouse, punit ang logbook.'], ['Na-murder ang night watchman.', 'Ongoing pa ang foundation night nang di nag-radio check ang watchman. Nakita siya sa guardhouse, punit ang logbook.']],
 };
+for (const [, , , , [title], tl, taglish] of NEW_CASES) STORIES[title] = [tl, taglish];
 export function story(incident) {
   const [title, text] = current === 'en' ? [incident, SCENES[incident].story] : STORIES[incident][current === 'tl' ? 0 : 1];
   return { title, text };

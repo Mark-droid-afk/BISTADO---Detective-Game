@@ -1,3 +1,4 @@
+import { NEW_CASES } from './newcases.js';
 // All game text lives here. Add names or cases without touching the logic.
 export const NAMES = ['Bea','Jun','Kiko','Lea','Migs','Nena','Ana','Paolo','Rica','Tomas','Joy','Carlo','Mika','Ben','Trish','Noel'];
 
@@ -67,3 +68,9 @@ export const SCENES = {
   'The night watchman was found murdered.': { time:'6:45 – 7:15 PM', place:'Back gate guardhouse',
     story:'Foundation night was still going when the watchman missed his radio check. He was found in the guardhouse, his logbook torn.' },
 };
+
+for (const [offense, backdrop, time, place, [title, text]] of NEW_CASES) {
+  INCIDENTS[offense].push(title);
+  SCENES[title] = { time, place, story:text };
+  BACKDROPS[title] = `assets/${backdrop}.jpg`;
+}

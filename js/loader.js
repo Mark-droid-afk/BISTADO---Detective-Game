@@ -1,5 +1,6 @@
 // The opening screen (its markup is in index.html) stays until the pictures are ready.
-const PICTURES = ['icon.svg', 'logo.svg', 'assets/silhouette.jpg', 'assets/window.jpg', 'assets/board.jpg', 'assets/duo.jpg'];
+// Only what the first screen shows; the other scenes load when they are needed.
+const PICTURES = ['icon.svg', 'logo.svg', 'assets/silhouette.jpg'];
 const wait = ms => new Promise(done => setTimeout(done, ms));
 const fetchPicture = src => new Promise(done => {
   const image = new Image();

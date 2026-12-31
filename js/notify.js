@@ -5,7 +5,7 @@ import { tr } from './translate.js';
 // keep = false shows a passing pop-up only: things that happen during a case stay out of the inbox.
 export function notify(data, text, keep = true) {
   if (keep) {
-    data.notices = [{ text, read:false, day:dayOf() }, ...(data.notices || [])].slice(0, 20);
+    data.notices = [{ text, read:false, day:dayOf(), at:Date.now() }, ...(data.notices || [])].slice(0, 20);
     save(data);
   }
   if (data.muted) return;

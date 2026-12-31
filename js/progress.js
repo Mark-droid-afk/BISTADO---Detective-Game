@@ -35,7 +35,7 @@ export function achievements(data) {
     ['Lightning', 'Solve a case within 30 seconds.', won.filter(g => g.seconds <= 30).length, 1],
     ['Hard boiled', 'Solve 5 Hard cases.', won.filter(g => g.modeKey === 'hard').length, 5],
     ['Hell walker', 'Solve 5 Hell cases.', won.filter(g => g.modeKey === 'hell').length, 5],
-    ['Story closed', 'Finish all five story chapters.', data.story, 5],
+    ['Story closed', 'Finish all five chapters of any story.', Math.max(0, ...Object.values(data.progress || {}).map(Number)), 5],
     ['Crime solver', 'Solve 3 cases of the Crime type.', won.filter(g => g.offense === 'crime').length, 3],
     ['Full range', 'Solve all four types of case.', new Set(won.map(g => g.offense)).size, 4],
     ['Untouchable', 'Reach a streak of 10 in Endless.', data.best, 10],

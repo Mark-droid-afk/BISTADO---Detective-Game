@@ -1,5 +1,5 @@
-// Small sound effects and rain ambience, generated in the browser (no audio files).
-let context, rainNode, prefs = {};
+// Small sound effects, generated in the browser, and the background music.
+let context, prefs = {};
 
 const audio = () => {
   context ||= new (window.AudioContext || window.webkitAudioContext)();
@@ -75,32 +75,12 @@ export function play(name) {
   }
 }
 
-function updateRain() {
-  if (!context) return; // browsers only allow sound after the first tap
-  if (!prefs.rain) { rainNode?.source.stop(); rainNode = null; return; }
-  if (!rainNode) {
-    const buffer = context.createBuffer(1, context.sampleRate * 2, context.sampleRate);
-    const samples = buffer.getChannelData(0);
-    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
-    const source = context.createBufferSource(), filter = context.createBiquadFilter(), gain = context.createGain();
-    source.buffer = buffer;
-    source.loop = true;
-    filter.type = 'lowpass';
-    filter.frequency.value = 900;
-    source.connect(filter).connect(gain).connect(context.destination);
-    source.start();
-    rainNode = { source, gain };
-  }
-  rainNode.gain.gain.value = level() * .12;
-}
-
-export function setSound(data) { prefs = data; updateRain(); updateMusic(); }
+export function setSound(data) { prefs = data; updateMusic(); }
 
 document.addEventListener('click', event => {
   if (!event.target.closest('button, input, select, a')) return;
-  if (prefs.sound || prefs.rain || prefs.music) audio();
+  if (prefs.sound || prefs.music) audio();
   play('click');
-  updateRain();
   updateMusic();
 });
 
