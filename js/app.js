@@ -1,11 +1,12 @@
 // Case flow only. Other pages have their own files.
 import { MODES, ART, BACKDROPS, NAMES } from './content.js';
-import { t, line, statement, story, factOf, truthOf, lieOf, pickText, speechCode } from './lang.js';
+import { t, line, statement, story, factOf, pickText, speechCode } from './lang.js';
 import { SAGAS, levelOf } from './story.js';
 import { createCase, ask, accuse, useHint, seeded, contradictions } from './rules.js';
 import { typeIn, skipTyping, typing, buzz, verdict, pauseScreen } from './comfort.js';
 import { coach, coachTip, glossary, review } from './learn.js';
 import { newCode, register } from './challenges.js';
+import { whatHappened } from './how.js';
 import { challenges } from './hub.js';
 import './install.js';
 import { addProfiles } from './profiles.js';
@@ -33,7 +34,7 @@ import { load, save, dayOf, clockTime, cleanEntry } from './store.js';
 import { show, button, openModal, closeModal } from './ui.js';
 import { drawIcons } from './icons.js';
 
-const face = s => !s.look && ART[s.name] ? `<img class="portrait ${s.mood}" src="${ART[s.name]}" alt="${s.name}, ${s.mood}">` : portrait(s.name, s.mood, s.look);
+const face = s => !s.look && ART[s.name] ? `<img class="portrait ${s.mood}" src="${ART[s.name]}" alt="${s.name}, ${s.mood}">` : portrait(s.name, s.mood, s.look, [].concat(s.profile?.role ?? '')[0]);
 const backdrop = () => document.body.style.setProperty('--photo', `url('${new URL(BACKDROPS[game.incident], document.baseURI)}')`);
 const LABELS = ['', 'Clear', '50-50', 'Suspect'];
 const data = load();
@@ -689,7 +690,7 @@ function finish(won) {
   const next = run && won;
   const last = data.log.at(-1);
   const summary = `Bistado ${game.daily ? `${tr('Daily')} ${dayOf()}` : game.mode.label}: ${won ? `${tr('Solved')} ${starText(last.stars)}` : tr('COLD CASE')} · ${last.seconds}s`;
-  const { culprit, loner } = game;
+  const { culprit } = game;
   const earned = won ? XP[game.modeKey] + (game.daily ? 15 : 0) + (game.noNotes ? 10 : 0) + (game.weekly && data.log.filter(e => e.weekly === game.weekly && e.won).length === 1 ? 25 : 0) : 0;
   const rank = rankOf(data);
   const stat = (name, value) => `<div><dt>${name}</dt><dd>${value}</dd></div>`;
@@ -709,10 +710,7 @@ function finish(won) {
     <section>
       ${won && game.chapter !== undefined ? `<p class="after">${pickText(SAGAS[game.modeKey].chapters[game.chapter].outro)}</p>` : ''}
       <h2>${t('did', { name:culprit.name })}</h2>
-      <div class="fact-grid">
-        <div class="quote"><b>${t('alibi')}</b><p>${t('alibiText', { culprit:culprit.name, loner:loner.name })}</p></div>
-        <div class="quote"><b>${t('detail')}</b><p>${t('detailText', { culprit:culprit.name, place:culprit.place.name, lie:lieOf(culprit.place.name, game.clue), truth:truthOf(culprit.place.name, game.clue) })}</p></div>
-      </div>
+      ${whatHappened(game, won, face)}
       ${game.code ? `<div class="challenge-code"><span>Challenge code</span><b data-own-words>${game.code}</b>${button('Copy code', 'copyCode')}</div>` : ''}
       <dl class="tally">${stat('Time', `${last.seconds}s`)}${stat('Questions used', game.mode.questions - game.questions)}${stat('Lives left', Math.max(0, game.hearts))}${stat('XP earned', `+${earned}`)}${run ? stat(won ? 'Streak' : 'Final streak', run.solved) + stat('Best streak', data.best) : ''}</dl>
       <div><div class="meter"><i style="width:${rank.percent}%"></i></div><span class="muted">${rank.name} · ${rank.next ? `${rank.need - rank.xp} XP to ${rank.next}` : 'top rank'}</span></div>
@@ -740,7 +738,7 @@ function practiceResult(won) {
   show(`<div class="page report-page"><article class="card report ${won ? 'won' : 'lost'}">
     <header><div class="folder" data-file="${custom ? '#MINE' : '#PRACTICE'}"><figure class="snap"><img src="${BACKDROPS[game.incident]}" alt=""></figure>
       <p class="stamp">${won ? 'Case closed' : 'Cold case · unsolved'}</p><h1>${t(won ? 'solved' : 'escaped')}</h1></div></header>
-    <section><h2>${t('did', { name:culprit.name })}</h2><div class="practice-review">${review(game)}</div></section>
+    <section><h2>${t('did', { name:culprit.name })}</h2>${whatHappened(game, won, face)}<div class="practice-review">${review(game)}</div></section>
     <footer class="actions">${custom ? button('Play again', 'mine', 'class="primary"') + button('Challenges', 'hub') : button('Practice again', 'again', 'class="primary"') + button('Replay this case', 'replay') + button('Choose a mode', 'modes')}${button('Dashboard', 'home', 'data-back')}</footer>
   </article></div>`, { home, modes, hub, again:() => start('practice'), replay:replayLast, mine:() => start('challenge', undefined, undefined, undefined, { mode:custom.level, custom }) }, 'result');
   if (won) confetti();
@@ -748,14 +746,12 @@ function practiceResult(won) {
 
 // Pass and play keeps its own score, so it stays out of the solo records.
 function partyResult(won) {
-  const { culprit, loner, party } = game;
+  const { culprit, party } = game;
   sound(won ? 'win' : 'lose');
   show(`<div class="page report-page"><article class="card report ${won ? 'won' : 'lost'}">
     <header><div class="folder" data-file="#PARTY"><figure class="snap"><img src="${BACKDROPS[game.incident]}" alt=""></figure>
       <p class="stamp">${won ? 'Case closed' : 'Cold case · unsolved'}</p><h1>${won ? t('winner', { name:party.names[party.turn] }) : t('escaped')}</h1></div></header>
-    <section><h2>${t('did', { name:culprit.name })}</h2>
-      <div class="fact-grid"><div class="quote"><b>${t('alibi')}</b><p>${t('alibiText', { culprit:culprit.name, loner:loner.name })}</p></div>
-      <div class="quote"><b>${t('detail')}</b><p>${t('detailText', { culprit:culprit.name, place:culprit.place.name, lie:lieOf(culprit.place.name, game.clue), truth:truthOf(culprit.place.name, game.clue) })}</p></div></div></section>
+    <section><h2>${t('did', { name:culprit.name })}</h2>${whatHappened(game, won, face)}</section>
     <footer class="actions">${button('Play again', 'again', 'class="primary"')}${button('Dashboard', 'home')}</footer>
   </article></div>`, { home, again:() => start(game.modeKey, undefined, undefined, party.names) }, 'result');
   if (won) confetti();

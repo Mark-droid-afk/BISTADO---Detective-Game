@@ -19,6 +19,15 @@ const TEXT = {
   youHeard:['You heard this', 'Narinig mo ito', 'Narinig mo ’to'], youMissed:['You never asked this', 'Hindi mo ito naitanong', 'Hindi mo ’to na-ask'],
   falseSight:['This was false. The truth: {truth}.', 'Hindi ito totoo. Ang totoo: {truth}.', 'False ’to. Ang totoo: {truth}.'],
   lonerTruth:['This was true, so {name} lied about company.', 'Totoo ito, kaya nagsinungaling si {name} tungkol sa kasama.', 'True ’to, kaya nag-lie si {name} tungkol sa kasama.'],
+  culprit:['The culprit', 'Ang salarin', 'Ang culprit'],
+  confess:['“All right. You got me. I should have kept my story simple.”', '“Sige na, huli na ako. Dapat simple lang ang kuwento ko.”', '“Fine, huli na ako. Dapat simple lang ang story ko.”'],
+  gloat:['“Too bad, detective. I was sure you would work it out.”', '“Sayang, detektib. Akala ko mahuhuli mo ako.”', '“Sayang, detective. Akala ko mahuhuli mo ako.”'],
+  how:['What really happened', 'Ang totoong nangyari', 'Ano talaga ang nangyari'],
+  howWhy:['Why', 'Bakit', 'Bakit'], howDid:['What they did', 'Ang ginawa', 'Ang ginawa'], howCover:['The cover story', 'Ang palusot', 'Ang palusot'],
+  howSlip:['The slip', 'Ang pagkakamali', 'Ang mistake'], howCatch:['How to catch it', 'Paano sana mahuhuli', 'Paano sana mahuli'],
+  coverText:['Afterwards {culprit} claimed to have been at the {place} with {loner}. {loner} was there alone and never saw {culprit}.', 'Pagkatapos, sinabi ni {culprit} na nasa {place} siya kasama si {loner}. Mag-isa roon si {loner} at hindi nakita si {culprit}.', 'After that, sabi ni {culprit} nasa {place} siya with {loner}. Mag-isa lang si {loner} doon at di nakita si {culprit}.'],
+  slipText:['Never having been there, {culprit} had to guess: “{lie}”. In fact, {truth}.', 'Dahil wala naman doon, nanghula si {culprit}: “{lie}”. Ang totoo, {truth}.', 'Dahil wala naman doon, nanghula si {culprit}: “{lie}”. Ang totoo, {truth}.'],
+  catchText:['Ask {culprit} “What did you notice?” and check it against the Facts, or ask {loner} who was with them.', 'Itanong kay {culprit} ang “Ano ang napansin mo?” at itapat sa mga totoo, o itanong kay {loner} kung sino ang kasama niya.', 'I-ask si {culprit} ng “Ano’ng napansin mo?” at i-check sa Facts, o i-ask si {loner} kung sino ang kasama niya.'],
   yourNotes:['Your notes', 'Mga tala mo', 'Notes mo'], whoLies:['Who is lying?', 'Sino ang nagsisinungaling?', 'Sino’ng nagsisinungaling?'],
   clash:['Highlighted statements clash with a fact or with each other.', '’Yung naka-highlight, hindi tugma sa totoo o sa sinabi ng iba.', '’Yung naka-highlight, hindi match sa facts o sa isa’t isa.'],
   quitAsk:['Quit this case? It will be recorded as quit.', 'Iiwan mo na? Malilista ito na iniwan mo.', 'Quit ka na? Mare-record ’to as quit.'],
@@ -139,12 +148,12 @@ const LINES = {
 // place, thing or person that could prove or disprove anything, and the choice never looks
 // at who the culprit is.
 const OPENERS = {
-  Shy:['Um… okay, I’ll try.','Uhm… sige, susubukan ko.','Uhm… okay, I’ll try.'],
-  Joker:['Easy! I thought this would be a hard question.','Ang dali! Akala ko pa naman mahirap.','Easy! Akala ko pa naman hard question.'],
-  Competitive:['Sure. I bet I remember more than anyone here.','Sige. Pustahan, mas marami akong naaalala sa kanila.','Sure. Bet, mas marami akong naaalala sa kanila.'],
-  Kind:['Of course, I want to help you sort this out.','Sige lang, gusto kitang tulungan dito.','Sure, gusto kitang i-help dito.'],
-  Strict:['Listen carefully, because I’ll only say it properly once.','Makinig ka nang mabuti, ha. Isang beses ko lang aayusin ’to.','Listen carefully ha, isang beses ko lang aayusin ’to.'],
-  Dramatic:['Oh, where do I even begin? Fine.','Hay naku, saan ba ako magsisimula? Sige na nga.','OMG, saan ba ako mag-start? Sige na nga.'],
+  Shy:['Um… okay.','Uhm… sige.','Uhm… okay.'],
+  Joker:['That’s easy.','Ang dali naman.','Easy lang ’yan.'],
+  Competitive:['Sure, I remember.','Sige, tanda ko ’yan.','Sure, I remember.'],
+  Kind:['Happy to help.','Sige, tutulong ako.','Sure, help kita.'],
+  Strict:['All right.','Sige.','Okay, fine.'],
+  Dramatic:['Oh, wow. Okay.','Hay naku. Sige.','OMG, okay.'],
 };
 const CLOSERS = {
   with:[['We didn’t do anything strange.','You can ask {name} about it too.','I’m not making this up.'],
@@ -197,7 +206,9 @@ export function statement(game, note, full = false) {
   if (!full) return claim;
   const seed = hash(`${suspect.name}|${note.type}|${game.incident}|${place}`);
   const closers = CLOSERS[note.type === 'see' ? 'see' : suspect.mate ? 'with' : 'alone'][index()];
-  return [OPENERS[suspect.profile.trait][index()], claim, fill(closers[seed % closers.length], { name:suspect.mate?.name })].join(' ');
+  // A short opener only on the first kind of question, so answers do not all start the same way.
+  const opener = note.type === 'who' ? OPENERS[suspect.profile.trait][index()] : '';
+  return [opener, claim, fill(closers[seed % closers.length], { name:suspect.mate?.name })].filter(Boolean).join(' ');
 }
 
 // [title, story] per incident, in Tagalog and Taglish.

@@ -964,3 +964,16 @@ dialog select { width:100%; margin-bottom:10px; }
 .challenge-code b { font-size:1.4rem; letter-spacing:.1em; margin-right:auto; }
 @media (max-width:768px) { .page.picker.hub > .muted { display:block; } }
 .hub > .muted { padding:16px 20px; border:1px dashed var(--line); border-radius:12px; background:var(--surface); }
+
+/* ---------- What really happened ---------- */
+.culprit { display:grid; grid-template-columns:auto 1fr; gap:4px 16px; align-items:center; padding:16px; border:1px solid var(--line); border-top:5px solid var(--bad); border-radius:12px; background:var(--soft); }
+.culprit .face { width:96px; height:96px; border-radius:14px; overflow:hidden; }
+.culprit .face svg.portrait, .culprit .face img { width:100%; height:100%; }
+.culprit h3, .culprit p { margin:0; }
+.culprit blockquote { grid-column:1/-1; margin:8px 0 0; font-style:italic; }
+.how { list-style:none; margin:0; padding:0; counter-reset:how; }
+.how li { position:relative; counter-increment:how; padding:0 0 18px 46px; }
+.how li::before { content:counter(how); position:absolute; left:0; top:-3px; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:#ffb23f; color:#14100a; font-weight:700; }
+.how li::after { content:''; position:absolute; left:14px; top:30px; bottom:2px; border-left:2px dashed var(--line); }
+.how li:last-child::after { display:none; }
+.how p { margin:4px 0 0; }
