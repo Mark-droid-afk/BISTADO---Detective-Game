@@ -1,11 +1,16 @@
 // Content of the website pages. Keep the facts here in step with rules.js and content.js.
 import { button } from './ui.js';
+import { art } from './art.js';
+import { portrait } from './portraits.js';
 import { MODES, INCIDENTS } from './content.js';
 
 const eyebrow = text => `<p class="eyebrow">${text}</p>`;
-const files = list => `<div class="grid files">${list.map(([tab, title, text, more = '']) =>
-  `<article class="file" data-reveal><span class="tab">${tab}</span><div class="card stack tight"><h3>${title}</h3><p class="muted">${text}</p>${more}</div></article>`).join('')}</div>`;
-const steps = list => `<ol class="steps">${list.map(([title, text]) => `<li data-reveal><div><h3>${title}</h3><p class="muted">${text}</p></div></li>`).join('')}</ol>`;
+// Picture cards: stacked on phones, picture beside the text on tablets, in columns on wide screens.
+const link = (page, text) => `<a class="btn card-go" href="#/${page}">${text}</a>`;
+const cards = list => `<div class="clips count-${list.length}">${list.map(([picture, tag, title, text, action = '']) =>
+  `<article class="clip" data-reveal><figure class="shot">${picture}</figure><div class="clip-text"><p class="tag">${tag}</p><h3>${title}</h3><p>${text}</p>${action}</div></article>`).join('')}</div>`;
+const steps = list => `<ol class="clips rows">${list.map(([picture, title, text], i) =>
+  `<li class="clip" data-reveal><figure class="shot">${art(picture)}</figure><div class="clip-text"><p class="tag">Step ${i + 1}</p><h3>${title}</h3><p>${text}</p></div></li>`).join('')}</ol>`;
 const more = (page, text) => `<p class="center"><a class="btn" href="#/${page}">${text}</a></p>`;
 
 const ticker = () => {
@@ -37,9 +42,9 @@ const home = () => `<section class="hero">
   </section>
   ${ticker()}
   <section><div data-reveal>${eyebrow('The method')}<h2>Three moves to close a case</h2></div>
-    ${files([['File 01', 'Interrogate', 'Ask who suspects were with and what they noticed.'],
-      ['File 02', 'Compare', 'Only the culprit lies. Check each story against the facts.'],
-      ['File 03', 'Accuse', 'Pick your proof. A wrong accusation costs trust.']])}
+    ${cards([[art('interrogate'), 'File 01', 'Interrogate', 'Ask who suspects were with and what they noticed.', link('how', 'How to ask')],
+      [art('compare'), 'File 02', 'Compare', 'Only the culprit lies. Check each story against the facts.', link('preview', 'Try a sample')],
+      [art('accuse'), 'File 03', 'Accuse', 'Pick your proof. A wrong accusation costs trust.', link('modes', 'Compare the modes')]])}
     ${more('how', 'Read the full guide')}</section>
   <section class="alt"><div class="split">
     ${carousel()}
@@ -47,29 +52,29 @@ const home = () => `<section class="hero">
   </div></section>
   <section><div data-reveal>${eyebrow('Difficulty')}<h2>Five ways to be tested</h2><p>From a hidden class bell to an emptied safe.</p></div>${more('modes', 'Compare the modes')}</section>
   <section class="alt"><div data-reveal>${eyebrow('New in the office')}<h2>More ways to play</h2></div>
-    ${files([['Story', 'Story mode', 'Four stories and twenty cases, a different one for every difficulty.'],
-      ['Daily', 'Daily case', 'One new case every day, the same for everyone who opens it that day.'],
-      ['Streak', 'Endless run', 'Keep solving until your trust runs out.'],
-      ['Rank', 'Achievements', 'Earn stars and experience, climb from Rookie to Mastermind and unlock 22 awards.']])}</section>
+    ${cards([[art('story'), 'Story', 'Story mode', 'Four stories and twenty cases, a different one for every difficulty.', button('Enter the office', 'enter', 'class="card-go"')],
+      [art('daily'), 'Daily', 'Daily case', 'One new case every day, the same for everyone who opens it that day.', button('Enter the office', 'enter', 'class="card-go"')],
+      [art('endless'), 'Streak', 'Endless run', 'Keep solving until your trust runs out.', button('Play Endless', 'play:endless', 'class="card-go"')],
+      [art('achievements'), 'Rank', 'Achievements', 'Earn stars and experience, climb from Rookie to Mastermind and unlock 22 awards.', button('Enter the office', 'enter', 'class="card-go"')]])}</section>
   ${invite()}`;
 
 const how = () => `${head('Field guide', 'How to play', 'Everything you need before your first case, in the order you will use it.', 'window')}
   <section>${steps([
-    ['Open a case', 'Choose a mode. You will read when and where it happened, then meet six suspects. In Easy and Medium, a torn note clears some of them right away.'],
-    ['Read the facts', 'The case lists one true fact for each of three places: a detail, a time or an item. Keep these in mind, because every honest statement agrees with them.'],
-    ['Question the suspects', 'Ask “Who was with you?” or “What did you notice?”. Each uses one question from your limit. The other talk buttons are free but prove nothing.'],
-    ['Label and react', 'Mark a suspect Clear, 50-50 or Suspect, and tell them if you like. It changes their mood, not their story.'],
-    ['Accuse with proof', 'Choose who did it, the statement that proves it, and why. A wrong accusation, weak proof or no proof at all costs one trust. Lose it all and the culprit gets away.']])}</section>
+    ['open', 'Open a case', 'Choose a mode. You will read when and where it happened, then meet six suspects. In Easy and Medium, a torn note clears some of them right away.'],
+    ['facts', 'Read the facts', 'The case lists one true fact for each of three places: a detail, a time or an item. Keep these in mind, because every honest statement agrees with them.'],
+    ['question', 'Question the suspects', 'Ask “Who was with you?” or “What did you notice?”. Each uses one question from your limit. The other talk buttons are free but prove nothing.'],
+    ['label', 'Label and react', 'Mark a suspect Clear, 50-50 or Suspect, and tell them if you like. It changes their mood, not their story.'],
+    ['accuse', 'Accuse with proof', 'Choose who did it, the statement that proves it, and why. A wrong accusation, weak proof or no proof at all costs one trust. Lose it all and the culprit gets away.']])}</section>
   ${shots()}
   <section class="alt"><div data-reveal>${eyebrow('The logic')}<h2>How to find the liar</h2></div>
-    ${files([['Rule', 'Pairs back each other up', 'Four honest suspects form two pairs. Each names the other.'],
-      ['Clue', 'One was truly alone', 'One honest suspect says they were alone. The culprit claims to have been with that person.'],
-      ['Proof', 'Two statements convict', 'Use the culprit’s false detail, time or item, or the loner saying they were alone. Once you hear the loner, the culprit’s own claim counts too.']])}</section>
+    ${cards([[art('pairs'), 'Rule', 'Pairs back each other up', 'Four honest suspects form two pairs. Each names the other.'],
+      [art('alone'), 'Clue', 'One was truly alone', 'One honest suspect says they were alone. The culprit claims to have been with that person.'],
+      [art('proof'), 'Proof', 'Two statements convict', 'Use the culprit’s false detail, time or item, or the loner saying they were alone. Once you hear the loner, the culprit’s own claim counts too.']])}</section>
   <section><div data-reveal>${eyebrow('Good to know')}<h2>Tips and extras</h2></div>
-    ${files([['Tip', 'Moods are not proof', 'A suspect can look nervous and still be honest. Trust statements, not faces.'],
-      ['Extra', 'Found items', 'Outside Hell mode you can find up to three items. A receipt clears an innocent, a photo confirms a fact, and you can show items to suspects. On Hard they only give hints.'],
-      ['Extra', 'Evidence board and hints', 'Compare every story side by side and keep notes. Outside Hell, one hint per case clears an innocent for one question.'],
-      ['Extra', 'Make it yours', 'Settings has text size, high contrast, reduced motion, sounds and a choice of trust icon.']])}</section>
+    ${cards([[art('moods'), 'Tip', 'Moods are not proof', 'A suspect can look nervous and still be honest. Trust statements, not faces.'],
+      [art('items'), 'Extra', 'Found items', 'Outside Hell mode you can find up to three items. A receipt clears an innocent, a photo confirms a fact, and you can show items to suspects. On Hard they only give hints.'],
+      [art('board'), 'Extra', 'Evidence board and hints', 'Compare every story side by side and keep notes. Outside Hell, one hint per case clears an innocent for one question.'],
+      [art('settings'), 'Extra', 'Make it yours', 'Settings has text size, high contrast, reduced motion, sounds and a choice of trust icon.']])}</section>
   ${invite()}`;
 
 const shots = () => `<section class="alt"><div data-reveal>${eyebrow('See it in action')}<h2>Inside a case</h2><p>These are real screens from the game.</p></div>
@@ -88,7 +93,7 @@ const preview = () => `${head('Sample case', 'Someone ate the leche flan', 'Read
   <section><div data-reveal>${eyebrow('Step 1')}<h2>The facts</h2><p class="muted">Home Economics room, 3:30 – 4:00 PM. A tray of leche flan was emptied. These were true at that time:</p>
     <ul class="list"><li>At the library, the aircon was broken.</li><li>At the gym, volleyball practice was on.</li><li>At the canteen, only turon was left.</li></ul></div></section>
   <section class="alt"><div data-reveal>${eyebrow('Step 2')}<h2>The statements</h2></div>
-    ${files(statements.map(([name, who, saw]) => [name, `“${who}”`, `“${saw}”`]))}</section>
+    ${cards(statements.map(([name, who, saw]) => [portrait(name), name, `“${who}”`, `“${saw}”`]))}</section>
   <section><div data-reveal>${eyebrow('Step 3')}<h2>Your verdict</h2><p class="muted">Decide first, then open the answer.</p>
     <details class="card"><summary>Reveal the culprit</summary><p><b>Kiko did it.</b> He claims he was with Lea, but Lea says she was alone. His canteen detail is also false: only turon was left, so no siomai was being served.</p></details></div></section>
   ${shots()}

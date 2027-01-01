@@ -2,6 +2,7 @@
 import { drawIcons } from './icons.js';
 import { wipe, skeleton } from './effects.js';
 import { setScene } from './sound.js';
+import { guardBack } from './nav.js';
 
 const app = document.getElementById('app');
 const modal = document.getElementById('modal');
@@ -28,6 +29,7 @@ export function show(html, actions, screen = '', key = screen) {
   app.dataset.screen = screen;
   app.classList.toggle('entering', changed && !tabSwitch); // no replay when a screen only updates
   setScene(screen);
+  guardBack();
   if (screen !== 'case' && screen !== 'result') document.body.style.removeProperty('--photo'); // drop the last case's backdrop
   if (!changed) return;
   window.scrollTo({ top:0, behavior:'instant' });

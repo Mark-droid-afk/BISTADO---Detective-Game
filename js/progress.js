@@ -5,10 +5,13 @@ const RANKS = [[0, 'Rookie'], [50, 'Officer'], [150, 'Inspector'], [400, 'Chief 
 export function rankOf(data) {
   // A daily case only pays once per day, so replaying a known answer earns nothing extra.
   const paid = new Set();
+  const weeks = new Set();
   const xp = data.log.reduce((sum, g) => {
     if (!g.won || (g.daily && paid.has(g.day))) return sum;
     if (g.daily) paid.add(g.day);
-    return sum + XP[g.modeKey] + (g.daily ? 15 : 0);
+    const weekly = g.weekly && !weeks.has(g.weekly) ? 25 : 0;
+    if (g.weekly) weeks.add(g.weekly);
+    return sum + XP[g.modeKey] + (g.daily ? 15 : 0) + (g.noNotes ? 10 : 0) + weekly;
   }, 0);
   const index = RANKS.findLastIndex(([need]) => xp >= need);
   const next = RANKS[index + 1];
@@ -41,6 +44,8 @@ export function achievements(data) {
     ['Untouchable', 'Reach a streak of 10 in Endless.', data.best, 10],
     ['Three in a row', 'Solve 3 cases back to back.', Math.max(0, ...data.log.reduce((runs, g) => [...runs, g.won ? (runs.at(-1) || 0) + 1 : 0], [])), 3],
     ['Comeback', 'Solve a case right after losing one.', data.log.filter((g, i) => g.won && data.log[i - 1]?.result === 'lost').length, 1],
+    ['Steel memory', 'Solve a no-notes challenge.', won.filter(g => g.noNotes).length, 1],
+    ['Weekly regular', 'Solve the weekly case in 3 different weeks.', new Set(won.filter(g => g.weekly).map(g => g.weekly)).size, 3],
   ];
   return list.map(([title, text, have, goal]) => ({ title, text, goal, have:Math.min(have, goal), done:have >= goal }));
 }

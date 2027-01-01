@@ -1,8 +1,12 @@
 // AI-written suspects. They change names, looks and background only: the rules in rules.js
 // still decide who lies. Anything missing or odd means the built-in profiles are used.
+import { STYLES, FACES, EYES, NOSES, OUTFITS, EXTRAS, BEARDS, MARKS } from './portraits.js';
 const VOICES = ['Shy', 'Joker', 'Competitive', 'Kind', 'Strict', 'Dramatic'];
 const SKIN = { light:'#f3d0b1', fair:'#e8b58f', tan:'#d9a27a', brown:'#c68a62', deep:'#b97d55' };
-const STYLES = ['long', 'bob', 'bun', 'pony', 'curly', 'short', 'side', 'spiky', 'buzz'];
+// A drawing option the art does not have is left out, and the face is filled in from the name.
+const FEATURES = { face:FACES, eyes:EYES, nose:NOSES, outfit:OUTFITS, extra:EXTRAS, beard:BEARDS, mark:MARKS };
+const featuresOf = look => Object.fromEntries(Object.entries(FEATURES)
+  .map(([key, list]) => [key, list.includes(look[key]) ? look[key] : null]).filter(([, value]) => value));
 const TAKEN = ['canteen', 'library', 'gym', 'garage', 'garden', 'lobby'];
 
 const clean = (text, limit) => typeof text === 'string' ? text.replace(/[<>&"`{}\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, limit) : '';
@@ -28,7 +32,7 @@ export function readCast(list) {
     const look = p.look || {};
     return { name, friend, rival, role, appearance, personality, history, habit,
       voice:VOICES.includes(p.voice) ? p.voice : null,
-      look:[SKIN[look.skin] || SKIN.tan, colour(look.hairColor, '#1d1412'), STYLES.includes(look.hairStyle) ? look.hairStyle : 'short', colour(look.shirt, '#40535f'), look.glasses === true] };
+      look:[SKIN[look.skin] || SKIN.tan, colour(look.hairColor, '#1d1412'), STYLES.includes(look.hairStyle) ? look.hairStyle : 'short', colour(look.shirt, '#40535f'), look.glasses === true, featuresOf(look)] };
   });
   if (cast.includes(null) || new Set(cast.map(c => c.name.toLowerCase())).size !== 6) return null;
   return cast;

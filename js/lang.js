@@ -8,6 +8,17 @@ export const setLanguage = code => { current = Object.hasOwn(LANGUAGES, code) ? 
 
 // Each entry is [English, Tagalog, Taglish]. {x} is filled in by t().
 const TEXT = {
+  compare:['Compare', 'Paghambingin', 'Compare'], pinned:['Pinned statements', 'Mga naka-pin', 'Pinned statements'], unpin:['Unpin', 'Alisin ang pin', 'Unpin'],
+  noPins:['Tap the pin on a statement to keep it here.', 'Pindutin ang pin sa isang sagot para mapunta rito.', 'Tap mo ang pin sa statement para mapunta rito.'],
+  undoLabel:['Undo label', 'Ibalik ang marka', 'Undo label'],
+  stampRight:['Guilty', 'Huli ka', 'Huli ka'], stampWrong:['Wrong call', 'Sablay', 'Mali ang call'],
+  wasHonest:['{name} told the truth.', 'Totoo ang sinabi ni {name}.', 'Honest si {name}.'],
+  neededProof:['It was {name}, but you accused without proof.', 'Si {name} nga, pero wala kang ipinakitang patunay.', 'Si {name} nga, pero wala kang proof.'],
+  wrongReason:['Right person and a useful statement, but the reason did not fit it.', 'Tama ang tao at ang sinabi niya, pero hindi tugma ang dahilan mo.', 'Tama ang person at statement, pero hindi match ang reason.'],
+  weakProof:['Right person, but that statement does not prove it.', 'Tama ang tao, pero hindi iyon patunay.', 'Tama ang person, pero hindi proof ’yon.'],
+  youHeard:['You heard this', 'Narinig mo ito', 'Narinig mo ’to'], youMissed:['You never asked this', 'Hindi mo ito naitanong', 'Hindi mo ’to na-ask'],
+  falseSight:['This was false. The truth: {truth}.', 'Hindi ito totoo. Ang totoo: {truth}.', 'False ’to. Ang totoo: {truth}.'],
+  lonerTruth:['This was true, so {name} lied about company.', 'Totoo ito, kaya nagsinungaling si {name} tungkol sa kasama.', 'True ’to, kaya nag-lie si {name} tungkol sa kasama.'],
   yourNotes:['Your notes', 'Mga tala mo', 'Notes mo'], whoLies:['Who is lying?', 'Sino ang nagsisinungaling?', 'Sino’ng nagsisinungaling?'],
   clash:['Highlighted statements clash with a fact or with each other.', '’Yung naka-highlight, hindi tugma sa totoo o sa sinabi ng iba.', '’Yung naka-highlight, hindi match sa facts o sa isa’t isa.'],
   quitAsk:['Quit this case? It will be recorded as quit.', 'Iiwan mo na? Malilista ito na iniwan mo.', 'Quit ka na? Mare-record ’to as quit.'],
@@ -61,7 +72,7 @@ const TEXT = {
   solved:['Case solved', 'Nalutas ang kaso', 'Case solved'], escaped:['The culprit got away', 'Nakatakas ang salarin', 'Nakatakas ang culprit'],
   did:['{name} did it', 'Si {name} ang may gawa', 'Si {name} ang may gawa'],
   alibi:['The false alibi', 'Ang pekeng alibi', 'Ang fake alibi'], alibiText:['{culprit} claimed to be with {loner}. {loner} was alone.', 'Sinabi ni {culprit} na kasama niya si {loner}. Mag-isa si {loner}.', 'Sabi ni {culprit}, kasama niya si {loner}. Mag-isa pala si {loner}.'],
-  strings:['Red: where they say they were. Gold: who they say was with them. Blue: your own strings (tie the same two again to remove).', 'Pula: kung nasaan daw sila. Ginto: kung sino ang kasama nila. Asul: sarili mong tali (itali ulit para alisin).', 'Red: kung nasaan daw sila. Gold: sino ang kasama nila. Blue: sarili mong string (i-tie ulit para alisin).'],
+  strings:['Red, solid: where they say they were. Gold, dashed: who they say was with them. Blue, dotted: your own strings (tie the same two again to remove).', 'Pula, buo: kung nasaan daw sila. Ginto, putol-putol: kung sino ang kasama nila. Asul, tuldok: sarili mong tali (itali ulit para alisin).', 'Red, solid: kung nasaan daw sila. Gold, dashed: sino ang kasama nila. Blue, dotted: sarili mong string (i-tie ulit para alisin).'],
   turn:['Turn: {name}', 'Turno: {name}', 'Turn ni {name}'], passTo:['Pass the device to {name}', 'Iabot ang device kay {name}', 'Pass mo na kay {name}'],
   ready:['I’m {name}, continue', 'Ako si {name}, magpatuloy', 'Ako si {name}, continue'], passTurn:['Pass turn', 'Ipasa ang turno', 'Pass turn'],
   outNow:['{name} accused wrongly and is out.', 'Sablay ang turo ni {name}, kaya tanggal na.', 'Mali ang accuse ni {name}, out na.'],
@@ -202,6 +213,8 @@ const STORIES = {
 };
 for (const [, , , , [title], tl, taglish] of NEW_CASES) STORIES[title] = [tl, taglish];
 export function story(incident) {
+  const own = SCENES[incident];
+  if (own?.title) return { title:own.title, text:own.story }; // a case the player wrote
   const [title, text] = current === 'en' ? [incident, SCENES[incident].story] : STORIES[incident][current === 'tl' ? 0 : 1];
   return { title, text };
 }

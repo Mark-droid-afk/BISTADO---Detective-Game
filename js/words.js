@@ -2,7 +2,119 @@
 // English|Tagalog|Taglish. translate.js looks up what is on screen, so the English
 // here has to match the English in the code exactly.
 export const WORDS = `
+Challenges|Mga hamon|Challenges
+Weekly case, no-notes, challenge codes, case packs and your own cases.|Lingguhang kaso, walang tala, mga challenge code, case pack at sarili mong mga kaso.|Weekly case, no-notes, challenge codes, case packs at sarili mong cases.
+Open challenges|Buksan ang mga hamon|Open challenges
+Weekly case|Lingguhang kaso|Weekly case
+Weekly case ✅|Lingguhang kaso ✅|Weekly case ✅
+One Hard case a week, the same for everyone. A solve earns extra XP.|Isang Hard na kaso kada linggo, pareho sa lahat. May dagdag na XP kapag nalutas.|One Hard case per week, same sa lahat. May extra XP kapag na-solve.
+Play this week|Laruin ngayong linggo|Play this week
+No-notes challenge|Hamong walang tala|No-notes challenge
+A Medium case with no evidence board, pins or notes. Keep it in your head.|Medium na kaso na walang evidence board, pin o tala. Sa isip mo lang.|Medium case na walang evidence board, pins o notes. Sa isip mo lang.
+Start no-notes|Simulan nang walang tala|Start no-notes
+Play a code|Maglaro gamit ang code|Play ng code
+Paste a challenge code from a friend, or the code of a case they wrote.|I-paste ang challenge code ng kaibigan, o code ng kasong gawa niya.|I-paste ang challenge code ng friend, o code ng case na gawa niya.
+Case code|Code ng kaso|Case code
+That code does not work. Check that you copied all of it.|Hindi gumagana ang code. Tingnan kung buo ang nakopya mo.|Hindi gumagana ang code. Check kung buo ang na-copy mo.
+Case packs|Mga case pack|Case packs
+Case pack|Case pack|Case pack
+First Week Files|Mga File ng Unang Linggo|First Week Files
+Four easy cases to find your feet.|Apat na madaling kaso para masanay ka.|Four easy cases para masanay ka.
+Pressure Cooker|Pressure Cooker|Pressure Cooker
+Two medium and two hard. Fewer questions, less room.|Dalawang medium at dalawang hard. Mas kaunting tanong, mas masikip.|Two medium at two hard. Fewer questions, less room.
+Lights Out|Patay-Ilaw|Lights Out
+One hard case, then three against the clock.|Isang hard na kaso, tapos tatlong may oras.|One hard case, tapos three na may timer.
+My cases|Mga kaso ko|My cases
+My case|Kaso ko|My case
+Write a case|Gumawa ng kaso|Write ng case
+Nothing written yet. Your own story, your own suspects.|Wala ka pang gawa. Sarili mong kuwento, sarili mong mga suspek.|Wala ka pang gawa. Own story mo, own suspects mo.
+Share|Ibahagi|Share
+Delete|Burahin|Delete
+Delete this case?|Burahin ang kasong ito?|Delete ang case na ’to?
+Share this case|Ibahagi ang kasong ito|Share ang case na ’to
+Send this code to a friend. They paste it under Play a code.|Ipadala ang code sa kaibigan. I-paste niya sa Maglaro gamit ang code.|Send mo ang code sa friend. I-paste niya sa Play ng code.
+Copy|Kopyahin|Copy
+You write the story. The game picks who lies and hides the clue.|Ikaw ang sumulat ng kuwento. Ang laro ang pipili kung sino ang magsisinungaling.|Ikaw ang write ng story. Ang game ang pipili kung sino ang liar.
+What happened|Ano ang nangyari|Ano ang nangyari
+Someone took the last cupcake.|May kumuha ng huling cupcake.|May kumuha ng last cupcake.
+The story|Ang kuwento|Ang story
+Where it was, and when it went missing.|Nasaan ito, at kailan nawala.|Nasaan ito, at kailan nawala.
+Suspect names are optional. Blank boxes get a random name.|Opsyonal ang mga pangalan. Kusang lalagyan ang blangko.|Optional ang names. Random name ang blank.
+Save case|I-save ang kaso|Save case
+Fill in what happened, the story, the place and the time.|Punan ang nangyari, kuwento, lugar at oras.|Fill mo ang nangyari, story, place at time.
+Challenge code|Challenge code|Challenge code
+Copy code|Kopyahin ang code|Copy code
+Code copied.|Nakopya ang code.|Na-copy ang code.
+← Exit|← Lumabas|← Exit
+Saves the case so you can resume it|Ise-save ang kaso para maituloy mo|Ise-save ang case para ma-resume mo
+Case saved. Resume it from the dashboard.|Na-save ang kaso. Ituloy mula sa dashboard.|Na-save ang case. Resume sa dashboard.
+Case progress|Takbo ng kaso|Case progress
+Briefing|Detalye|Briefing
+Question|Tanong|Question
+Verdict|Hatol|Verdict
+Search cases|Maghanap ng kaso|Search ng cases
+No cases match your search.|Walang kasong tugma sa hinahanap mo.|Walang case na match sa search mo.
+Show more|Ipakita pa|Show more
+Install app|I-install ang app|Install app
+App|App|App
+Bistado is installed on this device.|Naka-install na ang Bistado sa device na ito.|Installed na ang Bistado sa device na ’to.
+In Safari, tap Share, then Add to Home Screen.|Sa Safari, pindutin ang Share, tapos Add to Home Screen.|Sa Safari, tap Share, tapos Add to Home Screen.
+Open your browser menu and choose Install app or Add to Home screen.|Buksan ang menu ng browser at piliin ang Install app o Add to Home screen.|Open ang browser menu, piliin ang Install app o Add to Home screen.
+Steel memory|Matalas na memorya|Steel memory
+Solve a no-notes challenge.|Lutasin ang isang hamong walang tala.|Solve ng isang no-notes challenge.
+Weekly regular|Suki ng lingguhan|Weekly regular
+Solve the weekly case in 3 different weeks.|Lutasin ang lingguhang kaso sa 3 magkaibang linggo.|Solve ang weekly case sa 3 different weeks.
+Practice room|Silid-ensayo|Practice room
+No clock and no record, with a tip for every step. A safe place to learn.|Walang oras at walang record, may tip sa bawat hakbang. Ligtas na lugar para matuto.|Walang timer at walang record, may tip every step. Safe place para matuto.
+Start practice|Magsimulang mag-ensayo|Start practice
+Replay last case|Ulitin ang huling kaso|Replay last case
+Replay this case|Ulitin ang kasong ito|Replay this case
+Practice again|Mag-ensayo ulit|Practice ulit
+Guide to lies|Gabay sa mga kasinungalingan|Guide sa lies
+Only one person lies. This is how it shows.|Isa lang ang nagsisinungaling. Ganito mo mahahalata.|Isa lang ang nagli-lie. Ganito mo mahahalata.
+False alibi|Pekeng alibi|Fake alibi
+They say they were with someone who says they were alone.|Sabi niya may kasama siya, pero ang sabi ng kasama ay mag-isa lang siya.|Sabi niya may kasama siya, pero sabi ng kasama, mag-isa siya.
+False detail|Maling detalye|Maling detail
+They say they noticed something that the Facts show is not true: a wrong object, a wrong time or a wrong sight.|May napansin daw siya pero iba ang sinasabi ng mga totoo: maling gamit, maling oras o maling nakita.|May napansin daw siya pero hindi match sa Facts: maling object, maling time o maling nakita.
+Not a lie: nerves|Hindi kasinungalingan: kaba|Hindi lie: kaba
+Looking nervous, annoyed or angry proves nothing. Honest people get upset too.|Walang pinatutunayan ang kaba, inis o galit. Naiinis din ang nagsasabi ng totoo.|Walang proof ang kaba, inis o galit. Naiinis din ang honest.
+Not a lie: dodging|Hindi kasinungalingan: pag-iwas|Hindi lie: pag-iwas
+When trust is low, anyone may avoid a question. It is not evidence.|Kapag mababa ang tiwala, puwedeng umiwas ang kahit sino. Hindi iyon ebidensya.|Kapag low ang trust, puwedeng umiwas kahit sino. Hindi ’yon evidence.
+Not proof: a found lace|Hindi patunay: napulot na ID lace|Hindi proof: napulot na ID lace
+An ID lace with an initial only shows that someone passed by.|Ang ID lace na may inisyal ay nagpapakita lang na may dumaan.|Ang ID lace na may initial, ibig sabihin lang may dumaan.
+Detective tip|Tip sa detektib|Detective tip
+Turn off tips|Patayin ang mga tip|Turn off tips
+Ask both questions. Each one costs a question from your count.|Itanong ang dalawang tanong. Bawas sa bilang mo ang bawat isa.|Itanong mo both questions. Minus one sa count ang bawat isa.
+Start by tapping Interrogate on any suspect.|Magsimula sa pagpindot ng Kausapin sa kahit sinong suspek.|Start ka sa pag-tap ng I-interrogate sa kahit sinong suspect.
+Now ask another suspect. Use the faces at the top to switch.|Ibang suspek naman ang tanungin. Gamitin ang mga mukha sa itaas para lumipat.|Ibang suspect naman. Gamitin ang faces sa taas para mag-switch.
+Question a few more suspects so you can compare their stories.|Magtanong pa sa ibang suspek para maihambing mo ang mga kuwento.|Magtanong pa sa ibang suspects para ma-compare mo ang stories.
+Check each “What did you notice?” answer against the Facts. Then check who says they were with whom.|Itapat sa mga totoo ang bawat sagot sa “Ano ang napansin mo?” Tapos tingnan kung sino ang kasama raw nino.|I-check sa Facts ang bawat sagot sa “Ano’ng napansin mo?” Tapos tingnan kung sino ang kasama raw nino.
+Something you heard does not add up. Pin the statements you doubt, then compare them.|May hindi tugma sa narinig mo. I-pin ang mga pinagdududahan mo, tapos paghambingin.|May hindi match sa narinig mo. I-pin mo ang doubtful, tapos i-compare.
+When two stories clash, accuse, choose the statement and say why.|Kapag nagsalungat ang dalawang kuwento, magturo, piliin ang sinabi at sabihin kung bakit.|Kapag nag-clash ang two stories, mag-accuse, piliin ang statement at sabihin kung bakit.
+Review case|Balikan ang kaso|Review case
+Case review|Pagbabalik-tanaw sa kaso|Case review
+What gave it away|Ang nagbunyag|Ano ang nag-bistado
+Your wrong accusations|Mga sablay mong turo|Mga maling accuse mo
+Pause|Ipahinga|Pause
+Paused|Nakahinto|Paused
+Case paused|Nakahinto ang kaso|Naka-pause ang case
+The clock is stopped.|Nakatigil ang oras.|Stopped ang timer.
+Resume|Ituloy|Resume
+Look closer|Tingnan nang malapitan|Tingnan nang close-up
+Pin this statement|I-pin ang sinabi|I-pin ang statement
+Keys: 1 and 2 ask · ← → switch suspect · N board · C compare · P pause · Space skip typing|Keys: 1 at 2 tanong · ← → lipat ng suspek · N board · C hambing · P pahinga · Space laktawan ang pag-type|Keys: 1 at 2 tanong · ← → switch suspect · N board · C compare · P pause · Space skip typing
+Comfort|Ginhawa|Comfort
+Typing speed|Bilis ng pag-type|Typing speed
+Slow|Mabagal|Slow
+Normal|Katamtaman|Normal
+Fast|Mabilis|Fast
+Instant|Agad|Instant
+Vibration|Pag-vibrate|Vibration
+Tips for new detectives|Mga tip para sa bagong detektib|Tips para sa new detectives
+Left-handed layout|Ayos para sa kaliwete|Layout for left-handed
 Home|Home|Home
+How to ask|Paano magtanong|Paano mag-ask
+Try a sample|Subukan ang halimbawa|Try ng sample
 Calling in the suspects…|Tinatawag ang mga suspek…|Tinatawag ang mga suspects…
 New faces are being written for this case.|Isinusulat ang mga bagong mukha para sa kasong ito.|Sinusulat ang new faces para sa case na ’to.
 Use built-in suspects|Gamitin ang nakahandang suspek|Use built-in suspects
@@ -469,6 +581,9 @@ Can you find the liar?|Mahuhuli mo ba ang sinungaling?|Mahuhuli mo ba ang liar?
 
 // Text with numbers or names inside. $1, $2 are the parts that change; $T1 is that part translated.
 export const PATTERNS = [
+  [/^Step (\d+)$/, 'Hakbang $1', 'Step $1'],
+  [/^1 heart$/, '1 puso', '1 heart'],
+  [/^1 question$/, '1 tanong', '1 question'],
   [/^(\d+) heart(?:s)?$/, '$1 puso', '$1 hearts'],
   [/^(\d+) questions?$/, '$1 tanong', '$1 questions'],
   [/^(\d+) cleared$/, '$1 malinis na', '$1 cleared'],
@@ -492,6 +607,8 @@ export const PATTERNS = [
   [/^(Daily|Easy|Medium|Hard|Hell|Endless) case solved\.$/, 'Nalutas ang $T1 na kaso.', 'Solved ang $1 case.'],
   [/^(Daily|Easy|Medium|Hard|Hell|Endless) case lost\.$/, 'Talo sa $T1 na kaso.', 'Lost ang $1 case.'],
   [/^(Easy|Medium|Hard|Hell|Endless) case( · daily)?( · story)?$/, '$1 na kaso$T2$T3', '$1 case$T2$T3'],
+  [/^(Easy|Medium|Hard|Hell) · weekly$/, '$1 · lingguhan', '$1 · weekly'],
+  [/^(Easy|Medium|Hard|Hell) · no notes$/, '$1 · walang tala', '$1 · no notes'],
   [/^(Easy|Medium|Hard|Hell|Endless)( · daily)?( · story)$/, '$1$T2$T3', '$1$T2$T3'],
   [/^(Easy|Medium|Hard|Hell|Endless)( · daily)$/, '$1$T2', '$1$T2'],
   [/^· daily$/, '· araw-araw', '· daily'],

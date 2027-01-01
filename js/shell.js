@@ -10,7 +10,7 @@ export const VIEWS = {}; // each page adds itself here
 
 export function applyPreferences(data) {
   const root = document.documentElement;
-  for (const key of ['dark', 'contrast', 'calm']) root.classList.toggle(key, Boolean(data[key]));
+  for (const key of ['dark', 'contrast', 'calm', 'lefty']) root.classList.toggle(key, Boolean(data[key]));
   root.style.fontSize = { small:'90%', medium:'100%', large:'118%' }[data.textSize] || '100%';
   setSound(data);
   setLanguage(data.lang);

@@ -1,5 +1,6 @@
 // Saving and loading. The only file that touches localStorage.
 import { MODES, INCIDENTS } from './content.js';
+import { cleanCase } from './challenges.js';
 
 const KEY = 'salarin';
 const BACKUP = 'salarin-backup';
@@ -10,7 +11,7 @@ const read = key => {
   } catch { return null; }
 };
 const defaults = () => ({ dark:true, icon:'❤️', textSize:'medium', name:'', sound:true, music:true, volume:60, hints:true,
-  seenTutorial:false, ai:true, lang:'en', voice:false, highlight:false, progress:{}, storyMode:'easy', bonus:0, best:0, log:[], notices:[] });
+  seenTutorial:false, ai:true, typing:'normal', vibrate:true, lefty:false, coach:true, packs:{}, myCases:[], lang:'en', voice:false, highlight:false, progress:{}, storyMode:'easy', bonus:0, best:0, log:[], notices:[] });
 const two = n => String(n).padStart(2, '0');
 // "3:05 PM" and "Dec 31, 3:05 PM", in the chosen language.
 const locale = lang => lang === 'tl' ? 'fil-PH' : 'en-US';
@@ -30,8 +31,13 @@ export function cleanEntry(e = {}) {
     seconds: Math.max(0, Number(e.seconds) || 0), daily:Boolean(e.daily), story:Boolean(e.story), hint:Boolean(e.hint), flawless:Boolean(e.flawless),
     stars: Math.min(3, Math.max(0, Math.round(Number(e.stars)) || 0)),
     at: Number(e.at) || 0,
+    title: typeof e.title === 'string' && !/[<>&]/.test(e.title) && !e.title.startsWith('custom:') ? e.title.slice(0, 90) : '',
+    weekly: /^\d{4}-W\d\d$/.test(e.weekly) ? e.weekly : '', noNotes:Boolean(e.noNotes),
   };
 }
+
+export const cleanPacks = packs => Object.fromEntries(Object.entries(packs || {})
+  .filter(([key]) => /^[a-z]+:\d$/.test(key)).map(([key, stars]) => [key, Math.min(3, Math.max(0, Math.round(Number(stars)) || 0))]));
 
 export function load() {
   // If the last save is unreadable, fall back to the copy made before it.
@@ -41,6 +47,8 @@ export function load() {
   // Progress used to be one number shared by every difficulty.
   data.progress = { ...data.progress };
   if (saved.story) { data.progress.easy = Math.max(data.progress.easy || 0, Number(saved.story) || 0); delete data.story; }
+  data.packs = cleanPacks(data.packs);
+  data.myCases = (Array.isArray(data.myCases) ? data.myCases : []).map(cleanCase).filter(Boolean).slice(0, 20);
   data.log = (Array.isArray(data.log) ? data.log : []).map(cleanEntry);
   // Older versions also saved in-case pop-ups to the inbox.
   const inCase = ['Item found', 'May nakitang gamit', 'May nahanap na item', 'You found a new item.', 'Result copied.'];

@@ -1,6 +1,8 @@
 // The settings page.
 import { button, openModal } from './ui.js';
-import { save, cleanEntry } from './store.js';
+import { save, cleanEntry, cleanPacks } from './store.js';
+import { cleanCase } from './challenges.js';
+import { install, installHelp, canInstall } from './install.js';
 import { forget } from './saved.js';
 import { VIEWS, shell, applyPreferences } from './shell.js';
 import { showTutorial } from './extras.js';
@@ -9,6 +11,7 @@ import { LANGUAGES } from './lang.js';
 import { tr } from './translate.js';
 
 const TRUST_ICONS = { '❤️':'Heart', '🤝':'Handshake', '🎩':'Hat', '🔬':'Microscope', '🔍':'Magnifier' };
+const SPEEDS = { slow:'Slow', normal:'Normal', fast:'Fast', off:'Instant' };
 const SIZES = { small:'Small', medium:'Medium', large:'Large' };
 
 VIEWS.settings = data => {
@@ -22,31 +25,34 @@ VIEWS.settings = data => {
   shell(data, 'settings', 'Settings', `<div class="grid settings">
     ${card('Profile', `<label class="row">Detective name<input type="text" id="name" maxlength="20" placeholder="Your name" value="${escape(data.name)}"></label>`)}
     ${card('Language and voice', `${select('lang', 'Language', LANGUAGES)}${toggle('voice', 'Read answers aloud')}`)}
-    ${card('Look', `${toggle('dark', 'Dark mode')}${select('textSize', 'Text size', SIZES)}${toggle('contrast', 'High contrast')}${toggle('calm', 'Reduce motion')}`)}
+    ${card('Look', `${toggle('dark', 'Dark mode')}${select('textSize', 'Text size', SIZES)}${toggle('contrast', 'High contrast')}${toggle('calm', 'Reduce motion')}${toggle('lefty', 'Left-handed layout')}`)}
     ${card('Sound', `${toggle('music', 'Background music')}${toggle('sound', 'Sound effects')}<label class="row">Volume<input type="range" id="volume" min="0" max="100" value="${data.volume}"></label>`)}
+    ${card('Comfort', `${select('typing', 'Typing speed', SPEEDS)}${toggle('vibrate', 'Vibration')}${toggle('coach', 'Tips for new detectives')}`)}
     ${card('Gameplay', `${select('icon', 'Trust icon', icons)}${toggle('hints', 'Allow hints')}${toggle('ai', 'AI suspects (needs internet and a server)')}${toggle('highlight', 'Highlight contradictions (Easy and Medium)')}${toggle('noTimer', 'No timer in Hell (no bonus)')}${button('Replay tutorial', 'tutorial')}`)}
     ${card('Notifications', `${toggle('muted', 'Mute pop-ups')}${button('Allow system notifications', 'allow')}`)}
+    ${card('App', `<p class="muted">${installHelp()}</p>${button('Install app', 'install', `class="primary" data-install ${canInstall() ? '' : 'hidden'}`)}`)}
     ${card('Data', `${button('Back up progress', 'download')}<label class="btn">Restore a backup<input type="file" id="restore" accept=".json" hidden></label>${button('Reset history', 'reset')}`)}
   </div>`, {
     toggle: key => { data[key] = !data[key]; refresh(); },
     tutorial: () => showTutorial(),
+    install,
     allow: () => window.Notification?.requestPermission(),
     download: () => {
       const link = document.createElement('a');
-      link.href = URL.createObjectURL(new Blob([JSON.stringify({ name:data.name, progress:data.progress, log:data.log, best:data.best, bonus:data.bonus }, null, 2)]));
+      link.href = URL.createObjectURL(new Blob([JSON.stringify({ name:data.name, progress:data.progress, log:data.log, best:data.best, bonus:data.bonus, packs:data.packs, myCases:data.myCases }, null, 2)]));
       link.download = 'bistado-backup.json';
       link.click();
     },
     reset: () => {
       if (!confirm(tr('Delete all history, achievements and streaks?'))) return;
-      Object.assign(data, { log:[], notices:[], bonus:0, best:0, progress:{} });
+      Object.assign(data, { log:[], notices:[], bonus:0, best:0, progress:{}, packs:{} });
       forget();
       refresh();
     },
   });
 
   const on = (id, event, handler) => { document.getElementById(id)[event] = handler; };
-  for (const id of ['textSize', 'icon', 'lang']) on(id, 'onchange', e => { data[id] = e.target.value; refresh(); });
+  for (const id of ['textSize', 'icon', 'lang', 'typing']) on(id, 'onchange', e => { data[id] = e.target.value; refresh(); });
   on('name', 'oninput', e => { data.name = e.target.value; save(data); });
   on('volume', 'oninput', e => { data.volume = Number(e.target.value); save(data); applyPreferences(data); });
   on('restore', 'onchange', async e => {
@@ -58,6 +64,7 @@ VIEWS.settings = data => {
       if (!Array.isArray(log)) throw new Error('no history');
       if (!confirm(tr(`Replace your history with ${log.length} saved cases?`))) return;
       Object.assign(data, { log:log.map(cleanEntry), name:String(backup.name || data.name).slice(0, 20),
+        packs:cleanPacks(backup.packs), myCases:(Array.isArray(backup.myCases) ? backup.myCases : data.myCases).map(cleanCase).filter(Boolean).slice(0, 20),
         progress, best:Number(backup.best) || 0, bonus:Math.min(Number(backup.bonus) || 0, 90) });
       refresh();
     } catch { openModal('<p>That file is not a Bistado backup.</p>'); }
