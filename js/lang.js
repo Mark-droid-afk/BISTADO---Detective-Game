@@ -1,4 +1,6 @@
 // Case text in English, casual Tagalog and Taglish. Menu and website words are in words.js.
+import { misremembers } from './rules.js';
+import { TOWN_CASES } from './towncases.js';
 import { NEW_CASES } from './newcases.js';
 import { PLACES, SCENES } from './content.js';
 
@@ -12,7 +14,37 @@ const TEXT = {
   noPins:['Tap the pin on a statement to keep it here.', 'Pindutin ang pin sa isang sagot para mapunta rito.', 'Tap mo ang pin sa statement para mapunta rito.'],
   undoLabel:['Undo label', 'Ibalik ang marka', 'Undo label'],
   stampRight:['Guilty', 'Huli ka', 'Huli ka'], stampWrong:['Wrong call', 'Sablay', 'Mali ang call'],
-  wasHonest:['{name} told the truth.', 'Totoo ang sinabi ni {name}.', 'Honest si {name}.'],
+  // Why a wrong accusation failed.
+  whyBacked:['{mate} says {name} was with them at the {place}, and what {name} noticed matches the Facts. Nothing breaks that story.', 'Sabi ni {mate}, kasama niya si {name} sa {place}, at tugma sa totoo ang napansin ni {name}. Walang butas ang kuwento.', 'Sabi ni {mate}, kasama niya si {name} sa {place}, at match sa Facts ang napansin ni {name}. Walang butas ang story.'],
+  whyWitness:['{name} really was alone at the {place}, and noticed things correctly. Someone else used {name} as an alibi.', 'Mag-isa talaga si {name} sa {place}, at tama ang napansin niya. May ibang gumamit sa kaniya bilang alibi.', 'Mag-isa talaga si {name} sa {place}, at tama ang napansin niya. May ibang gumamit sa kanya as alibi.'],
+  whyAlone:['{name} was alone, but being alone is not a crime. Nobody claims to have been with them, and what they noticed is true.', 'Mag-isa nga si {name}, pero hindi krimen ang mag-isa. Walang nagsasabing kasama siya, at totoo ang napansin niya.', 'Mag-isa nga si {name}, pero hindi crime ang mag-isa. Walang nag-claim na kasama siya, at true ang napansin niya.'],
+  whyMuddled:['{name} did get a detail wrong, but {mate} was with them the whole time and says so. A shaky memory is not guilt.', 'Nagkamali nga ng detalye si {name}, pero kasama niya si {mate} buong oras at pinatotohanan iyon. Hindi kasalanan ang malabong alaala.', 'Mali nga ang isang detail ni {name}, pero kasama niya si {mate} the whole time at confirmed ’yon. Hindi guilty ang malabo lang ang memory.'],
+  whySecret:['{name} did lie about being with {mate}. But what {name} noticed is true, so they really were at the {place}. The lie hid something else.', 'Nagsinungaling nga si {name} na kasama niya si {mate}. Pero totoo ang napansin niya, kaya nandoon talaga siya sa {place}. Iba ang itinatago niya.', 'Nag-lie nga si {name} na kasama niya si {mate}. Pero true ang napansin niya, kaya nandoon talaga siya sa {place}. Iba ang tinatago niya.'],
+  whyCover:['{name} is covering for a friend, but what {name} noticed is true. The one who did it could not get the details right.', 'May pinagtatakpan si {name}, pero totoo ang napansin niya. Ang totoong may gawa, hindi makuha ang tamang detalye.', 'May kino-cover si {name}, pero true ang napansin niya. ’Yung totoong gumawa, hindi makuha ang tamang details.'],
+  sayBacked:['“I was not on my own. Ask {mate}, and check what I told you.”', '“Hindi ako nag-iisa. Tanungin mo si {mate}, at i-check mo ang sinabi ko.”', '“Hindi ako mag-isa. Ask mo si {mate}, tapos i-check mo ang sinabi ko.”'],
+  sayAlone:['“I had nobody with me, and I said so. I did not make anything up.”', '“Wala akong kasama, at sinabi ko naman. Wala akong inimbento.”', '“Wala akong kasama, at sinabi ko naman. Wala akong inimbento.”'],
+  sayMuddled:['“Did I get that wrong? My memory is bad, but I never left {mate}’s side.”', '“Nagkamali ba ako? Makakalimutin ako, pero hindi ako humiwalay kay {mate}.”', '“Mali ba ako? Makakalimutin ako, pero hindi ako umalis sa tabi ni {mate}.”'],
+  saySecret:['“Fine! {mate} was not with me. I was {secret}, and I did not want anyone to know.”', '“Sige na! Hindi ko kasama si {mate}. {secret} ako noon, ayoko lang malaman ng iba.”', '“Fine! Hindi ko kasama si {mate}. {secret} ako that time, ayoko lang may makaalam.”'],
+  sayCover:['“Think what you like. I will not drop a friend, but I did not do it.”', '“Bahala ka. Hindi ko ilalaglag ang kaibigan ko, pero hindi ako ang gumawa.”', '“Bahala ka. Hindi ko ilalaglag ang friend ko, pero hindi ako ang gumawa.”'],
+  failNone:['You showed nothing, so this settles nothing.', 'Wala kang ipinakita, kaya walang napatunayan.', 'Wala kang pinakita, kaya walang na-prove.'],
+  failWeak:['That statement does not prove anything about {name}.', 'Walang napatunayan ang salaysay na iyon tungkol kay {name}.', 'Walang pino-prove ang statement na ’yon about kay {name}.'],
+  failReason:['The reason you gave does not fit that statement.', 'Hindi tugma sa salaysay ang dahilan mo.', 'Hindi match sa statement ang reason mo.'],
+  failCompany:['A wrong detail is not enough on this level, because honest people misremember. Show that the story about company is false.', 'Kulang ang maling detalye sa level na ito, dahil nagkakamali rin ang mga tapat. Ipakitang hindi totoo kung sino ang kasama.', 'Kulang ang wrong detail sa level na ’to, kasi nagkakamali rin ang honest. Ipakita mong hindi totoo kung sino ang kasama.'],
+  failBoth:['One clue is not enough on this level. Bring both: a broken alibi and a false detail.', 'Kulang ang isang ebidensya sa level na ito. Dalawa ang dalhin: sirang alibi at maling detalye.', 'Kulang ang isang clue sa level na ’to. Dalawa dapat: broken alibi at false detail.'],
+  nowCleared:['{name} is now marked as cleared.', 'Na-markahan nang walang sala si {name}.', 'Cleared na si {name}.'],
+  proofTwo:['Second proof', 'Pangalawang patunay', 'Second proof'],
+  proofTwoNote:['This level needs a broken alibi and a false detail. Choose the other one.', 'Kailangan sa level na ito ng sirang alibi at maling detalye. Piliin ang isa pa.', 'Kailangan sa level na ’to ng broken alibi at false detail. Piliin mo ’yung isa pa.'],
+  onlyOne:['I only have one', 'Isa lang ang mayroon ako', 'Isa lang meron ako'],
+  rulesTitle:['Rules of this case', 'Patakaran ng kasong ito', 'Rules ng case na ’to'],
+  rule_plain:['Only the culprit lies. One good proof closes the case.', 'Ang may sala lang ang nagsisinungaling. Isang matibay na patunay, sarado na ang kaso.', 'Culprit lang ang nagli-lie. Isang solid na proof, closed na ang case.'],
+  rule_muddled:['Someone honest will get a detail wrong. Only a broken alibi convicts.', 'May isang tapat na magkakamali ng detalye. Sirang alibi lang ang makapagpapatunay.', 'May honest na magkakamali ng detail. Broken alibi lang ang makaka-convict.'],
+  rule_secret:['An honest mistake, and an innocent person hiding a secret. Bring two proofs: alibi and detail.', 'May tapat na nagkakamali, at may inosenteng may itinatago. Dalawang patunay: alibi at detalye.', 'May honest mistake, at may innocent na may secret. Dalawang proof: alibi at detail.'],
+  rule_cover:['A friend is covering for the culprit, so the alibi looks solid. Find who else was there, then bring two proofs.', 'May kaibigang nagtatakip sa may sala, kaya mukhang matibay ang alibi. Hanapin kung sino pa ang nandoon, saka magdala ng dalawang patunay.', 'May friend na nagko-cover sa culprit, kaya mukhang solid ang alibi. Hanapin kung sino pa ang nandoon, tapos dalawang proof.'],
+  coverPair:['Afterwards {culprit} claimed to have been at the {place} with {friend}, and {friend} backed the story. {loner} was there alone and saw neither of them.', 'Pagkatapos, sinabi ni {culprit} na nasa {place} siya kasama si {friend}, at sinang-ayunan ito ni {friend}. Mag-isa roon si {loner} at wala siyang nakita sa dalawa.', 'After that, sabi ni {culprit} nasa {place} siya with {friend}, at sinakyan ’yon ni {friend}. Mag-isa si {loner} doon at wala siyang nakitang isa sa kanila.'],
+  howOthers:['Who else was not straight', 'Sino pa ang hindi tapat', 'Sino pa ang hindi straight'],
+  howMistakes:['Why your accusations failed', 'Bakit sablay ang mga bintang mo', 'Bakit nag-fail ang accusations mo'],
+  catchCompany:['A wrong detail was not enough here. Ask {loner} who was with them.', 'Hindi sapat dito ang maling detalye. Itanong kay {loner} kung sino ang kasama niya.', 'Hindi enough dito ang wrong detail. I-ask si {loner} kung sino ang kasama niya.'],
+  catchBoth:['Two proofs were needed: ask {loner} who was with them, and check what {culprit} noticed against the Facts.', 'Dalawang patunay ang kailangan: itanong kay {loner} kung sino ang kasama niya, at itapat sa mga totoo ang napansin ni {culprit}.', 'Dalawang proof ang kailangan: i-ask si {loner} kung sino ang kasama niya, at i-check sa Facts ang napansin ni {culprit}.'],
   neededProof:['It was {name}, but you accused without proof.', 'Si {name} nga, pero wala kang ipinakitang patunay.', 'Si {name} nga, pero wala kang proof.'],
   wrongReason:['Right person and a useful statement, but the reason did not fit it.', 'Tama ang tao at ang sinabi niya, pero hindi tugma ang dahilan mo.', 'Tama ang person at statement, pero hindi match ang reason.'],
   weakProof:['Right person, but that statement does not prove it.', 'Tama ang tao, pero hindi iyon patunay.', 'Tama ang person, pero hindi proof ’yon.'],
@@ -35,7 +67,9 @@ const TEXT = {
   and:['and', 'at', 'at'],
   briefing:['case briefing', 'detalye ng kaso', 'case briefing'],
   date:['Date', 'Petsa', 'Date'], time:['Time of incident', 'Oras ng pangyayari', 'Time ng incident'], place:['Place', 'Lugar', 'Place'],
-  six:['Six people were still on campus. Each one says where they were. One of them is lying.', 'Anim pa ang naiwan sa school. May kanya-kanyang kuwento kung nasaan sila. Isa sa kanila, nagsisinungaling.', 'Six pa ang naiwan sa campus. Sinasabi nila kung nasaan sila. Isa sa kanila, nagsisinungaling.'],
+  six:['Six people were still on campus. Each one says where they were. One of them did it.', 'Anim pa ang naiwan sa school. May kanya-kanyang kuwento kung nasaan sila. Isa sa kanila ang may gawa.', 'Six pa ang naiwan sa campus. Sinasabi nila kung nasaan sila. Isa sa kanila ang gumawa.'],
+  sixTown:['Six people were still around. Each one says where they were. One of them did it.', 'Anim pa ang naiwan sa paligid. May kanya-kanyang kuwento kung nasaan sila. Isa sa kanila ang may gawa.', 'Six pa ang naiwan sa paligid. Sinasabi nila kung nasaan sila. Isa sa kanila ang gumawa.'],
+  townCase:['Town case', 'Kaso sa bayan', 'Town case'], schoolCase:['School case', 'Kaso sa paaralan', 'School case'],
   clears:['A torn note clears {names}.', 'Ayon sa punit na papel, walang sala sina {names}.', 'May punit na note: cleared sina {names}.'],
   noClues:['No early clues this time.', 'Walang paunang palatandaan ngayon.', 'Walang early clue this time.'],
   see:['See the suspects', 'Tingnan ang mga suspek', 'Tingnan ang suspects'],
@@ -109,6 +143,9 @@ export function t(key, values = {}) {
 
 // Free-talk replies. Picked at random, never based on who the culprit is.
 const LINES = {
+  accused:[['Hey! That is not fair. I did nothing!', 'Me? You have got the wrong person.', 'Are you serious? Check your facts again.'],
+    ['Hoy! Hindi naman tama ’yan. Wala akong ginawa!', 'Ako? Mali ang pinagbibintangan mo.', 'Seryoso ka? Balikan mo ang mga ebidensya mo.'],
+    ['Hoy! Unfair naman ’yan. Wala akong ginawa!', 'Ako? Wrong person ka, promise.', 'Seryoso ka ba? I-check mo ulit ang facts mo.']],
   evade:[['I’d rather not say yet. You haven’t given me a reason to trust you.','Why should I tell you that? You keep looking at me like I did it.','Maybe later. Right now I’m not comfortable talking to you.'],
     ['Ayoko munang sabihin. Parang wala ka namang tiwala sa akin, eh.','Bakit ko sasabihin sa ’yo? Kung makatingin ka, parang ako na agad.','Mamaya na siguro. Hindi pa ako komportableng kausap ka.'],
     ['Ayoko muna sabihin. Parang wala ka namang trust sa akin, eh.','Why should I tell you? Kung makatingin ka, parang ako na agad.','Later na lang. Hindi pa ako comfortable kausap ka.']],
@@ -202,7 +239,7 @@ export function statement(game, note, full = false) {
   const place = suspect.place.name;
   const claim = note.type === 'who'
     ? (suspect.mate ? t('with', { name:suspect.mate.name }) : t('alone'))
-    : t('at', { place, detail: suspect === game.culprit ? lieOf(place, game.clue) : truthOf(place, game.clue) });
+    : t('at', { place, detail: misremembers(game, suspect) ? lieOf(place, game.clue) : truthOf(place, game.clue) });
   if (!full) return claim;
   const seed = hash(`${suspect.name}|${note.type}|${game.incident}|${place}`);
   const closers = CLOSERS[note.type === 'see' ? 'see' : suspect.mate ? 'with' : 'alone'][index()];
@@ -220,9 +257,9 @@ const STORIES = {
   'Someone deleted the group thesis.':[['May nagbura ng thesis ng grupo.', 'Naka-save sa computer ang huling kopya isang araw bago ang pasahan. Pagsapit ng 6:00, walang laman ang folder pati recycle bin.'], ['May nag-delete ng group thesis.', 'Naka-save ang final file one day before deadline. Pag 6:00, empty ang folder pati recycle bin.']],
   'Someone broke the school projector.':[['May nakasira ng projector ng paaralan.', 'Gumagana ang projector sa ensayo. Bago ang palabas, nakita itong nasa sahig at basag ang lente.'], ['May sumira ng school projector.', 'Okay pa ang projector sa rehearsal. Bago ang film showing, nasa floor na ito at crack ang lens.']],
   'The treasurer’s safe was emptied.':[['Nalimas ang kaha ng ingat-yaman.', 'Binilang at ikinandado ang kita sa tiket ng foundation night. Pagbalik ng ingat-yaman, bukas ang kaha at walang gasgas.'], ['Nalimas ang safe ng treasurer.', 'Binilang at ni-lock ang ticket money ng foundation night. Pagbalik ng treasurer, open ang safe at walang scratch.']],
-  'The night watchman was found murdered.':[['Natagpuang pinatay ang bantay sa gabi.', 'Tuloy pa ang foundation night nang hindi sumagot ang bantay sa radyo. Natagpuan siya sa guardhouse, punit ang logbook.'], ['Na-murder ang night watchman.', 'Ongoing pa ang foundation night nang di nag-radio check ang watchman. Nakita siya sa guardhouse, punit ang logbook.']],
+  'The night watchman’s logbook went missing.':[['Nawala ang logbook ng bantay sa gabi.', 'Tuloy pa ang foundation night nang hanapin ng bantay ang logbook niya. Bukas ang drawer at wala na ang libro.'], ['Nawala ang logbook ng night watchman.', 'Ongoing pa ang foundation night nang hanapin ni kuya guard ang logbook niya. Bukas ang drawer at wala na.']],
 };
-for (const [, , , , [title], tl, taglish] of NEW_CASES) STORIES[title] = [tl, taglish];
+for (const [, , , , [title], tl, taglish] of [...NEW_CASES, ...TOWN_CASES]) STORIES[title] = [tl, taglish];
 export function story(incident) {
   const own = SCENES[incident];
   if (own?.title) return { title:own.title, text:own.story }; // a case the player wrote

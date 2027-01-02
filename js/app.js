@@ -1,19 +1,20 @@
 // Case flow only. Other pages have their own files.
-import { MODES, ART, BACKDROPS, NAMES } from './content.js';
-import { t, line, statement, story, factOf, pickText, speechCode } from './lang.js';
+import { MODES, RULES, ENDLESS, TOWN, ART, BACKDROPS, NAMES } from './content.js';
+import { t, line, statement, story, factOf, pickText } from './lang.js';
 import { SAGAS, levelOf } from './story.js';
-import { createCase, ask, accuse, useHint, seeded, contradictions } from './rules.js';
+import { createCase, ask, accuse, useHint, seeded, contradictions, needs, judgeProofs } from './rules.js';
 import { typeIn, skipTyping, typing, buzz, verdict, pauseScreen } from './comfort.js';
-import { coach, coachTip, glossary, review } from './learn.js';
+import { coach, coachTip, glossary, review, failure, defence } from './learn.js';
 import { newCode, register } from './challenges.js';
 import { whatHappened } from './how.js';
 import { challenges } from './hub.js';
 import './install.js';
-import { addProfiles } from './profiles.js';
+import { addProfiles, sexOf } from './profiles.js';
 import { applyCast, takeCast, fetchCast, aiPossible } from './cast.js';
 import { watchForUpdates } from './update.js';
 import { showWelcome } from './welcome.js';
-import { showTutorial, findItem, itemText } from './extras.js';
+import { findItem, itemText } from './extras.js';
+import { tour, endTour } from './tour.js';
 import { VIEWS, applyPreferences, nextLanguage } from './shell.js';
 import { tr } from './translate.js';
 import './dashboard.js';
@@ -26,7 +27,8 @@ import { stringBoard, bindBoard } from './board.js';
 import { itemArt } from './evidence.js';
 import { keep, forget, restore, keepLast, lastCase } from './saved.js';
 import { shareCard } from './share.js';
-import { play as sound, speak, hush } from './sound.js';
+import { play as sound } from './sound.js';
+import { say as voiceLine, hush } from './voice.js';
 import { openSite } from './welcome.js';
 import { finishLoading } from './loader.js';
 import { notify } from './notify.js';
@@ -47,24 +49,23 @@ function home() {
 }
 
 const MODE_NOTES = {
-  easy:'Small mischief and plenty of room to learn.',
-  medium:'Real trouble, with one early clue.',
-  hard:'Serious cases and no early clues.',
-  hell:'One chance, a running clock, a grave crime.',
-  endless:'Case after case. How long is your streak?',
+  easy:'Only the culprit lies. One good proof closes it.',
+  medium:'An honest witness gets a detail wrong. Only a broken alibi counts.',
+  hard:'An innocent person hides a secret. Bring two proofs.',
+  hell:'A friend covers for the culprit. Two proofs, one chance, a clock.',
+  endless:'Starts easy and adds a new trick with each solve.',
 };
 
 function modes() {
   const list = Object.entries(MODES).map(([key, m], i) => `<li><button data-action="start:${key}" class="mode mode-${key}">
     <span class="level"><span>0${i + 1}</span></span>
     <span class="about"><b>${m.label}</b><small>${MODE_NOTES[key]}</small></span>
-    <span class="facts"><small>${m.hearts} ${m.hearts === 1 ? 'heart' : 'hearts'}</small><small>${m.questions} questions</small><small>${m.cleared} cleared</small>${m.seconds ? `<small>${m.seconds / 60} min timer</small>` : ''}</span>
+    <span class="facts"><small>${m.hearts} ${m.hearts === 1 ? 'heart' : 'hearts'}</small><small>${m.questions} questions</small><small>${m.cleared} cleared</small>${m.rule ? `<small>${RULES[m.rule].need.length > 1 ? '2 proofs' : '1 proof'}</small>` : ''}${m.seconds ? `<small>${m.seconds / 60} min timer</small>` : ''}</span>
     <span class="go" aria-hidden="true">→</span></button></li>`).join('');
-  show(`<div class="page picker"><div class="bar-top"><h1>Choose a mode</h1>${button('← Back', 'home', 'data-back')}</div><p class="muted">Work your way down. Each file is harder than the one above it.</p><ol class="modes">${list}</ol>
+  show(`<div class="page picker"><div class="bar-top"><h1>Choose a mode</h1>${button('← Back', 'home', 'data-back')}</div><p class="muted">Work your way down. Each file lies to you in a new way.</p><ol class="modes">${list}</ol>
     <div class="card party"><div><h3>Challenges</h3><p class="muted">Weekly case, no-notes, challenge codes, case packs and your own cases.</p></div>${button('Open challenges', 'hub', 'class="primary"')}</div>
     <div class="card party"><div><h3>Practice room</h3><p class="muted">No clock and no record, with a tip for every step. A safe place to learn.</p></div><div class="actions">${button('Start practice', 'practice', 'class="primary"')}${lastCase() ? button('Replay last case', 'replay') : ''}${button('Guide to lies', 'lies')}</div></div>
     <div class="card party"><div><h3>Pass and play</h3><p class="muted">2 to 4 friends, one device. Take turns asking. A wrong accusation puts you out.</p></div>${button('Set up a game', 'party', 'class="primary"')}</div></div>`, { start: key => start(key), home, party:partySetup, practice:() => start('practice'), replay:replayLast, lies:() => openModal(glossary()), hub }, 'modes');
-  if (!data.seenTutorial) { showTutorial(); data.seenTutorial = true; save(data); }
 }
 
 function hub() {
@@ -154,7 +155,7 @@ function replayLast() {
   dropSaved();
   game = old;
   Object.assign(game, { over:false, practice:true, coach:data.coach !== false, party:undefined, run:undefined, chapter:undefined, daily:false, timed:false,
-    hearts:5, startHearts:5, questions:12, notes:[], items:[], memo:'', board:undefined, pins:[], labelUndo:[], mistakes:[], hinted:false, wary:false,
+    hearts:5, startHearts:5, questions:12, startQuestions:12, notes:[], items:[], memo:'', board:undefined, pins:[], labelUndo:[], mistakes:[], hinted:false, wary:false,
     cleared:[...(game.firstCleared || [])], startedAt:Date.now() });
   game.suspects.forEach(s => Object.assign(s, { mood:'neutral', label:'', memo:'', chat:[], pressure:0, trust:70 }));
   backdrop();
@@ -200,7 +201,8 @@ function begin(choice, run, chapter, players, cast, setup) {
   const key = custom ? register(custom) : undefined;
   const seed = daily ? dayOf() : setup?.seed || (code && `code:${code}`) || key;
   const random = seed ? seeded(seed) : Math.random;
-  game = createCase(modeKey, random, key || setup?.incident || part?.incident);
+  const level = modeKey === 'endless' ? ENDLESS[Math.min(run?.solved || 0, ENDLESS.length - 1)] : undefined;
+  game = createCase(modeKey, random, key || setup?.incident || part?.incident, level);
   if (custom) {
     game.offense = game.mode.offense || 'mischief';
     custom.names.forEach((name, i) => {
@@ -211,7 +213,7 @@ function begin(choice, run, chapter, players, cast, setup) {
     });
   }
   Object.assign(game, { code, custom, weekly:setup?.weekly, noNotes:setup?.noNotes, pack:setup?.pack });
-  addProfiles(game.suspects, random, game.offense);
+  addProfiles(game.suspects, random, game.offense, TOWN.has(game.incident));
   if (cast) applyCast(game.suspects, cast);
   game.chapter = chapter;
   game.daily = daily;
@@ -227,6 +229,7 @@ function begin(choice, run, chapter, players, cast, setup) {
   game.coach = data.coach !== false && !game.noNotes && (practice || (!players && modeKey === 'easy' && !data.log.some(e => e.won)));
   game.firstCleared = [...game.cleared];
   game.startHearts = game.hearts;
+  game.startQuestions = game.questions;
   game.startedAt = Date.now();
   game.timed = Boolean(game.mode.seconds) && !data.noTimer && !players;
   if (game.timed) {
@@ -256,29 +259,41 @@ function begin(choice, run, chapter, players, cast, setup) {
     <div class="brief-top">${button('← Back', 'back', 'data-back')}<time>Case opened ${clockTime(game.startedAt, data.lang)}</time></div>
     ${steps(0)}
     <article class="dossier-file" data-file="${players ? 'Pass and play' : practice ? 'Practice room' : daily ? 'Daily case' : game.mode.label}">
-      <header><p class="eyebrow">${label} · ${t('briefing')}</p><h1>${title}</h1></header>
+      <header><p class="eyebrow">${label} · ${custom ? '' : `${t(TOWN.has(game.incident) ? 'townCase' : 'schoolCase')} · `}${t('briefing')}</p><h1>${title}</h1></header>
       <p class="stamp">Open case</p>
       <dl class="when">${row(t('date'), today)}${row(t('time'), game.scene.time)}${row(t('place'), game.scene.place)}</dl>
       <figure class="scene"><img src="${BACKDROPS[game.incident]}" alt=""></figure>
-      <div class="report-text">${part ? `<p class="lead">${pickText(part.intro)}</p>` : ''}<p>${text}</p><p>${t('six')}</p>
-        <p class="torn">${names ? t('clears', { names }) : t('noClues')}</p></div>
+      <div class="report-text">${part ? `<p class="lead">${pickText(part.intro)}</p>` : ''}<p>${text}</p><p>${t(TOWN.has(game.incident) ? 'sixTown' : 'six')}</p>
+        <p class="torn">${names ? t('clears', { names }) : t('noClues')}</p>
+        <div class="case-rules"><b>${t('rulesTitle')}</b><p>${t(`rule_${game.rule}`)}</p></div></div>
     </article>
     <div class="actions">${button(t('see'), 'lineup', 'class="primary"')}</div></div>`, { lineup, back }, 'case', 'intro');
   keep(game);
+  guide('intro');
 }
 
 VIEWS.chapter = i => start(levelOf(data), undefined, i);
 
-// New players get the tutorial first. Hell goes through the mode page so the clock does not run behind it.
-VIEWS.play = choice => {
-  if (data.seenTutorial) return start(choice);
-  if (choice === 'hell') return modes();
-  start(choice);
-  showTutorial();
-  data.seenTutorial = true;
-  save(data);
-};
+VIEWS.play = choice => start(choice);
 VIEWS.modes = modes;
+
+// A first-time player is walked through each part of a case once. A running clock or a
+// shared device is no place for it.
+function guide(stage) {
+  endTour();
+  if (data.toured === true || data.toured?.includes(stage) || game.timed || game.party) return;
+  const seen = stages => { data.toured = stages; save(data); };
+  // Wait for the page transition to clear before pointing at anything.
+  const show = () => {
+    if (document.querySelector('.wipe')) return setTimeout(show, 150);
+    if (document.body.dataset.screen !== 'case' || !game || game.over) return;
+    tour(stage, () => {
+      const stages = [...new Set([...(data.toured || []), stage])];
+      seen(stages.length === 3 ? true : stages);
+    }, () => seen(true));
+  };
+  setTimeout(show, 60);
+}
 
 // Where the player is in a case.
 const STEPS = ['Briefing', 'Question', 'Compare', 'Accuse', 'Verdict'];
@@ -293,7 +308,7 @@ const PROFILE = [['Role', 'role'], ['Appearance', 'appearance'], ['Personality',
 const profileRows = s => PROFILE.map(([name, key]) => {
   const value = s.profile[key] ?? (key === 'personality' ? s.profile.trait : undefined);
   return value === undefined ? '' : `<div><dt>${name}</dt><dd>${Array.isArray(value) ? pickText(value) : value}</dd></div>`;
-}).join('');
+}).join('') + `<div><dt>Gender</dt><dd>${sexOf(s) === 'f' ? 'Female' : 'Male'}</dd></div>`;
 const chip = s => game.cleared.includes(s.id) ? `✅ ${t('cleared')}` : s.label ? t(s.label) : t('unlabelled');
 const about = id => {
   const s = game.suspects[id];
@@ -457,6 +472,7 @@ function lineup() {
     ${itemList()}</div></div>`,
   { room, confirm, about, notebook, hint, quit, exit, pause, quiet, pass:() => handOff() }, 'case', 'lineup');
   keep(game);
+  guide('lineup');
 }
 
 const modal = () => document.getElementById('modal');
@@ -495,16 +511,16 @@ const gauges = s => {
   const state = trustState(s);
   return `${bar(t('trust'), s.trust ?? 70, `trust-${state}`)}<p class="trust-note ${state}">${t(state)}</p>${bar(t('pressure'), s.pressure, 'loss')}`;
 };
-const bubbles = (s, list) => list.map(([q, a, at, key]) => {
+const bubbles = (s, list, from = 0) => list.map(([q, a, at, key], i) => {
   const stamp = at ? `<time>${clockTime(at, data.lang)}</time>` : '';
-  return `<p class="msg me">${q}${stamp}</p><p class="msg them"><b>${s.name}</b><span class="words">${a}</span>${key && !game.noNotes ? pinButton(key) : ''}${stamp}</p>`;
+  return `<p class="msg me">${q}${stamp}</p><p class="msg them"><b>${s.name}</b><span class="words">${a}</span><button type="button" class="hear" data-say="${from + i}" aria-label="Play voice" title="Play voice">🔊</button>${key && !game.noNotes ? pinButton(key) : ''}${stamp}</p>`;
 }).join('');
 
 let refreshRoom = () => {};
 function room(id) {
   const s = game.suspects[id];
   const asked = type => game.notes.some(n => n.key === `${id}-${type}`);
-  const say = (pair, key) => { s.chat.push([...pair, Date.now(), key]); sound('ask'); buzz(data, 10); speak(pair[1], speechCode()); };
+  const say = (pair, key) => { s.chat.push([...pair, Date.now(), key]); sound('ask'); buzz(data, 10); voiceLine(pair[1], s, game.suspects, data); };
   const find = selector => document.querySelector(`#app ${selector}`);
   let shown = s.chat.length;
   // Updates the parts that changed, so the conversation never blinks or reloads.
@@ -535,7 +551,7 @@ function room(id) {
     const box = find('#chat');
     if (s.chat.length > shown) {
       box.querySelector(':scope > .muted')?.remove();
-      box.insertAdjacentHTML('beforeend', drawIcons(bubbles(s, s.chat.slice(shown))));
+      box.insertAdjacentHTML('beforeend', drawIcons(bubbles(s, s.chat.slice(shown), shown)));
       shown = s.chat.length;
       box.scrollTop = box.scrollHeight;
       typeIn([...box.querySelectorAll('.msg.them .words')].at(-1), data.typing, box);
@@ -619,21 +635,35 @@ function room(id) {
   const box = document.getElementById('chat');
   box.scrollTop = box.scrollHeight;
   // A tap on a pin keeps the statement; a tap anywhere else finishes the typing.
-  box.onclick = event => { const pin = event.target.closest('[data-keep]'); if (pin) togglePin(pin); else skipTyping(); };
+  box.onclick = event => {
+    const pin = event.target.closest('[data-keep]'), hear = event.target.closest('[data-say]');
+    if (pin) return togglePin(pin);
+    // Tapping the speaker turns voices on, if they were off, and plays that line.
+    if (hear) { if (!data.voice) { data.voice = true; save(data); } return voiceLine(s.chat[Number(hear.dataset.say)][1], s, game.suspects, data); }
+    skipTyping();
+  };
   keep(game);
+  guide('room');
 }
 
 // Accusing takes a suspect, then a proof, then the reason.
 function confirm(id) {
   const s = game.suspects[id];
-  const judge = (key, reason) => {
+  const two = needs(game).length > 1;
+  const judge = shown => {
     closeModal();
     sound('accuse');
     const who = game.party?.names[game.party.turn];
     const stamped = (good, text) => { buzz(data, good ? [30, 40, 30, 40, 90] : [90, 60, 140]); verdict(text, good); };
-    if (accuse(game, s, key, reason)) { finish(true); return stamped(true, t('stampRight')); }
-    (game.mistakes ||= []).push({ suspect:s.id, key, reason });
-    if (game.hearts <= 0) { finish(false); return stamped(false, t('stampWrong')); }
+    // The culprit has the last word when the case ends.
+    const lastWord = won => { const c = game.culprit; voiceLine(t(won ? 'confess' : 'gloat').replace(/[“”]/g, ''), c, game.suspects, data, won ? 'caught' : 'relieved'); };
+    const failed = judgeProofs(game, s, shown);
+    if (accuse(game, s, shown)) { finish(true); lastWord(true); return stamped(true, t('stampRight')); }
+    (game.mistakes ||= []).push({ suspect:s.id, failed });
+    // A proof that hits the wrong person still teaches something: they are cleared.
+    const cleared = failed === 'innocent' && !game.cleared.includes(s.id);
+    if (cleared) game.cleared.push(s.id);
+    if (game.hearts <= 0) { finish(false); lastWord(false); return stamped(false, t('stampWrong')); }
     // A wrong accusation closes the accused suspect up and makes the others careful.
     game.suspects.forEach(other => trustBy(other, -15));
     s.trust = 10;
@@ -643,15 +673,23 @@ function confirm(id) {
       return stamped(false, t('stampWrong'));
     }
     lineup();
-    openModal(`<p>${t(key ? 'wrongProof' : 'noProofUsed')} ${t('lostLife', { name:s.name })}</p>`);
+    const reaction = failed === 'innocent' ? defence(game, s) : line('accused');
+    openModal(`<h2>${t(failed === 'none' ? 'noProofUsed' : 'wrongProof')}</h2><p class="quote"><b>${s.name}:</b> ${reaction}</p><p class="reason">${failure(game, s, failed)}</p><p class="muted">${t('lostLife', { name:s.name })}${cleared ? ` ${t('nowCleared', { name:s.name })}` : ''}</p>`);
+    voiceLine(reaction.replace(/[“”]/g, ''), s, game.suspects, data, 'angry');
     stamped(false, t('stampWrong'));
   };
-  const why = key => openModal(`<h2>${t('whyThem', { name:s.name })}</h2><p class="quote">${proofText(game.notes.find(n => n.key === key))}</p>
-    ${button(t('whyCompany'), 'reason:company')}${button(t('whyDetail'), 'reason:detail')}${button(t('whyNervous'), 'reason:nervous')}`, { reason: r => judge(key, r) });
+  const statements = skip => game.notes.filter(n => n.key !== skip).map(n => button(proofText(n), `prove:${n.key}`)).join('');
+  const why = (key, first) => openModal(`<h2>${t('whyThem', { name:s.name })}</h2><p class="quote">${proofText(game.notes.find(n => n.key === key))}</p>
+    ${button(t('whyCompany'), 'reason:company')}${button(t('whyDetail'), 'reason:detail')}${button(t('whyNervous'), 'reason:nervous')}`, { reason: reason => {
+    const shown = [...(first ? [first] : []), { key, reason }];
+    if (!two || first) return judge(shown);
+    openModal(`<h2>${t('proofTwo')}</h2><p class="muted">${t('proofTwoNote')}</p>${statements(key)}${button(t('onlyOne'), 'bluff', 'class="danger"')}`,
+      { prove: next => why(next, shown[0]), bluff: () => judge(shown) });
+  } });
   const proofText = n => `${game.suspects[n.suspect].name}: ${statement(game, n)}`;
   openModal(`${steps(3)}<h2>${t('accuseWho', { name:s.name })}</h2><p>${t(game.notes.length ? 'chooseProof' : 'noProof')}</p>
-    ${game.notes.map(n => button(proofText(n), `prove:${n.key}`)).join('')}
-    ${button(t('bluff'), 'bluff', 'class="danger"')}`, { prove: why, bluff: () => judge(null) });
+    ${statements()}
+    ${button(t('bluff'), 'bluff', 'class="danger"')}`, { prove: key => why(key), bluff: () => judge([]) });
 }
 
 // Saves the case and announces any newly unlocked achievement.
@@ -712,7 +750,7 @@ function finish(won) {
       <h2>${t('did', { name:culprit.name })}</h2>
       ${whatHappened(game, won, face)}
       ${game.code ? `<div class="challenge-code"><span>Challenge code</span><b data-own-words>${game.code}</b>${button('Copy code', 'copyCode')}</div>` : ''}
-      <dl class="tally">${stat('Time', `${last.seconds}s`)}${stat('Questions used', game.mode.questions - game.questions)}${stat('Lives left', Math.max(0, game.hearts))}${stat('XP earned', `+${earned}`)}${run ? stat(won ? 'Streak' : 'Final streak', run.solved) + stat('Best streak', data.best) : ''}</dl>
+      <dl class="tally">${stat('Time', `${last.seconds}s`)}${stat('Questions used', (game.startQuestions ?? game.mode.questions) - game.questions)}${stat('Lives left', Math.max(0, game.hearts))}${stat('XP earned', `+${earned}`)}${run ? stat(won ? 'Streak' : 'Final streak', run.solved) + stat('Best streak', data.best) : ''}</dl>
       <div><div class="meter"><i style="width:${rank.percent}%"></i></div><span class="muted">${rank.name} · ${rank.next ? `${rank.need - rank.xp} XP to ${rank.next}` : 'top rank'}</span></div>
     </section>
     <footer class="actions">${again}${button('Review case', 'review')}${button(next ? 'End run' : 'Dashboard', 'home', again ? 'data-back' : 'class="primary" data-back')}${button('Share card', 'share', 'title="Makes a picture without spoilers"')}${button('Copy result', 'copy')}</footer>
@@ -724,7 +762,7 @@ function finish(won) {
     next: () => start('endless', run),
     again: () => start(game.modeKey),
     chapters: () => VIEWS.story(data),
-    share: () => shareCard({ won, mode:game.daily ? tr('Daily') : game.mode.label, stars:last.stars, seconds:last.seconds, questions:game.mode.questions - game.questions, title:story(game.incident).title })
+    share: () => shareCard({ won, mode:game.daily ? tr('Daily') : game.mode.label, stars:last.stars, seconds:last.seconds, questions:(game.startQuestions ?? game.mode.questions) - game.questions, title:story(game.incident).title })
       .then(result => result === 'saved' && notify(data, 'Result card saved to your downloads.', false)),
     copy: () => navigator.clipboard?.writeText(summary).then(() => notify(data, 'Result copied.', false)),
   }, 'result');

@@ -25,6 +25,11 @@ Install on a phone: deploy the folder to Vercel or GitHub Pages, open it, then "
 - To use your own track, replace `assets/music.mp3`.
 - English, casual Tagalog and Taglish: change it with the EN / TL / TG button or in Settings. Menu words are in `js/words.js`; case dialogue is in `js/lang.js`.
 
+## AI voices
+`api/voice.mjs` turns each suspect's line into speech with Gemini, using the same `GEMINI_API_KEY`.
+Without it (for example under `npx serve .`) the device's own voice is used. Lines already heard are
+kept on the device. Turn voices off in Settings under Language and voice.
+
 ## AI suspects (optional)
 Gemini writes six new suspects for a case. The game's rules still pick the culprit and clues, and built-in
 profiles are used when it is off, offline, slow or wrong. The daily case always uses the built-in ones.

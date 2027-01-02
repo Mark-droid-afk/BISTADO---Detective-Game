@@ -19,7 +19,7 @@ VIEWS.story = data => {
   };
   const files = LEVELS.map(k => button(`<small>${MODES[k].label}</small><b>${pickText(SAGAS[k].name)}</b><span>${solvedIn(data, k)} / 5</span>`,
     `level:${k}`, `class="saga lv-${k}" aria-pressed="${k === level}"`)).join('');
-  const rules = [`${m.hearts} ${m.hearts === 1 ? 'heart' : 'hearts'}`, `${m.questions} questions`, `${m.cleared} cleared`, ...(m.seconds ? ['3 min timer'] : [])];
+  const rules = [`${m.hearts} ${m.hearts === 1 ? 'heart' : 'hearts'}`, `${m.questions} questions`, `${m.cleared} cleared`, ...(m.seconds ? ['4 min timer'] : [])];
   const list = saga.chapters.map((c, i) => {
     const done = i < solved, open = i <= solved, scene = SCENES[c.incident];
     const state = done ? 'Solved' : open ? 'Open' : 'Locked';

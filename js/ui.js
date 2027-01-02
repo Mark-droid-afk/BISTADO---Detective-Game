@@ -1,6 +1,6 @@
 // Small DOM helpers shared by the screens.
 import { drawIcons } from './icons.js';
-import { wipe, skeleton } from './effects.js';
+import { wipe } from './effects.js';
 import { setScene } from './sound.js';
 import { guardBack } from './nav.js';
 
@@ -34,7 +34,6 @@ export function show(html, actions, screen = '', key = screen) {
   if (!changed) return;
   window.scrollTo({ top:0, behavior:'instant' });
   if (!tabSwitch && screen !== 'case') wipe();
-  if (key !== 'calling') skeleton(screen, key); // the waiting screen is itself a loading screen
 }
 export function openModal(html, actions = {}) {
   modal.innerHTML = drawIcons(html) + button('Close', 'close', 'class="ghost"');

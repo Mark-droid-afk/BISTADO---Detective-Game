@@ -2,7 +2,7 @@
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.6-flash';
 const URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 const DIFFICULTY = { easy:'Easy', medium:'Medium', hard:'Hard', hell:'Hell', endless:'Medium' };
-const SETTING = 'a school in the Philippines during Foundation Week';
+const SETTING = 'a Philippine town during fiesta week, where the local school and the neighbourhood both join in';
 
 const prompt = difficulty => `Create random suspect profiles for one case in Bistado, a detective game set in the Philippines where the player finds the suspect who is lying.
 
@@ -18,11 +18,11 @@ Return only a JSON array. Each item must have:
 - "nervous_habit": one visible habit
 - "friend_id" and "rival_id": two different suspects from this list, never the person themselves
 - "voice": the closest one of "Shy", "Joker", "Competitive", "Kind", "Strict", "Dramatic"
-- "look": {"skin": one of "light","fair","tan","brown","deep", "hairStyle": one of "long","wavy","bob","bun","pony","braid","pigtails","curly","afro","short","side","part","undercut","spiky","fringe","buzz", "hairColor": dark or grey "#rrggbb", "shirt": "#rrggbb", "glasses": true or false, "face": one of "oval","round","square","long","heart", "eyes": one of "dot","wide","narrow","sleepy","lashes", "nose": one of "line","button","broad","hook", "outfit": one of "uniform","hoodie","jacket","jersey","blouse","apron","barong","cardigan", "extra": one of "none","earrings","headband","cap","headphones","lanyard","bandana","pencil","flower","clip","band","plaster", "beard": one of "none","moustache","goatee","stubble", "mark": one of "none","mole","freckles","lines"}. The look must match "appearance" and what the "role" would wear, and no two suspects may share the same hairStyle or outfit
+- "look": {"sex": "f" or "m", matching the name, "skin": one of "light","fair","tan","brown","deep", "hairStyle": one of "long","wavy","bob","bun","pony","braid","pigtails","curly","afro","short","side","part","undercut","spiky","fringe","buzz", "hairColor": dark or grey "#rrggbb", "shirt": "#rrggbb", "glasses": true or false, "face": one of "oval","round","square","long","heart", "eyes": one of "dot","wide","narrow","sleepy","lashes", "nose": one of "line","button","broad","hook", "outfit": one of "uniform","hoodie","jacket","jersey","blouse","apron","barong","cardigan", "extra": one of "none","earrings","headband","cap","headphones","lanyard","bandana","pencil","flower","clip","band","plaster", "beard": one of "none","moustache","goatee","stubble", "mark": one of "none","mole","freckles","lines"}. The look must match "appearance" and what the "role" would wear, and no two suspects may share the same hairStyle or outfit
 
 Write "role", "appearance", "personality", "history" and "nervous_habit" as arrays of three short strings: [English, casual Tagalog, casual Taglish], each under 90 characters.
 
-Do not decide or hint at who is guilty. Avoid stereotypes, and keep the content suitable for the difficulty: ${difficulty}.`;
+Do not decide or hint at who is guilty. Avoid stereotypes. Keep everything family friendly on every difficulty: no violence, injury, death, romance, alcohol, drugs, gambling or other adult themes. Difficulty: ${difficulty}.`;
 
 // A small brake on quota use. Each server instance keeps its own count, so this is not a hard limit.
 const calls = new Map();

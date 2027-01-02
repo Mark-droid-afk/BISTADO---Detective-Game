@@ -1,15 +1,20 @@
-// Page transition and scroll animations. Off when motion is reduced.
+// The waiting screen between pages and scroll animations. Off when motion is reduced.
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm');
 let watcher;
 
+const QUOTES = ['Every story has a witness. Only one has a lie.', 'Read the facts before you read the faces.', 'A calm suspect can still be wrong.', 'Who was with you? Ask it twice.'];
+let turn = 0;
+// The waiting screen between pages: long enough to feel like a change of scene.
 export function wipe() {
   if (still()) return;
   document.querySelector('.wipe')?.remove();
   const cover = document.createElement('div');
   cover.className = 'wipe';
-  cover.innerHTML = '<img src="icon.svg" alt="">';
+  cover.setAttribute('role', 'status');
+  cover.innerHTML = `<img src="icon.svg" alt="" width="96" height="96"><p>${QUOTES[turn++ % QUOTES.length]}</p><i aria-label="Loading"></i>`;
   cover.onanimationend = event => { if (event.target === cover) cover.remove(); };
   document.body.append(cover);
+  setTimeout(() => cover.remove(), 2000); // in case the animation never ran
 }
 
 // Elements marked data-reveal slide in when they scroll into view.
@@ -35,20 +40,4 @@ export function confetti() {
   }
   document.body.append(box);
   setTimeout(() => box.remove(), 4500);
-}
-
-// Placeholder shapes shown the first time each page is opened, while its pictures load.
-const loaded = new Set();
-export function skeleton(screen, key) {
-  document.querySelector('.skeleton')?.remove();
-  const page = screen === 'case' ? key.replace(/\d+$/, '') : key;
-  if (loaded.has(page)) return;
-  loaded.add(page);
-  const kind = screen === 'welcome' ? 'site' : ['dashboard', 'awards', 'settings', 'story'].includes(screen) ? 'menu' : 'game';
-  const box = document.createElement('div');
-  box.className = `skeleton ${kind}`;
-  box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = `${kind === 'menu' ? '<aside><i></i><i></i><i></i><i></i></aside>' : ''}<div><i class="title"></i><i class="wide"></i><div><i></i><i></i><i></i></div><i class="wide"></i></div>`;
-  document.body.append(box);
-  setTimeout(() => box.remove(), 450);
 }

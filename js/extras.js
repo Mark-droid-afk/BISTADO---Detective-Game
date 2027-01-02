@@ -1,19 +1,5 @@
-// Tutorial steps and items found during a case.
-import { openModal, closeModal } from './ui.js';
+// Items found during a case.
 import { t, truthOf } from './lang.js';
-
-const STEPS = [
-  'Only the culprit lies. Everyone else tells the truth.',
-  'Interrogate suspects, then compare their answers with the Facts.',
-  'Accuse when you have proof, and say why. A wrong accusation costs trust.',
-];
-
-export function showTutorial(step = 0) {
-  const last = step === STEPS.length - 1;
-  openModal(`<h2>Step ${step + 1} of ${STEPS.length}</h2><p>${STEPS[step]}</p>
-    <button data-action="next">${last ? 'Got it' : 'Next'}</button>`,
-  { next: () => (last ? closeModal() : showTutorial(step + 1)) });
-}
 
 // Items appear after your 2nd, 4th and 6th answers. None in Hell. On Hard they only hint.
 export function itemText(game, item) {

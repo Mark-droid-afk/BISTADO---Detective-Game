@@ -1,14 +1,28 @@
 import { NEW_CASES } from './newcases.js';
+import { TOWN_CASES } from './towncases.js';
 // All game text lives here. Add names or cases without touching the logic.
 export const NAMES = ['Bea','Jun','Kiko','Lea','Migs','Nena','Ana','Paolo','Rica','Tomas','Joy','Carlo','Mika','Ben','Trish','Noel'];
 
 export const MODES = {
-  easy:   { label:'Easy',   hearts:4, questions:10, cleared:2, offense:'mischief' },
-  medium: { label:'Medium', hearts:3, questions:8,  cleared:1, offense:'trouble' },
-  hard:   { label:'Hard',   hearts:2, questions:7,  cleared:0, offense:'serious' },
-  hell:   { label:'Hell',   hearts:1, questions:6,  cleared:0, offense:'crime', seconds:180 },
-  endless:{ label:'Endless', hearts:3, questions:8,  cleared:1 }, // any incident, until trust runs out
+  easy:   { label:'Easy',   hearts:4, questions:10, cleared:2, offense:'mischief', rule:'plain' },
+  medium: { label:'Medium', hearts:3, questions:8,  cleared:1, offense:'trouble', rule:'muddled' },
+  hard:   { label:'Hard',   hearts:2, questions:9,  cleared:0, offense:'serious', rule:'secret' },
+  hell:   { label:'Hell',   hearts:1, questions:9,  cleared:0, offense:'crime', rule:'cover', seconds:240 },
+  endless:{ label:'Endless', hearts:3, questions:10, cleared:1 }, // any incident, until trust runs out
 };
+
+// How each level lies. `need` lists the kinds of proof an accusation must bring.
+//  plain   – only the culprit lies.
+//  muddled – an honest suspect also gets a detail wrong, so a wrong detail proves nothing alone.
+//  secret  – as above, and someone innocent lies about their company to hide something else.
+//  cover   – a friend backs up the culprit's alibi; a third person in that place breaks it.
+export const RULES = {
+  plain:   { need:['either'],            questions:10 },
+  muddled: { need:['company'],           questions:8 },
+  secret:  { need:['company', 'detail'], questions:9 },
+  cover:   { need:['company', 'detail'], questions:9 },
+};
+export const ENDLESS = ['plain', 'muddled', 'secret', 'cover']; // one step harder with every solve
 
 export const OFFENSES = { mischief:'Mischief', trouble:'Trouble', serious:'Serious', crime:'Crime' };
 
@@ -16,7 +30,7 @@ export const INCIDENTS = {
   mischief: ['Someone hid the class bell.', 'Someone ate the leche flan.'],
   trouble:  ['Someone swapped the raffle tickets.', 'Someone let the goat into the office.'],
   serious:  ['Someone deleted the group thesis.', 'Someone broke the school projector.'],
-  crime:    ['The treasurer’s safe was emptied.', 'The night watchman was found murdered.'],
+  crime:    ['The treasurer’s safe was emptied.', 'The night watchman’s logbook went missing.'],
 };
 
 // Each place has a true and a false version of three kinds of clue: a detail, a time and an item.
@@ -45,7 +59,7 @@ export const BACKDROPS = {
   'Someone hid the class bell.':'assets/window.jpg', 'Someone ate the leche flan.':'assets/duo.jpg',
   'Someone swapped the raffle tickets.':'assets/board.jpg', 'Someone let the goat into the office.':'assets/duo.jpg',
   'Someone deleted the group thesis.':'assets/board.jpg', 'Someone broke the school projector.':'assets/window.jpg',
-  'The treasurer’s safe was emptied.':'assets/silhouette.jpg', 'The night watchman was found murdered.':'assets/silhouette.jpg',
+  'The treasurer’s safe was emptied.':'assets/silhouette.jpg', 'The night watchman’s logbook went missing.':'assets/silhouette.jpg',
 };
 
 // The story of each incident. Scenes never reuse a suspect's place (PLACES), and every
@@ -65,12 +79,20 @@ export const SCENES = {
     story:'The projector worked during rehearsal. Before the film showing, it was found on the floor with a cracked lens.' },
   'The treasurer’s safe was emptied.': { time:'6:00 – 6:30 PM', place:'Treasurer’s office, third floor',
     story:'Foundation night ticket money was counted and locked away. When the treasurer returned, the safe stood open without a scratch.' },
-  'The night watchman was found murdered.': { time:'6:45 – 7:15 PM', place:'Back gate guardhouse',
-    story:'Foundation night was still going when the watchman missed his radio check. He was found in the guardhouse, his logbook torn.' },
+  'The night watchman’s logbook went missing.': { time:'6:45 – 7:15 PM', place:'Back gate guardhouse',
+    story:'Foundation night was still going when the watchman reached for his logbook. The desk drawer was open and the book was gone.' },
 };
 
 for (const [offense, backdrop, time, place, [title, text]] of NEW_CASES) {
   INCIDENTS[offense].push(title);
   SCENES[title] = { time, place, story:text };
   BACKDROPS[title] = `assets/${backdrop}.jpg`;
+}
+// Cases away from school. TOWN lists them so the suspects and the briefing can match.
+export const TOWN = new Set();
+for (const [offense, backdrop, time, place, [title, text]] of TOWN_CASES) {
+  INCIDENTS[offense].push(title);
+  SCENES[title] = { time, place, story:text };
+  BACKDROPS[title] = `assets/${backdrop}.jpg`;
+  TOWN.add(title);
 }

@@ -3,6 +3,7 @@ const svg = paths => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="
 const face = (mouth, brows = '') => svg(`<circle cx="12" cy="12" r="10"/><path d="M8.5 10h.01M15.5 10h.01${brows}"/><path d="${mouth}"/>`);
 
 const ICONS = {
+  '🔊': svg('<path d="M4 9h4l5-4v14l-5-4H4zM16 9q3 3 0 6M18.500 6q6 6 0 12"/>'),
   '📌': svg('<path d="M9 3h6l-1 7 3 3v2H7v-2l3-3zM12 15v6"/>'),
   '⏸': svg('<path d="M8 5v14M16 5v14"/>'),
   '📖': svg('<path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zM12 6v14"/>'),

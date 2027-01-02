@@ -11,8 +11,8 @@ const fetchPicture = src => new Promise(done => {
 export async function finishLoading() {
   const loader = document.getElementById('loader');
   if (!loader) return;
-  // At least 1.8s so the quote can be read; never more than 6s on a slow connection.
-  await Promise.all([wait(1800), Promise.race([Promise.all(PICTURES.map(fetchPicture)), wait(6000)])]);
+  // At least 2.8s so the quote can be read; never more than 6s on a slow connection.
+  await Promise.all([wait(2800), Promise.race([Promise.all(PICTURES.map(fetchPicture)), wait(6000)])]);
   loader.classList.add('done');
   setTimeout(() => loader.remove(), 400);
 }

@@ -1,5 +1,5 @@
 // Challenge codes, the weekly case, case packs and cases the player writes.
-import { MODES, INCIDENTS, SCENES, BACKDROPS, PLACES } from './content.js';
+import { MODES, INCIDENTS, SCENES, BACKDROPS, PLACES, TOWN } from './content.js';
 
 const LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const LEVEL_LETTER = { easy:'E', medium:'M', hard:'H', hell:'X' };
@@ -29,6 +29,10 @@ export const PACKS = [
   ['pressure', 'Pressure Cooker', 'Two medium and two hard. Fewer questions, less room.', [['medium', 'trouble', 0], ['medium', 'trouble', 2], ['hard', 'serious', 1], ['hard', 'serious', 2]]],
   ['lights', 'Lights Out', 'One hard case, then three against the clock.', [['hard', 'serious', 3], ['hell', 'crime', 0], ['hell', 'crime', 1], ['hell', 'crime', 2]]],
 ].map(([id, name, about, list]) => ({ id, name, about, cases:list.map(([mode, offense, n], i) => packCase(id, mode, offense, n, i)) }));
+// One case from each level, all away from school.
+const town = offense => INCIDENTS[offense].find(title => TOWN.has(title));
+PACKS.push({ id:'town', name:'Around Town', about:'Four cases away from school, one on each level.',
+  cases:[['easy', 'mischief'], ['medium', 'trouble'], ['hard', 'serious'], ['hell', 'crime']].map(([mode, offense], i) => ({ mode, incident:town(offense), seed:`pack:town:${i}`, pack:`town:${i}` })) });
 
 // ---- Cases the player writes ----
 // Everything typed or pasted is shown inside HTML, so markup characters are dropped.

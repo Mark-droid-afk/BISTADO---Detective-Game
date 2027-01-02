@@ -2,10 +2,11 @@
 import { button, openModal } from './ui.js';
 import { save, cleanEntry, cleanPacks } from './store.js';
 import { cleanCase } from './challenges.js';
+import { say, wake } from './voice.js';
+import { line } from './lang.js';
 import { install, installHelp, canInstall } from './install.js';
 import { forget } from './saved.js';
 import { VIEWS, shell, applyPreferences } from './shell.js';
-import { showTutorial } from './extras.js';
 import { escape } from './dashboard.js';
 import { LANGUAGES } from './lang.js';
 import { tr } from './translate.js';
@@ -24,7 +25,7 @@ VIEWS.settings = data => {
 
   shell(data, 'settings', 'Settings', `<div class="grid settings">
     ${card('Profile', `<label class="row">Detective name<input type="text" id="name" maxlength="20" placeholder="Your name" value="${escape(data.name)}"></label>`)}
-    ${card('Language and voice', `${select('lang', 'Language', LANGUAGES)}${toggle('voice', 'Read answers aloud')}`)}
+    ${card('Language and voice', `${select('lang', 'Language', LANGUAGES)}${toggle('voice', 'Read answers aloud')}${toggle('aiVoice', 'Use AI voices')}<p class="muted">AI voices need the online game and an internet connection. Otherwise your device’s voice is used.</p>${button('Test voice', 'testVoice')}<p class="muted" id="voiceNote" role="status"></p>`)}
     ${card('Look', `${toggle('dark', 'Dark mode')}${select('textSize', 'Text size', SIZES)}${toggle('contrast', 'High contrast')}${toggle('calm', 'Reduce motion')}${toggle('lefty', 'Left-handed layout')}`)}
     ${card('Sound', `${toggle('music', 'Background music')}${toggle('sound', 'Sound effects')}<label class="row">Volume<input type="range" id="volume" min="0" max="100" value="${data.volume}"></label>`)}
     ${card('Comfort', `${select('typing', 'Typing speed', SPEEDS)}${toggle('vibrate', 'Vibration')}${toggle('coach', 'Tips for new detectives')}`)}
@@ -34,8 +35,17 @@ VIEWS.settings = data => {
     ${card('Data', `${button('Back up progress', 'download')}<label class="btn">Restore a backup<input type="file" id="restore" accept=".json" hidden></label>${button('Reset history', 'reset')}`)}
   </div>`, {
     toggle: key => { data[key] = !data[key]; refresh(); },
-    tutorial: () => showTutorial(),
+    tutorial: () => { data.toured = []; save(data); VIEWS.play('practice'); },
     install,
+    testVoice: async () => {
+      const note = document.getElementById('voiceNote');
+      if (!data.voice) { note.textContent = 'Turn on Read answers aloud first.'; return; }
+      note.textContent = 'Testing the voice…';
+      wake();
+      const tester = { name:'Bea', mood:'neutral', profile:{ trait:'Kind' } };
+      const used = await say(line('feel'), tester, [tester], data);
+      note.textContent = used === 'ai' ? 'AI voice is working.' : used === 'device' ? 'Using your device’s voice. The AI voice could not be reached.' : 'No voice is available here. Check the volume.';
+    },
     allow: () => window.Notification?.requestPermission(),
     download: () => {
       const link = document.createElement('a');

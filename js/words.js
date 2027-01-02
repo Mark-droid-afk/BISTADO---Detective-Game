@@ -2,6 +2,15 @@
 // English|Tagalog|Taglish. translate.js looks up what is on screen, so the English
 // here has to match the English in the code exactly.
 export const WORDS = `
+Use AI voices|Gumamit ng AI na boses|Gamitin ang AI voices
+AI voices need the online game and an internet connection. Otherwise your device’s voice is used.|Kailangan ng AI na boses ang online na laro at internet. Kung wala, boses ng device mo ang gagamitin.|Need ng AI voices ang online game at internet. Kung wala, voice ng device mo ang gagamitin.
+Test voice|Subukan ang boses|Test voice
+Turn on Read answers aloud first.|Buksan muna ang Basahin nang malakas.|I-on muna ang Read answers aloud.
+Testing the voice…|Sinusubukan ang boses…|Testing ang voice…
+AI voice is working.|Gumagana ang AI na boses.|Working ang AI voice.
+Using your device’s voice. The AI voice could not be reached.|Boses ng device mo ang gamit. Hindi maabot ang AI na boses.|Device voice ang gamit. Hindi ma-reach ang AI voice.
+No voice is available here. Check the volume.|Walang boses dito. Tingnan ang volume.|Walang voice dito. Check ang volume.
+Play voice|Patugtugin ang boses|Play voice
 Challenges|Mga hamon|Challenges
 Weekly case, no-notes, challenge codes, case packs and your own cases.|Lingguhang kaso, walang tala, mga challenge code, case pack at sarili mong mga kaso.|Weekly case, no-notes, challenge codes, case packs at sarili mong cases.
 Open challenges|Buksan ang mga hamon|Open challenges
@@ -131,7 +140,7 @@ Solved|Nalutas|Solved
 Open|Bukas|Open
 Played|Nilaro|Played
 Took|Tagal|Took
-3 min timer|3 min na oras|3 min timer
+4 min timer|4 min na oras|4 min timer
 Awards|Parangal|Awards
 neutral|kalmado|neutral
 nervous|kinakabahan|kabado
@@ -305,12 +314,12 @@ Learn the ropes with plenty of questions and two suspects already cleared.|Pang-
 One early clue and a little less room for mistakes.|Isang paunang palatandaan at mas kaunting puwang magkamali.|One early clue at mas konti ang room for mistakes.
 No early clues. Every question has to count.|Walang paunang palatandaan. Bawat tanong, mahalaga.|No early clues. Bawat question, dapat sulit.
 Case after case with the same trust. Every third solve gives one heart back. How long is your streak?|Sunod-sunod na kaso, iisang tiwala. Bawat ikatlong lutas, may balik na isang puso. Hanggang saan ka?|Case after case, same trust. Every third solve, may balik na one heart. Gaano kahaba ang streak mo?
-One chance and a three-minute clock. Each win adds 30 bonus seconds, up to 90. A loss resets the bonus.|Isang tsansa at tatlong minuto. Bawat panalo, dagdag 30 segundo, hanggang 90. Talo, balik sa zero.|One chance lang at three minutes. Every win, plus 30 seconds, up to 90. Pag talo, reset ang bonus.
+One chance and a four-minute clock. Each win adds 30 bonus seconds, up to 90. A loss resets the bonus.|Isang tsansa at apat na minuto. Bawat panalo, dagdag 30 segundo, hanggang 90. Talo, balik sa zero.|One chance lang at three minutes. Every win, plus 30 seconds, up to 90. Pag talo, reset ang bonus.
 Trust|Tiwala|Trust
 Questions|Tanong|Questions
 Cleared at start|Malinis na agad|Cleared at start
 Timer|Oras|Timer
-3 min|3 min|3 min
+4 min|4 min|4 min
 None|Wala|None
 Anything can happen.|Kahit ano puwedeng mangyari.|Anything can happen.
 Play Easy|Laruin ang Easy|Play Easy
@@ -343,7 +352,7 @@ Clear all|Burahin lahat|Clear all
 Mark as read|Markahang nabasa|Mark as read
 Dashboard|Dashboard|Dashboard
 A new case is on your desk|May bagong kaso sa mesa mo|May new case sa desk mo
-Six suspects, one liar. Find the proof.|Anim na suspek, isang sinungaling. Hanapin ang patunay.|Six suspects, one liar. Hanapin ang proof.
+Six suspects, one culprit. Find the proof.|Anim na suspek, isang salarin. Hanapin ang patunay.|Six suspects, one culprit. Hanapin ang proof.
 Resume case|Ituloy ang kaso|Resume case
 Daily case ✅|Kaso ng araw ✅|Daily case ✅
 Rookie|Baguhan|Rookie
@@ -577,10 +586,97 @@ Costs one question|Bawas isang tanong|Minus one question
 CASE CLOSED|SARADO ANG KASO|CASE CLOSED
 COLD CASE|DI NALUTAS|COLD CASE
 Can you find the liar?|Mahuhuli mo ba ang sinungaling?|Mahuhuli mo ba ang liar?
+Work your way down. Each file lies to you in a new way.|Pababa ang hirap. Bawat file, may bagong paraan ng pagsisinungaling.|Pababa ang hirap. Bawat file, may new way ng pagli-lie.
+Only the culprit lies. One good proof closes it.|Ang may sala lang ang nagsisinungaling. Isang patunay lang, sarado na.|Culprit lang ang nagli-lie. One good proof, closed na.
+An honest witness gets a detail wrong. Only a broken alibi counts.|May tapat na magkakamali ng detalye. Sirang alibi lang ang bibilangin.|May honest na magkakamali ng detail. Broken alibi lang ang counted.
+An innocent person hides a secret. Bring two proofs.|May inosenteng may itinatago. Dalawang patunay ang dalhin.|May innocent na may secret. Dalawang proof ang dalhin.
+A friend covers for the culprit. Two proofs, one chance, a clock.|May kaibigang nagtatakip sa may sala. Dalawang patunay, isang tsansa, may oras.|May friend na nagko-cover. Two proofs, one chance, may timer.
+Starts easy and adds a new trick with each solve.|Madali sa umpisa, may bagong daya sa bawat nalutas.|Easy sa start, may bagong trick every solve.
+1 proof|1 patunay|1 proof
+2 proofs|2 patunay|2 proofs
+Honest mistake (Medium and up)|Tapat na pagkakamali (Medium pataas)|Honest mistake (Medium pataas)
+Someone innocent gets a detail wrong. Their partner still says they were together.|May inosenteng nagkakamali ng detalye. Sinasabi pa rin ng kasama niya na magkasama sila.|May innocent na mali ang detail. Sabi pa rin ng partner, magkasama sila.
+A secret (Hard)|Lihim (Hard)|Secret (Hard)
+Someone innocent lies about their company, but what they noticed is true.|May inosenteng nagsisinungaling kung sino ang kasama, pero totoo ang napansin niya.|May innocent na nagli-lie kung sino ang kasama, pero true ang napansin niya.
+A cover story (Hell)|Pagtatakip (Hell)|Cover story (Hell)
+Two people back each other up. A third person in the same place says they were alone.|Nagkakampihan ang dalawa. May pangatlo sa lugar na iyon na nagsasabing mag-isa siya.|Nagba-back up ang dalawa. May third person doon na mag-isa raw siya.
+One person did it. On higher levels, others are not straight with you either.|Isa ang may gawa. Sa mas mahirap na level, may iba ring hindi tapat sa iyo.|One person ang gumawa. Sa higher levels, may iba ring di straight sa ’yo.
+Check each story against the facts and against the other stories.|Itapat ang bawat kuwento sa mga totoo at sa kuwento ng iba.|I-check ang bawat story sa facts at sa ibang stories.
+Six suspects. One culprit. Question them, find the proof and close the case.|Anim na suspek, isang salarin. Tanungin mo sila, hanapin ang patunay, at isara ang kaso.|Six suspects, one culprit. Tanungin mo sila, hanapin ang proof, at i-close ang case.
+Somewhere in town, one person did it. Six were nearby, and each has a story ready. Read the facts, press where it cracks and name the one whose words do not hold.|May gumawa sa bayan. Anim ang malapit, at may kuwento ang bawat isa. Basahin ang mga totoo, diinan kung saan may lamat, at pangalanan ang hindi tugma.|May gumawa sa town. Six ang malapit, at may story ang bawat isa. Read the facts, i-press kung saan may butas, at pangalanan ang di match.
+culprit|salarin|culprit
+How the lies work|Paano ang mga kasinungalingan|Paano gumagana ang lies
+Only the culprit lies|Ang may sala lang ang nagsisinungaling|Culprit lang ang nagli-lie
+The culprit claims company that never existed and gets a detail wrong. One good proof is enough.|May sinasabing kasama ang may sala na hindi totoo, at mali ang detalye niya. Sapat na ang isang patunay.|May fake na kasama ang culprit at mali ang detail. Enough na ang one proof.
+Honest people slip|Nagkakamali rin ang tapat|Nagkakamali rin ang honest
+Someone innocent gets a detail wrong too. Only a broken alibi convicts.|May inosente ring nagkakamali ng detalye. Sirang alibi lang ang makakapagpatunay.|May innocent ding mali ang detail. Broken alibi lang ang makaka-convict.
+Secrets|Mga lihim|Secrets
+Someone innocent also lies about their company, to hide something harmless. Bring two proofs: alibi and detail.|May inosente ring nagsisinungaling sa kasama, may maliit na itinatago. Dalawang patunay: alibi at detalye.|May innocent ding nagli-lie sa kasama, may maliit na secret. Two proofs: alibi at detail.
+A cover story|Pagtatakip|Cover story
+A friend backs the culprit up. A third person in the same place breaks it. Two proofs, one chance.|Kinakampihan ng kaibigan ang may sala. Isang pangatlo sa lugar ang sisira rito. Dalawang patunay, isang tsansa.|Bina-back up ng friend ang culprit. Third person doon ang sisira. Two proofs, one chance.
+Only the culprit lies. Plenty of questions, and two suspects already cleared.|Ang may sala lang ang nagsisinungaling. Maraming tanong, at dalawa ang malinis na agad.|Culprit lang ang nagli-lie. Maraming questions, two cleared na agad.
+An honest witness gets a detail wrong, so you have to break the alibi.|May tapat na magkakamali ng detalye, kaya sirain mo ang alibi.|May honest na mali ang detail, kaya i-break mo ang alibi.
+An innocent suspect hides a secret. You need two proofs.|May inosenteng suspek na may lihim. Dalawang patunay ang kailangan.|May innocent suspect na may secret. Need mo two proofs.
+A friend covers for the culprit. Two proofs, one chance and a four-minute clock. Each win adds 30 bonus seconds, up to 90. A loss resets the bonus.|May kaibigang nagtatakip. Dalawang patunay, isang tsansa, apat na minuto. Bawat panalo, dagdag 30 segundo, hanggang 90. Pag talo, balik sa wala.|May friend na nagko-cover. Two proofs, one chance, four minutes. Every win, plus 30 seconds, up to 90. Pag talo, reset ang bonus.
+Higher modes add new kinds of lies and give you less room for mistakes. Point at a folder, or tap it, to open the file.|Sa mas mataas na mode, may bagong kasinungalingan at mas kaunting puwang sa mali. Itapat o i-tap ang folder para mabuksan.|Sa higher modes, may new lies at less room for mistakes. I-hover o i-tap ang folder to open.
+Around Town|Sa Bayan|Around Town
+Four cases away from school, one on each level.|Apat na kaso sa labas ng paaralan, tig-isa bawat level.|Four cases outside school, one per level.
+Gender|Kasarian|Gender
+Female|Babae|Female
+Male|Lalaki|Male
+Skip the guide|Laktawan ang gabay|Skip the guide
+Your first case|Ang una mong kaso|First case mo
+Read what happened, and when and where. The rules at the bottom say how people may lie on this level.|Basahin kung ano ang nangyari, kailan at saan. Nasa ibaba ang patakaran kung paano puwedeng magsinungaling sa level na ito.|Basahin kung ano’ng nangyari, kailan at saan. Nasa baba ang rules kung paano puwedeng mag-lie sa level na ’to.
+Meet the suspects|Kilalanin ang mga suspek|Meet the suspects
+When you have read it, open the line-up here.|Kapag nabasa mo na, buksan dito ang mga suspek.|Pag nabasa mo na, open mo dito ang line-up.
+Six suspects|Anim na suspek|Six suspects
+Each card shows where that person says they were. Interrogate to hear more, or accuse when you are sure.|Ipinapakita ng bawat card kung nasaan daw siya. Mag-interrogate para marinig pa, o magbintang kapag sigurado ka na.|Nasa bawat card kung nasaan daw siya. Mag-interrogate for more, o mag-accuse pag sure ka na.
+These are certainly true. A statement that disagrees with them is wrong.|Siguradong totoo ang mga ito. Mali ang salaysay na salungat dito.|Sure na true ’to. Mali ang statement na kontra dito.
+Your evidence board|Ang evidence board mo|Evidence board mo
+Everything you hear is collected here, side by side.|Dito naiipon ang lahat ng narinig mo, magkakatabi.|Dito naiipon lahat ng narinig mo, side by side.
+Two questions|Dalawang tanong|Two questions
+Each answer costs one question from your count. Ask who was with them, or what they noticed.|Bawat sagot, bawas ng isang tanong. Itanong kung sino ang kasama, o ano ang napansin.|Bawat sagot, minus one question. Ask kung sino kasama o ano napansin.
+Their answers|Ang mga sagot nila|Mga sagot nila
+Answers appear here. Pin the ones you doubt, or tap the speaker to hear them.|Dito lumalabas ang sagot. I-pin ang pinagdududahan mo, o pindutin ang speaker para marinig.|Dito lalabas ang sagot. I-pin ang doubtful, o i-tap ang speaker to hear.
+Name the culprit and show your proof. A wrong accusation costs trust, and you will be told why it failed.|Pangalanan ang may sala at ipakita ang patunay. Bawas tiwala kapag mali, at sasabihin kung bakit sablay.|Pangalanan ang culprit at ipakita ang proof. Pag mali, bawas trust, at sasabihin kung bakit.
+Read what happened, and when and where.|Basahin kung ano ang nangyari, kailan at saan.|Basahin kung ano’ng nangyari, kailan at saan.
+How people may lie|Paano puwedeng magsinungaling|Paano puwedeng mag-lie
+Every level lies in its own way. Check this before you trust anyone.|May sariling paraan ng pagsisinungaling ang bawat level. Basahin muna bago magtiwala.|May sariling style ng pagli-lie ang bawat level. Check mo muna bago mag-trust.
+Market vendor|Tindero sa palengke|Market vendor
+Security guard|Guwardiya|Security guard
+Bakery cashier|Kahera sa panaderya|Bakery cashier
+Wedding photographer|Litratista sa kasal|Wedding photographer
+Community council officer|Opisyal ng barangay|Barangay officer
+Plant seller|Nagtitinda ng halaman|Plant seller
+Bookshop clerk|Tauhan sa tindahan ng libro|Bookshop clerk
+Basketball coach|Coach sa basketball|Basketball coach
+Wanted to prank a neighbour.|Gustong biruin ang kapitbahay.|Gustong i-prank ang neighbor.
+Was bored waiting for the fiesta.|Nainip sa paghihintay ng pista.|Na-bore kakahintay ng fiesta.
+Wanted the raffle prize.|Gusto ang premyo sa ripa.|Gusto ang raffle prize.
+Was left out of the fiesta committee.|Hindi isinali sa komite ng pista.|Na-left out sa fiesta committee.
+Wanted to embarrass the organisers.|Gustong ipahiya ang mga nag-organisa.|Gustong ipahiya ang organizers.
+Was removed from the parade team.|Tinanggal sa grupo ng parada.|Tinanggal sa parade team.
+Feared being blamed for a mistake.|Takot masisi sa pagkakamali.|Takot ma-blame sa mistake.
+Had an argument with the organiser.|Nakaaway ang nag-organisa.|Naka-away ang organizer.
+Wanted to buy something expensive.|May gustong bilhing mahal.|May gustong bilhing mahal.
+Felt underpaid for months.|Ilang buwan nang kulang daw ang sahod.|Feeling underpaid for months.
+Bakery on Mabini Street|Panaderya sa Kalye Mabini|Bakery sa Mabini Street
+Town plaza|Plaza ng bayan|Town plaza
+Barangay hall kitchen|Kusina ng barangay hall|Barangay hall kitchen
+Public market flower stall|Tindahan ng bulaklak sa palengke|Flower stall sa palengke
+Riverside park|Parke sa tabi ng ilog|Riverside park
+Parcel delivery hub|Bodega ng mga padala|Parcel delivery hub
+Barangay media desk|Media desk ng barangay|Barangay media desk
+Barangay warehouse|Bodega ng barangay|Barangay warehouse
+Health center|Health center|Health center
+Chapel hall|Bulwagan ng kapilya|Chapel hall
+Town museum|Museo ng bayan|Town museum
+Jewellery shop on the main road|Alahasan sa may highway|Jewellery shop sa main road
 `;
 
 // Text with numbers or names inside. $1, $2 are the parts that change; $T1 is that part translated.
 export const PATTERNS = [
+  [/^(.+) · (\d{1,2}:\d\d – \d{1,2}:\d\d [AP]M)$/, '$T1 · $2', '$T1 · $2'],
   [/^Step (\d+)$/, 'Hakbang $1', 'Step $1'],
   [/^1 heart$/, '1 puso', '1 heart'],
   [/^1 question$/, '1 tanong', '1 question'],
@@ -588,8 +684,8 @@ export const PATTERNS = [
   [/^(\d+) questions?$/, '$1 tanong', '$1 questions'],
   [/^(\d+) cleared$/, '$1 malinis na', '$1 cleared'],
   [/^(\d+) min timer$/, '$1 min na oras', '$1 min timer'],
-  [/^(\d+) hearts? · (\d+) questions · (\d+) cleared at the start( · 3 minute clock)?$/, '$1 puso · $2 tanong · $3 malinis agad$T4', '$1 hearts · $2 questions · $3 cleared at start$T4'],
-  [/^ · 3 minute clock$/, ' · 3 minutong oras', ' · 3-minute timer'],
+  [/^(\d+) hearts? · (\d+) questions · (\d+) cleared at the start( · 4 minute clock)?$/, '$1 puso · $2 tanong · $3 malinis agad$T4', '$1 hearts · $2 questions · $3 cleared at start$T4'],
+  [/^ · 4 minute clock$/, ' · 4 minutong oras', ' · 4-minute timer'],
   [/^Foundation Week · (\d+) of (\d+) chapters solved$/, 'Foundation Week · $1 sa $2 kabanata ang nalutas', 'Foundation Week · $1 of $2 chapters solved'],
   [/^(\d+) of (\d+) unlocked · Rank: (.+) · (\d+) XP$/, '$1 sa $2 ang nabuksan · Ranggo: $T3 · $4 XP', '$1 of $2 unlocked · Rank: $T3 · $4 XP'],
   [/^(\d+) of (\d+)$/, '$1 sa $2', '$1 of $2'],

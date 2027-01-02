@@ -6,7 +6,7 @@ const audio = () => {
   if (context.state === 'suspended') context.resume();
   return context;
 };
-const level = () => (prefs.volume ?? 60) / 100;
+export const level = (from = prefs) => (from.volume ?? 60) / 100;
 
 const TUNES = {
   click:[[520, .04]], ask:[[392, .07], [523, .1]], note:[[660, .08], [880, .1]], tick:[[1000, .03]],
@@ -40,6 +40,7 @@ function startMusic() {
   });
   return {
     volume: () => source && master.gain.setTargetAtTime(loudness(), ctx.currentTime, .2),
+    duck: quiet => source && master.gain.setTargetAtTime(loudness() * (quiet ? .25 : 1), ctx.currentTime, .15),
     stop() {
       stopped = true;
       master.gain.cancelScheduledValues(ctx.currentTime);
@@ -84,13 +85,25 @@ document.addEventListener('click', event => {
   updateMusic();
 });
 
-// Reads a suspect's answer with the browser's own voice.
-export function speak(text, language) {
-  if (!prefs.voice || !window.speechSynthesis) return;
-  speechSynthesis.cancel();
-  const words = new SpeechSynthesisUtterance(text);
-  words.lang = language;
-  words.volume = level();
-  speechSynthesis.speak(words);
+// Plays a spoken line, with the music turned down while it talks.
+let talking = null, wanted = 0;
+export function stopClip() {
+  wanted += 1;
+  talking?.stop();
+  talking = null;
+  music?.duck(false);
 }
-export const hush = () => window.speechSynthesis?.cancel();
+export async function playClip(bytes) {
+  stopClip();
+  const mine = wanted, ctx = audio();
+  const buffer = await ctx.decodeAudioData(bytes);
+  if (mine !== wanted) return;
+  const source = ctx.createBufferSource(), gain = ctx.createGain();
+  source.buffer = buffer;
+  gain.gain.value = level();
+  source.connect(gain).connect(ctx.destination);
+  source.onended = () => { if (talking === source) { talking = null; music?.duck(false); } };
+  talking = source;
+  music?.duck(true);
+  source.start();
+}

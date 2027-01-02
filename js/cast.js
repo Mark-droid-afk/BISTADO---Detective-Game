@@ -5,7 +5,7 @@ const VOICES = ['Shy', 'Joker', 'Competitive', 'Kind', 'Strict', 'Dramatic'];
 const SKIN = { light:'#f3d0b1', fair:'#e8b58f', tan:'#d9a27a', brown:'#c68a62', deep:'#b97d55' };
 // A drawing option the art does not have is left out, and the face is filled in from the name.
 const FEATURES = { face:FACES, eyes:EYES, nose:NOSES, outfit:OUTFITS, extra:EXTRAS, beard:BEARDS, mark:MARKS };
-const featuresOf = look => Object.fromEntries(Object.entries(FEATURES)
+const featuresOf = look => Object.fromEntries(Object.entries({ ...FEATURES, sex:['f', 'm'] })
   .map(([key, list]) => [key, list.includes(look[key]) ? look[key] : null]).filter(([, value]) => value));
 const TAKEN = ['canteen', 'library', 'gym', 'garage', 'garden', 'lobby'];
 

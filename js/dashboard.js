@@ -70,7 +70,7 @@ VIEWS.dashboard = data => {
   const stat = (name, value) => `<div class="card"><span class="muted">${name}</span><b>${value}</b></div>`;
 
   shell(data, 'dashboard', data.name ? `Welcome, ${escape(data.name)}` : 'Dashboard', `
-    <section class="banner"><h2>A new case is on your desk</h2><p>Six suspects, one liar. Find the proof.</p>
+    <section class="banner"><h2>A new case is on your desk</h2><p>Six suspects, one culprit. Find the proof.</p>
       <div class="actions">${restore() ? button('Resume case', 'resume', 'class="primary"') : ''}${button('Open a case', 'modes', restore() ? '' : 'class="primary"')}${button(solvedToday ? 'Daily case ✅' : 'Daily case', 'daily')}${button('Endless run', 'endless')}${button('Story', 'story')}${button('Install app', 'install', `data-install ${canInstall() ? '' : 'hidden'}`)}</div></section>
     <div class="card rank"><div><span class="muted">Rank</span><h2>${rank.name}</h2></div>
       <div><div class="meter"><i style="width:${rank.percent}%"></i></div><span class="muted">${rank.next ? `${rank.xp} of ${rank.need} XP to ${rank.next}` : `${rank.xp} XP, top rank`}</span></div></div>
