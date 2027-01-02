@@ -1,5 +1,6 @@
 import { NEW_CASES } from './newcases.js';
 import { TOWN_CASES } from './towncases.js';
+import { MURDER_CASES } from './murdercases.js';
 // All game text lives here. Add names or cases without touching the logic.
 export const NAMES = ['Bea','Jun','Kiko','Lea','Migs','Nena','Ana','Paolo','Rica','Tomas','Joy','Carlo','Mika','Ben','Trish','Noel'];
 
@@ -95,4 +96,11 @@ for (const [offense, backdrop, time, place, [title, text]] of TOWN_CASES) {
   SCENES[title] = { time, place, story:text };
   BACKDROPS[title] = `assets/${backdrop}.jpg`;
   TOWN.add(title);
+}
+export const MURDER = new Set();
+for (const [backdrop, time, place, [title, text]] of MURDER_CASES) {
+  INCIDENTS.crime.push(title);
+  SCENES[title] = { time, place, story:text };
+  BACKDROPS[title] = `assets/${backdrop}.jpg`;
+  MURDER.add(title);
 }

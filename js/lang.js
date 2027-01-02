@@ -1,6 +1,7 @@
 // Case text in English, casual Tagalog and Taglish. Menu and website words are in words.js.
 import { misremembers } from './rules.js';
 import { TOWN_CASES } from './towncases.js';
+import { MURDER_CASES } from './murdercases.js';
 import { NEW_CASES } from './newcases.js';
 import { PLACES, SCENES } from './content.js';
 
@@ -69,6 +70,9 @@ const TEXT = {
   date:['Date', 'Petsa', 'Date'], time:['Time of incident', 'Oras ng pangyayari', 'Time ng incident'], place:['Place', 'Lugar', 'Place'],
   six:['Six people were still on campus. Each one says where they were. One of them did it.', 'Anim pa ang naiwan sa school. May kanya-kanyang kuwento kung nasaan sila. Isa sa kanila ang may gawa.', 'Six pa ang naiwan sa campus. Sinasabi nila kung nasaan sila. Isa sa kanila ang gumawa.'],
   sixTown:['Six people were still around. Each one says where they were. One of them did it.', 'Anim pa ang naiwan sa paligid. May kanya-kanyang kuwento kung nasaan sila. Isa sa kanila ang may gawa.', 'Six pa ang naiwan sa paligid. Sinasabi nila kung nasaan sila. Isa sa kanila ang gumawa.'],
+  murderCase:['Murder case', 'Kaso ng pagpatay', 'Murder case'],
+  confessMurder:['“Yes. It was me. I thought nobody would ever check my story.”', '“Oo. Ako nga. Akala ko walang magsusuri sa kuwento ko.”', '“Oo. Ako nga. Akala ko walang mag-che-check ng story ko.”'],
+  gloatMurder:['“You had me in front of you, detective. And you let me walk away.”', '“Nasa harap mo na ako, detektib. At pinakawalan mo ako.”', '“Nasa harap mo na ako, detective. At pinakawalan mo ako.”'],
   townCase:['Town case', 'Kaso sa bayan', 'Town case'], schoolCase:['School case', 'Kaso sa paaralan', 'School case'],
   clears:['A torn note clears {names}.', 'Ayon sa punit na papel, walang sala sina {names}.', 'May punit na note: cleared sina {names}.'],
   noClues:['No early clues this time.', 'Walang paunang palatandaan ngayon.', 'Walang early clue this time.'],
@@ -260,6 +264,7 @@ const STORIES = {
   'The night watchman’s logbook went missing.':[['Nawala ang logbook ng bantay sa gabi.', 'Tuloy pa ang foundation night nang hanapin ng bantay ang logbook niya. Bukas ang drawer at wala na ang libro.'], ['Nawala ang logbook ng night watchman.', 'Ongoing pa ang foundation night nang hanapin ni kuya guard ang logbook niya. Bukas ang drawer at wala na.']],
 };
 for (const [, , , , [title], tl, taglish] of [...NEW_CASES, ...TOWN_CASES]) STORIES[title] = [tl, taglish];
+for (const [, , , [title], tl, taglish] of MURDER_CASES) STORIES[title] = [tl, taglish];
 export function story(incident) {
   const own = SCENES[incident];
   if (own?.title) return { title:own.title, text:own.story }; // a case the player wrote

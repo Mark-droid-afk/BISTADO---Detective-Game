@@ -1,5 +1,5 @@
 // Pure game rules: no DOM and no storage.
-import { NAMES, MODES, RULES, INCIDENTS, PLACES, SCENES } from './content.js';
+import { NAMES, MODES, RULES, INCIDENTS, PLACES, SCENES, MURDER } from './content.js';
 
 const shuffle = (list, random) => list.map(v => [random(), v]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
 
@@ -47,9 +47,11 @@ export function createCase(modeKey, random = Math.random, fixedIncident, level) 
   const order = shuffle(suspects, random);
   const culprit = order[0];
   const loner = seating(rule, order, places);
+  // A Hell-level case with no chosen incident is always a murder.
+  const murder = !fixedIncident && rule === 'cover';
   const offense = fixedIncident ? Object.keys(INCIDENTS).find(k => INCIDENTS[k].includes(fixedIncident))
-    : mode.offense || shuffle(Object.keys(INCIDENTS), random)[0];
-  const incident = fixedIncident || shuffle(INCIDENTS[offense], random)[0];
+    : murder ? 'crime' : mode.offense || shuffle(Object.keys(INCIDENTS), random)[0];
+  const incident = fixedIncident || shuffle(murder ? [...MURDER] : INCIDENTS[offense], random)[0];
   return {
     modeKey, mode, rule, offense, places, suspects, culprit, loner,
     incident, scene: SCENES[incident],

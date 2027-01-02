@@ -1,6 +1,8 @@
 // "What really happened": the full story shown after a case, solved or not.
 import { needs } from './rules.js';
 import { TOWN_CASES } from './towncases.js';
+import { MURDER_CASES } from './murdercases.js';
+import { MURDER } from './content.js';
 import { innocence, mistakeList } from './learn.js';
 import { pickText, truthOf, lieOf, t } from './lang.js';
 
@@ -28,6 +30,7 @@ const METHODS = {
   'A sealed envelope vanished from a teacher’s car.':['{name} noticed the car window was left open, reached in for the envelope and walked back into the crowd.','Napansin ni {name} na nakabukas ang bintana ng kotse, dinukot ang sobre, at bumalik sa karamihan.','Napansin ni {name} na bukas ang window ng car, kinuha ang envelope, at bumalik sa crowd.'],
 };
 for (const row of TOWN_CASES) METHODS[row[4][0]] = row[7];
+for (const row of MURDER_CASES) METHODS[row[3][0]] = row[6];
 const ANY = ['{name} waited until nobody was looking, did it quickly, and left before anyone came back.','Naghintay si {name} na walang nakatingin, mabilis na ginawa, at umalis bago pa may dumating.','Naghintay si {name} na walang nakatingin, ginawa nang mabilis, at umalis bago may dumating.'];
 
 export function whatHappened(game, won, face) {
@@ -41,7 +44,7 @@ export function whatHappened(game, won, face) {
   const step = (title, body) => `<li><b>${title}</b><p>${body}</p></li>`;
   return `<article class="culprit"><div class="face">${face({ ...culprit, mood:won ? 'caught' : 'relieved' })}</div>
       <div><p class="eyebrow">${t('culprit')}</p><h3>${name}</h3><p class="muted">${show(p.role)}</p></div>
-      <blockquote>${t(won ? 'confess' : 'gloat', { name })}</blockquote></article>
+      <blockquote>${t((won ? 'confess' : 'gloat') + (MURDER.has(game.incident) ? 'Murder' : ''), { name })}</blockquote></article>
     <h3>${t('how')}</h3>
     <ol class="how">
       ${step(t('howWhy'), show(p.motive ?? p.history))}

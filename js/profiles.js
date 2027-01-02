@@ -7,6 +7,7 @@ const TOWN_MOTIVES = {
   trouble:['Wanted the raffle prize.', 'Was left out of the fiesta committee.', 'Wanted to embarrass the organisers.'],
   serious:['Was removed from the parade team.', 'Feared being blamed for a mistake.', 'Had an argument with the organiser.'],
   crime:['Owes someone money.', 'Wanted to buy something expensive.', 'Felt underpaid for months.'],
+  murder:['Owes a large debt.', 'Held a grudge for years.', 'Feared a secret coming out.', 'Was about to lose their job.'],
 };
 const WOMEN = new Set(['Bea', 'Lea', 'Nena', 'Ana', 'Rica', 'Joy', 'Mika', 'Trish']);
 const MEN = new Set(['Jun', 'Kiko', 'Migs', 'Paolo', 'Tomas', 'Carlo', 'Ben', 'Noel']);

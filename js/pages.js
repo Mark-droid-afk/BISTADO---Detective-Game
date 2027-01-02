@@ -2,7 +2,7 @@
 import { button } from './ui.js';
 import { art } from './art.js';
 import { portrait } from './portraits.js';
-import { MODES, INCIDENTS } from './content.js';
+import { MODES, INCIDENTS, MURDER } from './content.js';
 
 const eyebrow = text => `<p class="eyebrow">${text}</p>`;
 // Picture cards: stacked on phones, picture beside the text on tablets, in columns on wide screens.
@@ -50,7 +50,7 @@ const home = () => `<section class="hero">
     ${carousel()}
     <div data-reveal>${eyebrow('Sample case')}<h2>Can you spot the lie?</h2><p>Each case gives you a few facts and six stories. One of them does not hold up.</p>${more('preview', 'Try the sample case')}</div>
   </div></section>
-  <section><div data-reveal>${eyebrow('Difficulty')}<h2>Five ways to be tested</h2><p>From a hidden class bell to an emptied safe.</p></div>${more('modes', 'Compare the modes')}</section>
+  <section><div data-reveal>${eyebrow('Difficulty')}<h2>Five ways to be tested</h2><p>From a hidden class bell to a murder at the pier.</p></div>${more('modes', 'Compare the modes')}</section>
   <section class="alt"><div data-reveal>${eyebrow('New in the office')}<h2>More ways to play</h2></div>
     ${cards([[art('story'), 'Story', 'Story mode', 'Four stories and twenty cases, a different one for every difficulty.', button('Enter the office', 'enter', 'class="card-go"')],
       [art('daily'), 'Daily', 'Daily case', 'One new case every day, the same for everyone who opens it that day.', button('Enter the office', 'enter', 'class="card-go"')],
@@ -105,7 +105,7 @@ const NOTES = {
   medium: 'An honest witness gets a detail wrong, so you have to break the alibi.',
   hard: 'An innocent suspect hides a secret. You need two proofs.',
   endless: 'Case after case with the same trust. Every third solve gives one heart back. How long is your streak?',
-  hell: 'A friend covers for the culprit. Two proofs, one chance and a four-minute clock. Each win adds 30 bonus seconds, up to 90. A loss resets the bonus.',
+  hell: 'A murder, and a friend covering for the killer. Two proofs, one chance and a four-minute clock. Each win adds 30 bonus seconds, up to 90. A loss resets the bonus.',
 };
 
 // Each level is a case folder: the cover lifts on hover, focus or tap.
@@ -114,7 +114,7 @@ const modes = () => `${head('Difficulty', 'Choose your case', 'Higher modes add 
     <span class="tab">Level ${i + 1}</span>
     <div class="paper"><h3>${m.label}</h3><p class="muted">${NOTES[key]}</p>
       <dl><dt>Trust</dt><dd>${m.hearts}</dd><dt>Questions</dt><dd>${m.questions}</dd><dt>Cleared at start</dt><dd>${m.cleared}</dd><dt>Timer</dt><dd>${m.seconds ? '4 min' : 'None'}</dd></dl>
-      <p class="muted">Sample incident: ${m.offense ? INCIDENTS[m.offense][0] : 'Anything can happen.'}</p>${button(`Play ${m.label}`, `play:${key}`, 'class="primary"')}</div>
+      <p class="muted">Sample incident: ${key === 'hell' ? [...MURDER][0] : m.offense ? INCIDENTS[m.offense][0] : 'Anything can happen.'}</p>${button(`Play ${m.label}`, `play:${key}`, 'class="primary"')}</div>
     <div class="cover" aria-hidden="true"><small>Case file 0${i + 1}</small><b>${m.label}</b><span class="stamp">Confidential</span><small>Open the folder</small></div>
   </article>`).join('')}</div>
     <p class="center muted">You can turn off the Hell timer in Settings, but you will earn no bonus.</p></section>

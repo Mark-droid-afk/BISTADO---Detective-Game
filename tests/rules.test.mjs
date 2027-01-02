@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createCase, seeded, useHint, judgeProofs, needs } from '../js/rules.js';
 import { addProfiles } from '../js/profiles.js';
 import { statement, setLanguage, truthOf, lieOf, story } from '../js/lang.js';
-import { MODES, ENDLESS, INCIDENTS, PLACES, SCENES } from '../js/content.js';
+import { MODES, ENDLESS, MURDER, INCIDENTS, PLACES, SCENES } from '../js/content.js';
 import { SAGAS } from '../js/sagas.js';
 
 const CASES = 2000;
@@ -94,3 +94,7 @@ test('every incident and story chapter has a scene and text', () => {
   }
   for (const saga of Object.values(SAGAS)) for (const chapter of saga.chapters) assert.ok(all.includes(chapter.incident), chapter.incident);
 });
+
+test('every Hell case is a murder, with its own story and text', () => each((game, mode) => {
+  if (mode === 'hell') assert.ok(MURDER.has(game.incident));
+}));

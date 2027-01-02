@@ -672,6 +672,22 @@ Health center|Health center|Health center
 Chapel hall|Bulwagan ng kapilya|Chapel hall
 Town museum|Museo ng bayan|Town museum
 Jewellery shop on the main road|Alahasan sa may highway|Jewellery shop sa main road
+A murder. A friend covers for the killer. Two proofs, one chance.|Isang pagpatay. May kaibigang nagtatakip sa pumatay. Dalawang patunay, isang tsansa.|May murder. May friend na nagko-cover sa killer. Two proofs, one chance.
+A murder, and a friend covering for the killer. Two proofs, one chance and a four-minute clock. Each win adds 30 bonus seconds, up to 90. A loss resets the bonus.|May pinatay, at may kaibigang nagtatakip. Dalawang patunay, isang tsansa, apat na minuto. Bawat panalo, dagdag 30 segundo, hanggang 90. Pag talo, balik sa wala.|May murder, at may friend na nagko-cover. Two proofs, one chance, four minutes. Every win, plus 30 seconds, up to 90. Pag talo, reset ang bonus.
+From a hidden class bell to a murder at the pier.|Mula sa itinagong kampana hanggang sa pagpatay sa pantalan.|From hidden class bell hanggang murder sa pier.
+Owes a large debt.|Malaki ang utang.|Malaki ang utang.
+Held a grudge for years.|Ilang taon nang may sama ng loob.|Years na ang grudge.
+Feared a secret coming out.|Takot mabunyag ang lihim.|Takot lumabas ang secret.
+Was about to lose their job.|Malapit nang mawalan ng trabaho.|Mawawalan na sana ng work.
+Fiesta backstage|Likod ng entablado ng pista|Fiesta backstage
+Clockmaker’s shop|Tindahan ng relohero|Shop ng clockmaker
+Old roadside inn|Lumang paupahan sa tabi ng daan|Old roadside inn
+Ferry pier|Pantalan|Ferry pier
+Antique store|Tindahan ng antigo|Antique store
+Read the facts before you read the faces.|Basahin muna ang mga totoo bago ang mga mukha.|Facts muna bago faces.
+Who was with you? Ask it twice.|Sino ang kasama mo? Itanong nang dalawang beses.|Sino’ng kasama mo? Ask it twice.
+Every story has a witness. Only one has a lie.|Bawat kuwento may saksi. Isa lang ang may kasinungalingan.|Every story may witness. Isa lang ang may lie.
+A calm suspect can still be wrong.|Puwedeng kalmado pero mali.|Puwedeng chill pero mali.
 `;
 
 // Text with numbers or names inside. $1, $2 are the parts that change; $T1 is that part translated.

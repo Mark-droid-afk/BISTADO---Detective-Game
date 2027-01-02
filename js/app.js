@@ -1,5 +1,5 @@
 // Case flow only. Other pages have their own files.
-import { MODES, RULES, ENDLESS, TOWN, ART, BACKDROPS, NAMES } from './content.js';
+import { MODES, RULES, ENDLESS, TOWN, MURDER, ART, BACKDROPS, NAMES } from './content.js';
 import { t, line, statement, story, factOf, pickText } from './lang.js';
 import { SAGAS, levelOf } from './story.js';
 import { createCase, ask, accuse, useHint, seeded, contradictions, needs, judgeProofs } from './rules.js';
@@ -52,7 +52,7 @@ const MODE_NOTES = {
   easy:'Only the culprit lies. One good proof closes it.',
   medium:'An honest witness gets a detail wrong. Only a broken alibi counts.',
   hard:'An innocent person hides a secret. Bring two proofs.',
-  hell:'A friend covers for the culprit. Two proofs, one chance, a clock.',
+  hell:'A murder. A friend covers for the killer. Two proofs, one chance.',
   endless:'Starts easy and adds a new trick with each solve.',
 };
 
@@ -213,7 +213,9 @@ function begin(choice, run, chapter, players, cast, setup) {
     });
   }
   Object.assign(game, { code, custom, weekly:setup?.weekly, noNotes:setup?.noNotes, pack:setup?.pack });
-  addProfiles(game.suspects, random, game.offense, TOWN.has(game.incident));
+  // Murder and town cases have grown-up suspects.
+  const murder = MURDER.has(game.incident);
+  addProfiles(game.suspects, random, murder ? 'murder' : game.offense, murder || TOWN.has(game.incident));
   if (cast) applyCast(game.suspects, cast);
   game.chapter = chapter;
   game.daily = daily;
@@ -259,11 +261,11 @@ function begin(choice, run, chapter, players, cast, setup) {
     <div class="brief-top">${button('← Back', 'back', 'data-back')}<time>Case opened ${clockTime(game.startedAt, data.lang)}</time></div>
     ${steps(0)}
     <article class="dossier-file" data-file="${players ? 'Pass and play' : practice ? 'Practice room' : daily ? 'Daily case' : game.mode.label}">
-      <header><p class="eyebrow">${label} · ${custom ? '' : `${t(TOWN.has(game.incident) ? 'townCase' : 'schoolCase')} · `}${t('briefing')}</p><h1>${title}</h1></header>
+      <header><p class="eyebrow">${label} · ${custom ? '' : `${t(MURDER.has(game.incident) ? 'murderCase' : TOWN.has(game.incident) ? 'townCase' : 'schoolCase')} · `}${t('briefing')}</p><h1>${title}</h1></header>
       <p class="stamp">Open case</p>
       <dl class="when">${row(t('date'), today)}${row(t('time'), game.scene.time)}${row(t('place'), game.scene.place)}</dl>
       <figure class="scene"><img src="${BACKDROPS[game.incident]}" alt=""></figure>
-      <div class="report-text">${part ? `<p class="lead">${pickText(part.intro)}</p>` : ''}<p>${text}</p><p>${t(TOWN.has(game.incident) ? 'sixTown' : 'six')}</p>
+      <div class="report-text">${part ? `<p class="lead">${pickText(part.intro)}</p>` : ''}<p>${text}</p><p>${t(TOWN.has(game.incident) || MURDER.has(game.incident) ? 'sixTown' : 'six')}</p>
         <p class="torn">${names ? t('clears', { names }) : t('noClues')}</p>
         <div class="case-rules"><b>${t('rulesTitle')}</b><p>${t(`rule_${game.rule}`)}</p></div></div>
     </article>
@@ -656,7 +658,7 @@ function confirm(id) {
     const who = game.party?.names[game.party.turn];
     const stamped = (good, text) => { buzz(data, good ? [30, 40, 30, 40, 90] : [90, 60, 140]); verdict(text, good); };
     // The culprit has the last word when the case ends.
-    const lastWord = won => { const c = game.culprit; voiceLine(t(won ? 'confess' : 'gloat').replace(/[“”]/g, ''), c, game.suspects, data, won ? 'caught' : 'relieved'); };
+    const lastWord = won => { const c = game.culprit; voiceLine(t((won ? 'confess' : 'gloat') + (MURDER.has(game.incident) ? 'Murder' : '')).replace(/[“”]/g, ''), c, game.suspects, data, won ? 'caught' : 'relieved'); };
     const failed = judgeProofs(game, s, shown);
     if (accuse(game, s, shown)) { finish(true); lastWord(true); return stamped(true, t('stampRight')); }
     (game.mistakes ||= []).push({ suspect:s.id, failed });
